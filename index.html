@@ -257,6 +257,9 @@ textarea{width:100%;font-family:inherit;font-size:12px;padding:7px 9px;border-ra
 .pimg img{width:100%;height:100%;object-fit:cover}
 /* 07 价格与询价：两张酒款实拍位，点一下就能上传本地图并自动裁成方图 */
 .bshots{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+/* 只拍了一张：单列 + 收到 76% 居中，比半栏大一圈，又不至于铺满 */
+.bshots.one{grid-template-columns:1fr}
+.bshots.one .bshot{max-width:76%;margin:0 auto}
 .bshot{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:1;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:calc(var(--r,10px) + 2px);overflow:hidden;cursor:pointer}
 .bshot img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.2)}
 .bshot.empty{background:#fff3dd;border:1px dashed #e2942f}
@@ -995,6 +998,10 @@ function pvBuild(page,wine){
   /* 一张照片都没有的区块，在真实网页里整块不出现 */
   [].forEach.call(box.querySelectorAll('.bshots'),function(g){
     if(!g.querySelector('img')){var b=g.closest('.blk');if(b)b.remove();}
+  });
+  /* 只有一张实拍：让照片占满整块（加宽到 76%，居中），两张时仍旧左右各一张 */
+  [].forEach.call(box.querySelectorAll('.bshots'),function(g){
+    if(g.querySelectorAll('.bshot').length===1)g.classList.add('one');
   });
   return {html:box.innerHTML,lay:lay,mot:mot,st:st};
 }
