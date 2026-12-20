@@ -258,7 +258,7 @@ textarea{width:100%;font-family:inherit;font-size:12px;padding:7px 9px;border-ra
 /* 07 价格与询价：两张酒款实拍位，点一下就能上传本地图并自动裁成方图 */
 .bshots{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .bshot{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:1;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:calc(var(--r,10px) + 2px);overflow:hidden;cursor:pointer}
-.bshot img{width:100%;height:100%;object-fit:cover;display:block}
+.bshot img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.2)}
 .bshot.empty{background:#fff3dd;border:1px dashed #e2942f}
 .bshot.ghost{background:transparent;border:0;cursor:default;pointer-events:none}
 .bshot.ghost:empty{width:100%}
@@ -567,7 +567,7 @@ body.mini .blk{opacity:1!important;transform:none!important;animation:none!impor
 .page.paused .blk{opacity:1!important;transform:none!important;filter:none!important}
 </style>
 <script>
-window.__PUB_S = {"step":4,"name":"一棵藤酒庄","goal":"产品转化","audience":"30–45 岁红酒消费者 / 经销商","kpi":"点开详情≥3 款，加微≥20 人","tech":["微信内打开","纯静态单文件","要可分享链接","需要多页面"],"bp":"phone","page":"home","sel":"manifesto","layout":{"home":"grid","detail":"narrow"},"wine":6,"draftKey":"wineHero:6","draft":{"img":"assets/wines/pear-cut.png","name":"雪漠 · 梨酒","en":"XUEMO PEAR WINE","type":"甜型果酒","vol":"5%vol","cap":"500ml"},"secName":{"buy":"实例照片","wineHero":"酒款","flavor":"风味","footer":"地址","manifesto":"品牌"},"copy":{"home":{"h":"","s":"","d":"","img":""},"detail":{"h":"","s":"","d":"","img":""}},"pages":{"home":{"secs":["hero","manifesto","wineList","footer"]},"detail":{"secs":["crumb","wineHero","specs","flavor","notes","pairing","buy","related","footer"]}},"pal":"cellar","type":"std","rad":"20","mot":"ritual","tf":"adobeming","bf":"notosans","wf":"zhongsong","ef":"trajanpro","vis":{"scope":"page","home":{"pal":"deco"},"detail":{"pal":"cellar"}},"skills":["html","mobile","kit","moments","qa","pony"],"moP":{"manifesto":0},"budgetF":300,"budgetI":1.5,"checks":[0,1,2,3,4,5,6,7,8,9],"route":"hash","data":"js","hero":{"kk":"河北龙泉葡萄酒有限公司 · 怀来桑园镇","tt":"龙泉酒庄","sub":"中国葡萄之乡 · 沙城产区核心，南望老君山，北临永定河湿地","v1":"1995年","l1":"建庄","v2":"3000 吨","l2":"年产量","foot":"中国长城葡萄酒原酒供应商 · G100 国际葡萄酒及烈酒评选赛 金奖","en":"LONGQUAN WINERY","v3":"13267 ㎡","l3":"厂区占地","capT":"","s1":"酿酒","s2":"灌酒","s3":"贴标","s4":"装箱","s5":"蒸馏","s6":"脱醇","capH":"加工能力"},"man":{"q":"龙泉酒庄    佳酿天成","b1":"一棵藤","n1":"沉稳、雅致与醇厚为调性，富有层次的风味与低调奢华的品位","b2":"黄金地带","n2":"柔顺的口感和饱满的果香，轻松自在的日常饮酒品位","b3":"雪漠","n3":"清新果香、柔和甜润和轻盈口感，甜美自在的生活情调","t1":"高端","t2":"餐酒","t3":"果酒·甜酒"},"firm":{"name":"河北龙泉葡萄酒有限公司","addr":"河北省张家口市怀来县桑园镇后郝窑村","tel":""},"wopen":false};
+window.__PUB_S = {"step":4,"name":"一棵藤酒庄","goal":"产品转化","audience":"30–45 岁红酒消费者 / 经销商","kpi":"点开详情≥3 款，加微≥20 人","tech":["微信内打开","纯静态单文件","要可分享链接","需要多页面"],"bp":"phone","page":"detail","sel":"wineHero","layout":{"home":"grid","detail":"narrow"},"wine":0,"draftKey":"wineHero:0","draft":{"img":"assets/wines/cabernet-yiketeng-240-trim.png","name":"一棵藤 · 赤霞珠","en":"YIKETENG CABERNET SAUVIGNON","type":"干红","vol":"14%vol","cap":"750ml"},"secName":{"buy":"实例照片","wineHero":"酒款","flavor":"风味","footer":"地址","manifesto":"品牌"},"copy":{"home":{"h":"","s":"","d":"","img":""},"detail":{"h":"","s":"","d":"","img":""}},"pages":{"home":{"secs":["hero","manifesto","wineList","footer"]},"detail":{"secs":["crumb","wineHero","specs","flavor","notes","pairing","buy","related","footer"]}},"pal":"cellar","type":"std","rad":"20","mot":"ritual","tf":"adobeming","bf":"notosans","wf":"zhongsong","ef":"trajanpro","vis":{"scope":"page","home":{"pal":"deco"},"detail":{"pal":"cellar"}},"skills":["html","mobile","kit","moments","qa","pony"],"moP":{"manifesto":0},"budgetF":300,"budgetI":1.5,"checks":[0,1,2,3,4,5,6,7,8,9],"route":"hash","data":"js","hero":{"kk":"河北龙泉葡萄酒有限公司 · 怀来桑园镇","tt":"龙泉酒庄","sub":"中国葡萄之乡 · 沙城产区核心，南望老君山，北临永定河湿地","v1":"1995年","l1":"建庄","v2":"3000 吨","l2":"年产量","foot":"中国长城葡萄酒原酒供应商 · G100 国际葡萄酒及烈酒评选赛 金奖","en":"LONGQUAN WINERY","v3":"13267 ㎡","l3":"厂区占地","capT":"","s1":"酿酒","s2":"灌酒","s3":"贴标","s4":"装箱","s5":"蒸馏","s6":"脱醇","capH":"加工能力"},"man":{"q":"龙泉酒庄    佳酿天成","b1":"一棵藤","n1":"沉稳、雅致与醇厚为调性，富有层次的风味与低调奢华的品位","b2":"黄金地带","n2":"柔顺的口感和饱满的果香，轻松自在的日常饮酒品位","b3":"雪漠","n3":"清新果香、柔和甜润和轻盈口感，甜美自在的生活情调","t1":"高端","t2":"餐酒","t3":"果酒·甜酒"},"firm":{"name":"河北龙泉葡萄酒有限公司","addr":"河北省张家口市怀来县桑园镇后郝窑村","tel":""},"wopen":false};
 (function(){
   var raw = window.fetch;
   window.fetch = function(u, o){
@@ -586,8 +586,9 @@ body.pub>.bar,body.pub>.work,body.pub>.drawer,body.pub .cropmask,body.pub .tplma
 body.pub .pv,body.pub .pv[hidden]{position:static!important;inset:auto!important;display:block!important;background:#fff!important;visibility:hidden}
 body.pub.ready .pv{visibility:visible!important}
 body.pub .pvbar{display:none!important}
+/* 板块头（Art Deco 细线框 + 序号 + 板块名）要保留在真实页面里，只藏掉「自适应」小标签 */
+body.pub #pvPage .hd .mo{display:none!important}
 body.pub .pvstage{display:block!important;padding:0!important;background:#fff!important;overflow:visible!important}
-body.pub #pvPage .hd{display:none!important}
 body.pub .pvpage{width:100%!important;max-width:480px!important;height:auto!important;min-height:100vh!important;aspect-ratio:auto!important;margin:0 auto!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
 #pubboot{position:fixed;inset:0;display:grid;place-items:center;background:#f8f2e6;color:#14372c;font-size:14px;letter-spacing:.22em;z-index:5;transition:opacity .25s}
 body.pub.ready #pubboot{opacity:0;pointer-events:none}
@@ -817,7 +818,7 @@ var WINES=[
    line:'四星赤霞珠，果香更足，单宁柔和',rate:'r-4star',
    note:'酒体呈深宝石红色，散发着浓郁的黑醋栗、黑樱桃与熟李子的香气，伴有淡淡的香料气息。入口醇厚饱满，单宁细腻而有力量，果香与酸度协调，余味悠长，留有清晰的黑果香。',
    pair:'香煎鹅肝 / 西班牙海鲜饭 / 意式烤时蔬',pairs:'香煎鹅肝|assets/pair/longpan4-1.jpg;西班牙海鲜饭|assets/pair/longpan4-2.jpg;意式烤时蔬|assets/pair/longpan4-3.jpg',flavor:[26,56,48,46],price:'待定',photoFull:'assets/wines/--full-1220185849.jpg|',photos:'assets/wines/--1220185849.jpg|'},
-  {id:'goldenb',name:'黄金地带 · B级',en:'GOLDEN ZONE CABERNET SAUVIGNON',img:'assets/wines/goldenb-cut.png',stars:5,type:'干红',
+  {id:'goldenb',name:'黄金地带 · 小宽肩',en:'GOLDEN ZONE CABERNET SAUVIGNON',img:'assets/wines/goldenb-cut.png',stars:5,type:'干红',
    grape:'赤霞珠',vol:'13.5%vol',cap:'750ml',region:'沙城产区',year:'2026',oak:'锥形波尔多瓶',
    line:'小宽肩锥形瓶，赤霞珠，13.5 度',rate:'r-red',
    note:'',
