@@ -1,0 +1,2580 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store, must-revalidate">
+<title>一棵藤酒庄 · 葡萄酒产品展示</title>
+<style>
+:root{
+  --chrome:#e7eaf0;--panel:#fff;--canvas:#f4f6f9;
+  --line:#c3ccda;--line2:#e4e9f0;--line3:#f1f4f8;
+  --ink:#111722;--ink2:#525c6b;--ink3:#8a94a4;
+  /* 四个功能区各一色 */
+  --flow:#2f6fed;--flow-soft:#ebf2ff;--flow-line:#b9cdfa;
+  --cv:#0d9488;--cv-soft:#e6f7f4;--cv-line:#a7dcd4;
+  --ins:#d97706;--ins-soft:#fdf3e2;--ins-line:#f0d3a3;
+  --spec:#12161f;--spec-ink:#e8edf5;--gold:#c9a86a;
+  --ok:#12864a;--warn:#a8660a;--bad:#c0362c;
+  --ease:cubic-bezier(.23,1,.32,1);
+  --sans:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--chrome);color:var(--ink);font:400 13px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+select,input{-webkit-appearance:none;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,#7b8494 50%),linear-gradient(135deg,#7b8494 50%,transparent 50%);background-position:calc(100% - 13px) 13px,calc(100% - 8px) 13px;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+
+/* ══ 顶栏 ══ */
+.bar{height:54px;display:flex;align-items:center;gap:12px;padding:0 14px;background:#fff;border-bottom:2px solid var(--line)}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:-.01em}
+.logo .mark{width:26px;height:26px;border-radius:7px;object-fit:contain;display:block;flex:none}
+.logo em{font-style:normal;font-size:10.5px;font-weight:700;color:#fff;background:var(--flow);border-radius:5px;padding:1px 6px}
+.bar .file{font-size:12px;color:var(--ink3);font-family:var(--mono);padding-left:10px;border-left:1px solid var(--line2);cursor:text;border-radius:5px}
+.bar .file:hover{color:var(--ink);background:var(--cv-soft)}
+.namein{font:12px/1 var(--mono);color:var(--ink);border:1px solid var(--cv);border-radius:5px;padding:3px 6px;outline:none;width:170px;background:#fff}
+.bar .right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.btn{height:32px;padding:0 13px;border-radius:7px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:600;font-size:12.5px;transition:background .16s var(--ease),transform .16s var(--ease),border-color .16s}
+.btn:hover{background:var(--line3);border-color:#aab6c8}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:var(--flow);border-color:var(--flow);color:#fff;box-shadow:0 1px 2px rgba(47,111,237,.3)}
+.btn.pri:hover{background:#255fe0}
+.btn.saveall{background:#14372c;border-color:#14372c;color:#f6efdf;box-shadow:0 1px 2px rgba(20,55,44,.35)}
+.btn.saveall:hover{background:#1a4537}
+.btn.saveall.saved{background:#1f6b4f;border-color:#1f6b4f}
+.btn.saveall[disabled]{opacity:.72;cursor:default}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--ink2)}
+.btn.sm{height:26px;padding:0 9px;font-size:11.5px;font-weight:600;border-radius:6px}
+.btn.arm{background:#a33!important;border-color:#a33!important;color:#fff!important}
+
+/* ══ 三栏 · 每栏顶部一条色带标功能区 ══ */
+.work{height:calc(100% - 54px - 36px);display:grid;grid-template-columns:250px minmax(0,1fr) 356px}
+body.drawing .work{height:calc(100% - 54px - 46vh)}
+.rail,.canvas,.insp{position:relative;min-height:0}
+.rail{background:#fff;border-right:1px solid var(--line);overflow:auto;padding:0 10px 22px;border-top:3px solid var(--flow)}
+.canvas{overflow:auto;background:var(--canvas);border-top:3px solid var(--cv);
+  background-image:radial-gradient(#cdd6e2 1px,transparent 1px);background-size:16px 16px}
+.insp{background:#fff;border-left:1px solid var(--line);overflow:auto;padding:0 14px 30px;border-top:3px solid var(--ins)}
+
+.zlab{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:7px;height:34px;margin:0 -10px 10px;padding:0 12px;font-size:10.5px;font-weight:700;letter-spacing:.14em;background:#fff;border-bottom:1px solid var(--line2)}
+.rail .zlab{color:var(--flow)}.insp .zlab{color:var(--ins);margin:0 -14px 12px}
+.zlab i{width:7px;height:7px;border-radius:2px;background:currentColor;display:block}
+.zlab .cnt{margin-left:auto;font-weight:600;letter-spacing:0;color:var(--ink3);font-size:10.5px}
+
+/* 左栏步骤 */
+.step{display:flex;gap:9px;align-items:flex-start;width:100%;text-align:left;padding:8px 9px;border-radius:8px;border:1px solid transparent;background:transparent;margin-bottom:3px;transition:background .16s var(--ease),border-color .16s}
+.step:hover{background:var(--flow-soft);border-color:var(--flow-line)}
+.step .no{flex:none;width:20px;height:20px;border-radius:6px;border:1px solid var(--line);display:grid;place-items:center;font-size:10.5px;font-family:var(--mono);color:var(--ink3);background:#fff;font-weight:700}
+.step .tx b{display:block;font-size:12.5px;font-weight:700;line-height:1.35}
+.step .tx small{display:block;color:var(--ink3);font-size:10.5px;margin-top:1px;line-height:1.45}
+.step[aria-current=true]{background:var(--flow-soft);border-color:var(--flow-line)}
+.step[aria-current=true] .no{background:var(--flow);border-color:var(--flow);color:#fff}
+.step[aria-current=true] .tx b{color:#1c43a8}
+.step.done .no{background:#e8f7ef;border-color:#bfe3cd;color:var(--ok)}
+.meta{margin:12px 2px 0;padding:10px;border:1px solid var(--line2);border-radius:9px;background:#fafbfd}
+.meta div{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--ink2);padding:2.5px 0}
+.meta div b{color:var(--ink);font-weight:700;max-width:148px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 历史面板：像 PS 的历史记录，一行一步，点一下就回到那一步 */
+.hlog{margin:12px 2px 0;border:1px solid var(--line2);border-radius:9px;background:#fafbfd;overflow:hidden}
+.hlog .zlab{margin:0;padding:8px 10px 6px;border-bottom:1px solid var(--line2)}
+.hlist{max-height:300px;overflow:auto;padding:4px}
+.hrow{display:flex;gap:7px;align-items:flex-start;padding:4px 6px;border-radius:6px;cursor:pointer;font-size:11px;color:var(--ink2);line-height:1.35}
+.hrow:hover{background:#edf2f8}
+.hrow.on{background:#e7eefb;color:var(--cv);font-weight:700}
+.hrow .ht{flex:none;color:#96a1b0;font-variant-numeric:tabular-nums}
+.hrow.on .ht{color:#5b6b86}
+.hrow .hl{flex:1;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.hempty{padding:10px;font-size:11px;color:#9aa3b0;text-align:center}
+
+/* 画布 */
+.cbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:8px 14px;background:rgba(244,246,249,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.cbar::-webkit-scrollbar{height:0}
+.seg{display:flex;background:#dfe4ec;border-radius:7px;padding:2px;border:1px solid var(--line);flex:none}
+.seg button{height:24px;padding:0 11px;border:0;background:transparent;border-radius:5px;font-size:11.5px;color:var(--ink2);font-weight:700;white-space:nowrap;flex:none}
+.seg button[aria-pressed=true]{background:#fff;color:var(--cv);box-shadow:0 1px 2px rgba(16,24,40,.14)}
+/* 动效播放/暂停：暂停时整颗变琥珀，一眼看出现在是静态 */
+#pauseSeg button[aria-pressed=true]{background:#e2942f;color:#fff}
+#pauseSeg button{font-variant-numeric:tabular-nums}
+.seg.wine{padding:2px;background:#dfe4ec}
+.seg.wine .wpick{display:flex;align-items:center;gap:5px;height:24px;padding:0 10px;border:1px solid #2d5c49;background:#14372c;border-radius:5px;box-shadow:0 1px 3px rgba(20,55,44,.28);font-size:11.5px;font-weight:700;color:#f7f0dd;white-space:nowrap;max-width:238px;cursor:pointer;transition:background .16s var(--ease)}
+.seg.wine .wpick:hover{background:#1a4537}
+.seg.wine .wpick[aria-pressed=true]{background:#c9a86a;border-color:#a8873f;color:#241a08}
+.seg.wine .wpick b{font-weight:700;overflow:hidden;text-overflow:ellipsis}
+.seg.wine .wpick i{font-style:normal;font-size:9px;opacity:.55;transition:transform .16s var(--ease)}
+.seg.wine .wpick[aria-pressed=true] i{transform:rotate(180deg)}
+.seg.wine .wpick em{font-style:normal;font-weight:700;color:#f2e3b8;font-size:10px;padding-left:6px;border-left:1px solid rgba(255,255,255,.22)}
+.seg.wine .wpick[aria-pressed=true] em{color:#4a3a16;border-left-color:rgba(0,0,0,.2)}
+.wmenu{position:fixed;z-index:60;min-width:252px;max-width:336px;max-height:302px;overflow:auto;background:#12161f;border:1px solid rgba(201,168,106,.55);border-radius:10px;box-shadow:0 18px 44px rgba(8,12,20,.42),0 0 0 1px rgba(201,168,106,.12) inset;padding:6px}
+.wmenu button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:transparent;border-radius:6px;padding:7px 9px;font:inherit;font-size:12px;color:#dde5f0;cursor:pointer}
+.wmenu button:hover{background:#1e2633}
+.wmenu button[aria-pressed=true]{background:linear-gradient(90deg,#c9a86a,#e3c992);font-weight:700;color:#1c1505;box-shadow:0 2px 8px rgba(201,168,106,.35)}
+.wmenu button i{width:7px;height:7px;border-radius:50%;flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.14)}
+.wmenu button span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wmenu button em{font-style:normal;color:#94a2b5;font-size:10px;flex:none}
+.wmenu button[aria-pressed=true] em{color:#4a3a14}
+.wmenu .wfoot{font-size:10px;color:#8695a8;padding:7px 9px 3px;border-top:1px solid #232c3a;margin-top:5px}
+.seg.blue button[aria-pressed=true]{background:var(--flow);color:#fff;box-shadow:0 1px 2px rgba(47,111,237,.35)}
+.cbar .dvd{width:1px;height:20px;background:var(--line);flex:none}
+.cbar .tip{margin-left:auto;color:var(--ink3);font-size:11.5px;font-family:var(--mono);white-space:nowrap;flex:none}
+@media (max-width:1280px){.cbar .tip{display:none}.cbar{gap:7px;padding:8px 10px}.seg button{padding:0 8px;font-size:11px}.cbar .dvd{display:none}
+  .cbar{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 16px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 16px),transparent)}}
+.stage{display:flex;justify-content:center;padding:20px 18px 0}
+.frame{width:390px;max-width:100%;background:#fff;border:1px solid #aab6c8;border-radius:14px;box-shadow:0 14px 34px rgba(16,24,40,.13);overflow:hidden;transition:width .3s var(--ease)}
+.frame.desktop{width:min(100%,780px);border-radius:10px}
+.frame .chrome{display:flex;align-items:center;gap:5px;padding:7px 10px;background:#eef1f6;border-bottom:1px solid var(--line)}
+.frame .chrome i{width:8px;height:8px;border-radius:50%;background:#c8cfda;display:block}
+.frame .chrome span{margin-left:6px;font-size:10px;color:var(--ink3);font-family:var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.page{--bg:#f8f2e6;--ink:#14372c;--acc:#a8873f;--sub:#eae0cb;--r:10px;background:var(--bg);color:var(--ink)}
+.blk{position:relative;border-bottom:1px solid rgba(0,0,0,.10);padding:15px 16px 17px;cursor:pointer;transition:background .16s}
+.blk:hover{background:rgba(13,148,136,.06)}
+.blk[data-sel=true]{box-shadow:inset 0 0 0 2px var(--cv);background:rgba(13,148,136,.05)}
+.blk .hd{display:flex;align-items:center;gap:7px;margin-bottom:9px}
+.blk .hd u{text-decoration:none;font:700 9.5px/1 var(--mono);color:#fff;background:#7c8899;border-radius:4px;padding:3px 4px}
+/* Art Deco 序号：细线框 + 短线绕行（横→竖→横→竖），可反复播放；「暂停动效」会一起停 */
+.blk .hd u.dn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:26px;height:17px;padding:0;background:none;border-radius:0;color:#3d4756;letter-spacing:0}
+.blk .hd u.dn svg{position:absolute;left:0;top:0;width:26px;height:17px;overflow:visible}
+.blk .hd u.dn svg path{fill:none;stroke-width:1;vector-effect:non-scaling-stroke}
+.blk .hd u.dn svg .fr{stroke:#b89a63}
+.blk .hd u.dn svg .tk{stroke:#b89a63}
+.blk .hd u.dn svg .sc{stroke:#8f6f33;stroke-dasharray:9 91;animation:dnScan 3.2s linear infinite}
+@keyframes dnScan{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
+.blk .hd b{font-size:11px;letter-spacing:.03em;color:#3d4756;font-weight:700}
+.blk .hd .mo{margin-left:auto;font:9.5px/1 var(--mono);color:#7b8494;border:1px solid #d5dde7;border-radius:4px;padding:2px 5px;background:#fff}
+.sk{background:rgba(0,0,0,.05);border-radius:calc(var(--r) - 4px)}
+.sk.t{height:18px;margin-bottom:7px;background:var(--ink);opacity:.85;border-radius:3px}
+.sk.t.s{width:60%}
+.sk.l{height:8px;margin-bottom:6px;opacity:.22}
+.sk.l.s{width:70%}
+.sk.btnline{height:26px;width:104px;margin-top:9px;background:var(--acc);opacity:.95;border-radius:calc(var(--r) - 6px)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.skcard{background:#fff;border-radius:calc(var(--r) - 4px);padding:7px;box-shadow:0 1px 3px rgba(16,24,40,.10)}
+.skcard .ph{height:56px;border-radius:calc(var(--r) - 6px);background:linear-gradient(135deg,var(--sub),rgba(0,0,0,.06));margin-bottom:6px}
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wcard{background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:calc(var(--r) - 3px);padding:7px 7px 8px;text-align:center;cursor:pointer;transition:transform .16s var(--ease),box-shadow .16s}
+.wcard:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(16,24,40,.12)}
+.wcard img{width:100%;height:88px;object-fit:contain;display:block;margin-bottom:4px}
+.wcard .noimg,.whero .noimg{display:flex;align-items:center;justify-content:center;height:88px;border:1px dashed rgba(0,0,0,.18);border-radius:6px;color:#9aa3b0;font-size:10px;background:#fbfaf6;margin-bottom:4px}
+.whero .noimg{height:112px;margin-bottom:0}
+.wcard.sm .noimg{height:56px}
+.wcard .phname{font-style:normal;color:#9aa3b0;font-weight:600}
+.wcard .wn{display:block;font-size:calc(10.5px * var(--fsS,1));font-weight:700;line-height:1.3}
+.wcard .wt{display:block;font-size:8.5px;color:var(--acc);margin-top:1px;letter-spacing:.02em}
+.wcard .wl{display:block;font-size:calc(8.5px * var(--fsB,1));color:#6b7686;margin-top:3px;line-height:1.35}
+.wcard .wgo{display:block;font-size:8.5px;color:var(--acc);font-style:normal;margin-top:4px;border-top:1px dashed rgba(0,0,0,.1);padding-top:3px}
+.wcard.sm img{height:56px}
+.wcard.sm .wl{display:none}
+.whero{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center}
+/* 瓶图固定在左，右侧文字组在余下空间里居中，右侧不再空一块 */
+.whero>div:last-child{justify-self:center;min-width:0}
+/* 瓶图规则（每款统一）：白框固定 96×150，图在框内等比撑满、居中、四周留 4px，绝不越出白底 */
+.whero .wph{position:relative;background:#fff;border-radius:calc(var(--r,10px) + 2px);border:1px solid rgba(0,0,0,.06);width:96px;height:150px;overflow:hidden}
+.whero img{position:absolute;left:4px;top:4px;width:88px;height:142px;object-fit:contain;display:block}
+.spec2{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
+.spec2 div{display:flex;gap:6px;font-size:9px;border-bottom:1px solid rgba(0,0,0,.08);padding:3px 0}
+.spec2 div b{color:#8a94a4;font-weight:600;flex:none;width:34px}
+.spec2 div span{color:#3d4756}
+.sph{color:#9a5b06;background:#fff3dd;border:1px dashed #e2942f;border-radius:3px;padding:0 5px;font-size:8.5px;line-height:14px;font-weight:600}
+.pimg span.sph{padding:3px 7px;font-size:9px}
+.spec2 div span.sph,.buy .sph{color:#8a4b00}
+.crumb{font-size:9.5px;color:#6b7686;display:flex;align-items:center;gap:7px;justify-content:space-between}
+.crumb b{color:var(--ink)}
+.crb{font:inherit;font-size:9px;color:var(--ink);background:rgba(0,0,0,.045);border:1px solid rgba(0,0,0,.08);border-radius:20px;padding:2px 8px;cursor:pointer;white-space:nowrap;flex:none}
+.crb:hover{background:var(--acc);color:#fff;border-color:var(--acc)}
+.crp{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crp i{font-style:normal;opacity:.45;margin:0 1px}
+.rate{display:flex;align-items:center;gap:2px;margin:7px 0 9px;min-height:17px}
+.rate i{font-style:normal;font-size:14px;line-height:1;display:inline-block}
+.rate.play i{animation:starwave 2.2s ease-in-out infinite}
+.rate i:nth-child(2){animation-delay:.15s}
+.rate i:nth-child(3){animation-delay:.3s}
+.rate i:nth-child(4){animation-delay:.45s}
+.rate i:nth-child(5){animation-delay:.6s}
+.rate.r-red i{color:#b3261e}
+.rate.r-gold i{color:#9a7b3f;opacity:.75}
+.rate.r-gold.play i{animation-duration:2.9s}
+.rate.r-premium{flex-direction:column;align-items:flex-start;gap:1px}
+.rate.r-premium .bots{display:flex;align-items:flex-end;gap:4px;height:21px}
+.rate.r-premium .bots i{font-size:0}
+.rate.r-premium.play .bots i{animation:botbounce 1.5s cubic-bezier(.34,1.56,.64,1) infinite}
+.rate.r-premium .bots i:nth-child(2){animation-delay:.12s}
+.rate.r-premium .bots i:nth-child(3){animation-delay:.24s}
+.rate.r-premium .bots i:nth-child(4){animation-delay:.36s}
+.rate.r-premium .bots i:nth-child(5){animation-delay:.48s}
+.rate.r-premium .bots svg{width:10px;height:21px;display:block;fill:#c9a227}
+.rate.r-premium .rwave{width:100%;height:6px;overflow:visible}
+.rate.r-premium .rwave path{fill:none;stroke:#b3261e;stroke-width:1.4;stroke-linecap:round;stroke-dasharray:3 3.6;opacity:.85}
+.rate.r-premium.play .rwave path{animation:waveflow 1.1s linear infinite}
+@keyframes starwave{0%,100%{transform:translateY(0) scale(1);opacity:.9}40%{transform:translateY(-2px) scale(1.16);opacity:1}70%{transform:translateY(0) scale(1)}}
+@keyframes botbounce{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-4px) rotate(-5deg)}45%{transform:translateY(0) rotate(2deg)}60%{transform:translateY(-1.5px)}}
+@keyframes waveflow{0%{stroke-dashoffset:0}100%{stroke-dashoffset:-13.2}}
+/* 甜型/果香款的评级：3 粒青绿葡萄，和星星一样错峰跳动（不用五星） */
+.rate.r-fruit{gap:4px}
+.rate.r-fruit i{width:15px;height:17px;line-height:0}
+.rate.r-fruit i svg{width:15px;height:17px;display:block;overflow:visible}
+.rate.r-apricot{gap:4px}
+.rate.r-apricot i{width:15px;height:17px;line-height:0}
+.rate.r-apricot i svg{width:15px;height:17px;display:block;overflow:visible}
+.rate.r-haitang{gap:4px}
+.rate.r-haitang i{width:15px;height:17px;line-height:0}
+.rate.r-haitang i svg{width:15px;height:17px;display:block;overflow:visible}
+.rate.r-pear{gap:4px}
+.rate.r-pear i{width:15px;height:17px;line-height:0}
+.rate.r-pear i svg{width:15px;height:17px;display:block;overflow:visible}
+.rate.r-longyan{gap:4px}
+.rate.r-longyan i{width:15px;height:17px;line-height:0}
+.rate.r-longyan i svg{width:15px;height:17px;display:block;overflow:visible}
+.rate.r-3star i,.rate.r-4star i{color:#b3261e}
+.rate.r-blackgrape{gap:4px}
+.rate.r-blackgrape i{width:15px;height:17px;line-height:0}
+.rate.r-blackgrape i svg{width:15px;height:17px;display:block;overflow:visible}
+@media (prefers-reduced-motion:reduce){.rate i,.rate .rwave path,.rate .gsvg,.rate .gp{animation:none}}
+.histrow{display:flex;gap:8px;font-size:10.5px;color:#4b5563;border-bottom:1px dashed var(--line2);padding:4px 0}
+.histrow b{flex:none;color:var(--ins);font-family:var(--mono);font-weight:700}
+.histrow span{flex:1}
+.histrow i{flex:none;font-style:normal;color:#9aa3b0;border:1px solid var(--line2);border-radius:4px;padding:0 3px}
+.histrow.undo{opacity:.6}
+.histrow.undo span{text-decoration:line-through}
+.ebar{display:flex;gap:8px;margin:10px 0 6px}
+.btn-pri{flex:1;padding:9px;border-radius:8px;border:0;background:var(--ins);color:#fff;font-weight:700;font-size:12px;cursor:pointer}
+.btn-sec{flex:none;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:12px;font-weight:700;cursor:pointer;color:#3d4756}
+.btn-sec:disabled{opacity:.45;cursor:not-allowed}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:-2px 0 9px}
+.chip{font-size:10px;padding:2px 7px;border-radius:999px;background:#eef2f8;color:#3d4756;cursor:pointer;border:1px solid #dbe3ee}
+.chip:hover{background:#fdf3e3;border-color:#f0c987}
+.chip.now{background:#e6f6ef;border-color:#9fd9bf;color:#14654a}
+textarea{width:100%;font-family:inherit;font-size:12px;padding:7px 9px;border-radius:7px;border:1px solid var(--line);resize:vertical;color:#26303d}
+.skstat{padding:8px 4px;background:#fff;border-radius:calc(var(--r) - 5px);text-align:center}
+.skstat b{display:block;font-size:14px;font-family:var(--mono);color:var(--acc)}
+.skstat i{display:block;font-size:8.5px;color:#8a94a4;margin-top:2px;font-style:normal}
+.skrow{display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid rgba(0,0,0,.07)}
+.pairs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pair{text-align:center}
+.pimg{aspect-ratio:1;border-radius:calc(var(--r,10px) + 2px);background:#fff;border:1px solid rgba(0,0,0,.07);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pimg img{width:100%;height:100%;object-fit:cover}
+/* 07 价格与询价：两张酒款实拍位，点一下就能上传本地图并自动裁成方图 */
+.bshots{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.bshot{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:1;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:calc(var(--r,10px) + 2px);overflow:hidden;cursor:pointer}
+.bshot img{width:100%;height:100%;object-fit:cover;display:block}
+.bshot.empty{background:#fff3dd;border:1px dashed #e2942f}
+.bshot.ghost{background:transparent;border:0;cursor:default;pointer-events:none}
+.bshot.ghost:empty{width:100%}
+/* 09 页脚 */
+.firm{padding:28px 18px 24px;text-align:center}
+.forn{position:relative;height:1px;width:58%;margin:0 auto 18px;background:linear-gradient(90deg,transparent,var(--acc),transparent);opacity:.55}
+.forn i{position:absolute;left:50%;top:-2.5px;width:6px;height:6px;margin-left:-3px;transform:rotate(45deg);background:var(--acc)}
+.flogo{width:28px;height:28px;object-fit:contain;display:block;margin:0 auto 9px;opacity:.88}
+.frow{cursor:text;display:inline-block;max-width:100%}
+.fname{font-size:14px;letter-spacing:.2em;font-weight:700;color:var(--ink)}
+.faddr{display:block;margin-top:9px;font-size:10.5px;line-height:1.8;color:var(--ink);opacity:.66;letter-spacing:.02em}
+.ftel{display:block;margin-top:7px;font-size:12px;letter-spacing:.1em;font-weight:700;color:var(--acc)}
+.fcopy{margin-top:16px;font-size:9px;letter-spacing:.08em;color:var(--ink);opacity:.4}
+.totop{display:inline-flex;align-items:center;gap:5px;margin-top:18px;padding:6px 15px;border:1px solid var(--acc);border-radius:20px;background:transparent;color:var(--acc);font:11px/1 inherit;letter-spacing:.12em;cursor:pointer;transition:background .2s,color .2s}
+.totop:hover{background:var(--acc);color:#fff}
+.fph{opacity:.55;font-size:10px;border-bottom:1px dashed currentColor;padding-bottom:1px;letter-spacing:.02em}
+.fin{font:inherit;color:var(--ink);text-align:center;border:1px solid var(--cv);border-radius:5px;padding:2px 6px;outline:none;background:#fff}
+.page .frow:hover{outline:1px dashed var(--cv);outline-offset:3px;border-radius:3px}
+.pvpage .frow:hover{outline:none}
+/* 模板库弹窗 */
+.tplmask{position:fixed;inset:0;background:rgba(12,16,22,.66);z-index:120;display:flex;align-items:center;justify-content:center;padding:22px}
+.tplmask[hidden]{display:none}
+.tplbox{width:min(900px,96vw);max-height:88vh;background:#f7f9fb;border-radius:14px;box-shadow:0 30px 70px rgba(8,12,20,.42);display:flex;flex-direction:column;overflow:hidden}
+.tplhead{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#fff;border-bottom:1px solid var(--line);flex:none}
+.tplhead b{font-size:14px;color:var(--ink)}
+.tplhead span{font-size:11px;color:var(--ink3)}
+.tplhead .tplx{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:7px;font-size:11px;padding:5px 10px;cursor:pointer}
+.tplgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:14px;padding:16px;overflow:auto;align-content:start}
+.tplcard{background:#fff;border:1px solid var(--line);border-radius:11px;overflow:hidden;display:flex;flex-direction:column}
+.tplthumb{position:relative;width:100%;aspect-ratio:390/844;background:#e9edf2;overflow:hidden}
+.tplthumb iframe{position:absolute;left:0;top:0;width:390px;height:844px;border:0;transform-origin:top left;pointer-events:none}
+.tplmeta{padding:8px 10px 6px;display:flex;flex-direction:column;gap:2px}
+.tplmeta b{font-size:12px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tplmeta i{font-style:normal;font-size:10px;color:var(--ink3)}
+.tplbtns{display:flex;gap:6px;padding:0 10px 10px;margin-top:auto}
+.tplbtns button{flex:1;height:26px;border-radius:6px;border:1px solid var(--line);background:#fff;font-size:11px;cursor:pointer}
+.tplbtns button.load{background:#14372c;border-color:#14372c;color:#f6efdf;font-weight:700}
+.tplbtns button.del{flex:0 0 46px;color:#a33}
+.tplbtns button.del.arm{flex:0 0 62px;background:#a33;border-color:#a33;color:#fff;font-weight:700}
+.tplfoot{display:flex;gap:8px;align-items:center;padding:12px 16px;background:#fff;border-top:1px solid var(--line);flex:none}
+.tplin{flex:1;height:32px;border:1px solid var(--line);border-radius:8px;padding:0 10px;font:12px/1 inherit;outline:none;color:var(--ink)}
+.tplhint{font-size:11px;color:var(--ink3);min-width:128px;text-align:right}
+.tplempty{grid-column:1/-1;padding:34px 10px;text-align:center;color:var(--ink3);font-size:12px;line-height:1.8}
+/* 缩略图模式：只渲染一个手机页面，供模板库 iframe 用 */
+body.mini{background:#fff;overflow:hidden}
+body.mini .bar,body.mini .rail,body.mini .insp,body.mini .drawer,body.mini .wmenu,body.mini .cbar{display:none!important}
+body.mini .work{display:block;height:auto}
+body.mini .canvas{overflow:hidden;border:0;background:#fff;height:auto}
+body.mini .stage{padding:0;display:block}
+body.mini .frame{width:390px;transform-origin:top left;border:0;border-radius:0;box-shadow:none}
+body.mini .blk{opacity:1!important;transform:none!important;animation:none!important;filter:none!important}
+.bshotctl{position:absolute;top:4px;right:4px;display:flex;gap:4px;z-index:2}.cx{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;color:#fff;background:rgba(20,55,44,.82);box-shadow:0 1px 3px rgba(0,0,0,.3);cursor:pointer}
+.cx.add{background:#c9a86a;color:#241c10;font-weight:800}
+.cx.del{background:rgba(158,45,32,.9);font-weight:800}
+.bshotph{color:#8a4b00;font-size:9.5px;font-weight:700;text-align:center;line-height:1.6}
+.bshotph i{font-style:normal;font-size:8px;font-weight:600;opacity:.78}
+.bshotx{position:absolute;right:4px;bottom:4px;background:rgba(20,55,44,.74);color:#fff;font-size:8px;padding:1px 5px;border-radius:3px;letter-spacing:.3px}
+/* 只有一张图时：这张按原比例铺满整栏（不再裁切），下面留一条细的「再加一张」 */
+.bgallery.one{display:flex;flex-direction:column;gap:6px}
+.bshot.wide{width:100%;aspect-ratio:auto;display:block;padding:0}
+.bshot.wide img{width:100%;height:auto;display:block}
+.badd{display:flex;align-items:center;justify-content:center;gap:6px;height:30px;border:1px dashed #e2942f;background:#fff8ec;border-radius:8px;color:#8a4b00;font-size:9.5px;font-weight:700;cursor:pointer}
+.badd i{font-style:normal;font-weight:600;opacity:.72;font-size:8.5px}
+/* 预览网页（去编辑标记） */
+.pv{position:fixed;inset:0;z-index:110;background:#191d24;display:flex;flex-direction:column}
+.pv[hidden]{display:none}
+.pvbar{display:flex;align-items:center;gap:12px;padding:9px 14px;background:#12161c;border-bottom:1px solid #2a303a;color:#eef1f5;font-size:12px;flex:none}
+.pvbar b{font-size:12.5px;letter-spacing:.02em}
+.pvseg{display:flex;background:#242b35;border-radius:7px;padding:2px}
+.pvseg button{height:24px;padding:0 12px;border:0;background:transparent;color:#b9c2ce;border-radius:5px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.pvseg button[aria-pressed=true]{background:#f3efe6;color:#14372c}
+.pvtip{color:#8d97a5;font-size:11px;margin-left:auto}
+.pvx{border:1px solid #39424f;background:#222833;color:#dfe5ec;border-radius:6px;font-size:11.5px;font-weight:700;padding:5px 10px;cursor:pointer}
+.pvstage{flex:1;overflow:auto;display:flex;justify-content:center;padding:16px 12px 48px;background:#191d24}
+.pvpage{width:390px;height:844px;aspect-ratio:390/844;border-radius:18px;overflow:auto;box-shadow:0 18px 48px rgba(0,0,0,.45);flex:none;align-self:flex-start;-webkit-overflow-scrolling:touch}
+.pvpage .blk{cursor:default}
+.pvpage .bshotx,.pvpage .bshotph,.pvpage .bshotctl,.pvpage .bshot.empty,.pvpage .bshot.ghost{display:none!important}
+.btn.pvbtn{background:#2c3a33;color:#f3efe6;border:1px solid #3d5147}
+.zoommask{position:fixed;inset:0;background:rgba(8,10,14,.88);z-index:120;display:flex;align-items:center;justify-content:center;padding:22px;cursor:zoom-out}
+.zoommask[hidden]{display:none}
+.zoommask img{max-width:94vw;max-height:92vh;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.5);background:#fff}
+.zoommask .ztip{position:fixed;bottom:16px;left:0;right:0;text-align:center;color:rgba(255,255,255,.72);font-size:11px;letter-spacing:.4px}
+.pimg img{width:100%;height:100%;object-fit:cover}
+.pimg span{font-size:8.5px;color:#a3abb8}
+.pn{font-size:calc(9.5px * var(--fsB,1));margin-top:3px;color:#3d4756;line-height:1.3}
+.skrow .n{width:16px;height:16px;border-radius:50%;background:var(--acc);color:#fff;font-size:9px;display:grid;place-items:center;flex:none;font-weight:700}
+.skbar{height:8px;border-radius:4px;background:var(--acc);opacity:.8}
+.flrow{display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.flrow .fn{font-size:9.5px;width:38px;flex:none;color:#5b6573;letter-spacing:.02em}
+.flrow .ftrack{flex:1;height:6px;background:rgba(0,0,0,.09);border-radius:3px;overflow:hidden}
+.flrow .skbar{height:6px;width:var(--w,0);animation:flGrow .95s cubic-bezier(.2,.7,.2,1) both}
+@keyframes flGrow{from{width:0}}
+.flrow .fv{font:700 9px/1 var(--mono);color:var(--acc);width:30px;text-align:right;flex:none}
+.fnote{font-size:8.5px;color:rgba(0,0,0,.38);margin-top:3px;letter-spacing:.02em}
+.hero-h{min-height:310px;display:flex;flex-direction:column;justify-content:center}
+/* 01 首屏：酒庄封面（酒庄名当主角，三项实力附属，无按钮） */
+.hhero{min-height:300px;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;padding:26px 0 8px}
+.hhero>*{opacity:0;transform:translateY(9px);transition:opacity .62s var(--ease),transform .62s var(--ease)}
+.blk.in .hhero>*{opacity:1;transform:none}
+.blk.in .hhero>:nth-child(2){transition-delay:.06s}
+.blk.in .hhero>:nth-child(3){transition-delay:.12s}
+.blk.in .hhero>:nth-child(4){transition-delay:.16s}
+.blk.in .hhero>:nth-child(5){transition-delay:.2s}
+.blk.in .hhero>:nth-child(6){transition-delay:.26s}
+.blk.in .hhero>:nth-child(7){transition-delay:.32s}
+.blk.in .hhero>:nth-child(8){transition-delay:.38s}
+.blk.in .hhero>:nth-child(9){transition-delay:.44s}
+.page.noanim .hhero>*,.page.paused .hhero>*{opacity:1!important;transform:none!important;transition:none!important}
+.hhero .hbar{width:26px;height:2px;background:var(--acc);opacity:.9;margin-bottom:13px}
+.hhero .hkk{font:600 9px/1.7 var(--mono);letter-spacing:.16em;color:rgba(20,55,44,.62);text-indent:.16em}
+.hhero .htt{margin:12px 0 0;font-size:calc(36px * var(--fsH,1));line-height:1.16;font-weight:800;letter-spacing:.1em;color:var(--ink);text-indent:.1em}
+.hhero .hen{margin-top:9px;font-size:9px;font-weight:600;letter-spacing:.3em;color:var(--acc);text-indent:.3em}
+.hhero .hrule{width:34px;height:1px;background:rgba(0,0,0,.18);margin:16px 0 13px}
+.hhero .hsub{margin:0;max-width:305px;font-size:calc(10.5px * var(--fsB,1));line-height:1.85;color:#5f675f;letter-spacing:.02em}
+.hhero .hfeat{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:100%;margin-top:21px;padding-top:17px;border-top:1px solid rgba(0,0,0,.08)}
+.hhero .hfeat>div{display:flex;flex-direction:column;align-items:center}
+.hhero .hfeat>div+div{border-left:1px solid rgba(0,0,0,.075)}
+.hhero .hf-ic{display:block;width:28px;height:28px;color:var(--acc);margin-bottom:10px}
+.hhero .hf-ic svg{width:28px;height:28px;display:block}
+.hhero .hnum{font-size:19px;line-height:1;font-weight:800;color:var(--ink);letter-spacing:.01em}
+.hhero .hnum em{font-style:normal;font-size:9.5px;font-weight:700;color:var(--acc);margin-left:3px;letter-spacing:.04em}
+.hhero .hlab{margin-top:7px;font-size:8.5px;letter-spacing:.08em;color:#7d847a}
+.hhero .hcap{width:100%;margin-top:16px;padding-top:14px;border-top:1px solid rgba(0,0,0,.08)}
+.hhero .hcaph{display:flex;align-items:center;gap:10px;margin-bottom:13px}
+.hhero .hcaph .hk{font-size:12.5px;font-weight:700;letter-spacing:.2em;color:#22322a;text-indent:.2em;white-space:nowrap}
+.hhero .hcaph i{flex:1 1 auto;height:1px;background:rgba(0,0,0,.1)}
+.hhero .hcaph .hs{font-size:9px;letter-spacing:.14em;color:var(--acc);white-space:nowrap;padding-left:4px}
+.hhero .hcraft{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 6px}
+.hhero .hcraft>div{display:flex;align-items:center;justify-content:center;gap:10px}
+.hhero .hcraft .hf-ic{display:block;flex:0 0 50px;width:50px;height:28px;color:var(--acc)}
+.hhero .hcraft .hf-ic svg{width:50px;height:28px;display:block}
+.hhero .hcraft span{font-size:10.5px;letter-spacing:.08em;color:#4d574d;white-space:nowrap}
+.hhero .hfoot{margin-top:16px;font-size:8.5px;line-height:1.65;letter-spacing:.04em;color:#a2a89d}
+.hhero .frow{max-width:100%}
+.hhero .frow .fin{max-width:100%}
+.wlist{display:block}
+.wrow{display:flex;gap:16px;align-items:center;padding:16px 2px;border-bottom:1px solid rgba(0,0,0,.07)}
+.wrow:last-child{border-bottom:0}
+.wrow .rimg{flex:0 0 90px;width:90px;height:126px;display:flex;align-items:center;justify-content:center}
+.wrow .rimg img{max-width:100%;max-height:100%;object-fit:contain;display:block;filter:drop-shadow(0 3px 5px rgba(60,40,20,.14))}
+.wrow .rinfo{flex:1 1 auto;min-width:0}
+.wrow .rname{font-size:15px;font-weight:700;letter-spacing:.03em;line-height:1.3;color:var(--ink,#22322a);display:block}
+.wrow .ren{font-size:8px;letter-spacing:.12em;color:var(--acc,#a8873f);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrow .rmeta{font-size:10px;letter-spacing:.02em;color:#8b9089;margin-top:6px}
+.wrow .rline{font-size:11.5px;line-height:1.65;color:#5a635a;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wrow .rgo{font-size:10px;letter-spacing:.06em;color:var(--acc,#a8873f);margin-top:9px;display:inline-block}
+.hman{padding:32px 2px 4px;text-align:center}
+.hmanE{padding:0;margin:-15px -16px -17px;text-align:left;display:flex;align-items:stretch;min-height:250px}
+.hmanE .hei{flex:0 0 40%;position:relative;background:transparent;overflow:hidden}
+.hmanE .hei:before{content:'';position:absolute;inset:30px 8px 30px 26px;border:1px solid rgba(255,255,255,.5);z-index:3;pointer-events:none}
+.hmanE .hei:after{content:'';position:absolute;top:22px;bottom:22px;left:18px;right:0;z-index:2;pointer-events:none;box-shadow:inset 0 0 30px rgba(58,38,12,.22);background:linear-gradient(90deg,rgba(248,242,230,0) 68%,rgba(248,242,230,.88) 100%)}
+.hmanE .hei img{position:absolute;top:22px;bottom:22px;left:18px;right:0;width:calc(100% - 18px);height:calc(100% - 44px);object-fit:cover;display:block}
+.hmanE .het{flex:1 1 auto;padding:24px 18px 22px 8px;display:flex;flex-direction:column;justify-content:center}
+.hmanE .hmq{font-size:calc(15px * var(--fsB,1));line-height:1.9;letter-spacing:.02em;font-weight:600;color:#1c2f26;text-align:left}
+.hmanE .hmrule{margin:14px 0 4px}
+.hmanE .hmlist{gap:0}
+.hmanE .hmi{padding:8px 0;gap:4px;align-items:flex-start}
+.hmanE .hmi b{font-size:12.5px;letter-spacing:.12em;text-indent:0}
+.hmanE .hmi span{font-size:10px;line-height:1.62}
+.hman .hmq{margin:0;font-size:calc(14.5px * var(--fsB,1));line-height:1.95;letter-spacing:.03em;color:#22322a}
+.hman .hmrule{display:block;width:38px;height:1px;background:var(--acc);opacity:.5;margin:20px auto 22px}
+.hman .hmlist{margin-top:0;display:flex;flex-direction:column;gap:18px}
+.hman .hmi{display:flex;flex-direction:column;gap:5px}
+.hman .hmi b{font-size:12px;font-weight:700;letter-spacing:.24em;color:var(--acc);text-indent:.24em}
+.hman .hmi span{font-size:11.5px;line-height:1.8;letter-spacing:.03em;color:#5a635a}
+.hmanB .het{padding:20px 14px 18px 8px}
+.hmanB .hb-k{font-size:9px;letter-spacing:.3em;color:#9a8a63;text-indent:.3em;margin:0}
+.hmanB .hb-t{font-size:calc(18px * var(--fsB,1));font-weight:700;letter-spacing:.1em;color:#1b3027;line-height:1.32;margin:3px 0 0;font-family:"Songti SC","SimSun","STSong",serif}
+.hmanB .hmrule{width:18px;margin:8px 0 2px}
+.hmanB .hmlist{gap:0}
+.hmanB .hmi{padding:5px 0;gap:3px;align-items:flex-start}
+.hmanB .hmi+.hmi{border-top:1px solid rgba(168,135,63,.16)}
+.hmanB .hb-ln{display:flex;align-items:center;gap:6px;line-height:1}
+.hmanB .hb-ln:after{content:"";flex:1;height:1px;margin-left:2px;background:linear-gradient(to right,rgba(168,135,63,.42),rgba(168,135,63,0))}
+.hmanB .hb-tag{font-style:normal;font-size:7.5px;letter-spacing:.08em;color:#8a6a28;border:1px solid rgba(168,135,63,.5);border-radius:2px;padding:1px 3.5px;background:rgba(255,255,255,.5);white-space:nowrap;line-height:1.5}
+.hmanB .hmi b{font-size:12px;letter-spacing:.12em;text-indent:0;color:#a8873f}
+.hmanB .hmi span{font-size:10px;line-height:1.6;color:#4f5a53;text-align:justify;text-justify:inter-ideograph;letter-spacing:.01em}
+
+.pvpage .hhero .frow{cursor:default}
+.page h1{font-size:26px;line-height:1.15;margin:0 0 8px;font-weight:700;letter-spacing:-.01em}
+.page.noanim .blk{opacity:1!important;animation:none!important;transform:none!important}
+.page .csub{font-size:calc(12px * var(--fsS,1));color:var(--acc);margin-bottom:7px;font-weight:600;white-space:nowrap;letter-spacing:.005em}
+.page .whero .wname{font-size:calc(19px * var(--fsH,1));line-height:1.15;font-weight:800;margin:0}
+/* 02 头图右侧整组（酒名/英文/评级/标签）统一 1.2 倍，瓶图与白框不动；四款通用 */
+.page .whero .wname{font-size:calc(22.8px * var(--fsH,1));white-space:nowrap}
+.page .whero .csub{font-size:calc(14.4px * var(--fsS,1));margin-bottom:8.4px}
+.page .whero .rate{margin:8.4px 0 10.8px;min-height:20px;gap:2.4px}
+.page .whero .rate i{font-size:16.8px}
+.page .whero .tagrow{gap:6px;margin-top:0}
+.page .whero .tagrow b{font-size:10.8px;padding:2.4px 7.2px}
+.page .whero>div:last-child{max-width:100%}
+.page .cdesc{font-size:calc(11px * var(--fsB,1));line-height:1.55;color:#4b5563}
+.page .cimg{margin-top:14px;height:78px;border:1px dashed #b9c3d2;border-radius:8px;display:grid;place-items:center;font-size:9px;color:#7b8598;background:rgba(255,255,255,.55);letter-spacing:.02em}
+.frame.desktop .hero-h{min-height:290px}
+.tagrow{display:flex;gap:5px;margin-top:9px}
+.tagrow b{font-size:9px;padding:2px 6px;border-radius:calc(var(--r,10px) * 0.5 + 1px);background:var(--sub);color:var(--ink);font-weight:600}
+.toolbar{display:flex;gap:6px;padding:8px 12px;background:#fff;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink3);align-items:center}
+
+/* ── 版型（页面级）作用到画布 ── */
+.page[data-lay=narrow] .blk{padding-left:11%;padding-right:11%}
+.page[data-lay=full] .blk{padding-left:0;padding-right:0}
+.page[data-lay=full] .blk .hd{padding:0 12px}
+.page[data-lay=duo] .grid2{gap:16px}
+.page[data-lay=mag] .blk:nth-child(odd){padding-right:26%}
+.page[data-lay=mag] .blk:nth-child(even){padding-left:26%}
+.page[data-lay=panel] .blk{padding:10px 12px 12px}
+.page[data-lay=panel] .grid4{gap:5px}
+.page[data-lay=split] .hero-h{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-height:230px;align-content:center}
+.page[data-lay=timeline] .skrow{border-left:2px solid var(--acc);padding-left:9px;border-bottom:0}
+.page[data-lay=grid] .grid3{grid-template-columns:1fr 1fr}
+.frame.desktop .page[data-lay=grid] .grid3{grid-template-columns:repeat(3,1fr)}
+.frame.desktop .page[data-lay=grid] .grid2{grid-template-columns:repeat(3,1fr)}
+.laythumb{flex:none;width:46px;height:32px;border:1px solid #cfd8e4;border-radius:5px;background:#f7f9fc;padding:3px;display:grid;gap:2px;overflow:hidden}
+.laythumb i{background:#b4c2d6;border-radius:1px;display:block}
+.laygrid{display:grid;gap:7px}
+.laydims{display:grid;gap:3px;margin:2px 0 12px}
+.laydims div{display:flex;gap:8px;font-size:11px;color:var(--ink2);border-bottom:1px dashed var(--line2);padding:3px 0}
+.laydims div b{flex:none;width:64px;color:var(--ink3);font-weight:700;font-size:10.5px;letter-spacing:.03em}
+
+/* 检查器 */
+.insp h5{margin:0 0 3px;font-size:13px;font-weight:800;letter-spacing:-.01em}
+.insp .sub{color:var(--ink3);font-size:11.5px;margin:0 0 12px;line-height:1.65}
+.insp h6{margin:16px 0 8px;font-size:10.5px;letter-spacing:.12em;color:var(--ins);font-weight:800;display:flex;align-items:center;gap:6px}
+.insp h6:before{content:"";width:3px;height:11px;border-radius:2px;background:var(--ins);display:block}
+.fld{margin-bottom:12px}
+.fld>label{display:block;font-size:10.5px;color:var(--ink3);letter-spacing:.04em;margin-bottom:5px;font-weight:700}
+.fld input[type=text],.fld input[type=number],.fld select{width:100%;height:33px;padding:0 9px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);font:inherit;font-size:12.5px}
+.fld input:focus,.fld select:focus{outline:0;border-color:var(--ins);box-shadow:0 0 0 3px var(--ins-soft)}
+.fld .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chk{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--line3);cursor:pointer}
+.chk:last-child{border-bottom:0}
+.chk input{margin:2px 0 0;accent-color:var(--ins);width:14px;height:14px}
+.chk b{font-weight:700;font-size:12px;display:block}
+.chk em{font-style:normal;color:var(--ink3);font-size:10.5px;display:block;line-height:1.45;margin-top:1px}
+.pick{display:grid;gap:7px}
+.opt{display:flex;gap:9px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff;text-align:left;width:100%}
+.opt:hover{border-color:#a9b6c9;background:#fbfcfe}
+.opt[aria-pressed=true]{border-color:var(--ins);box-shadow:0 0 0 2px var(--ins-soft);background:#fffdf9}
+.sw{display:flex;flex:none;border-radius:5px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.sw i{width:13px;height:26px;display:block}
+.opt .tx b{display:block;font-size:12px;font-weight:700}
+.opt .tx small{display:block;color:var(--ink3);font-size:10.5px;line-height:1.45;margin-top:1px}
+.pill{font-size:10px;padding:1px 6px;border-radius:999px;border:1px solid;margin-left:auto;white-space:nowrap;font-weight:700}
+.pill.rec{color:var(--ok);border-color:#bfe3cd;background:#effaf3}
+.pill.ok{color:var(--warn);border-color:#ecdcae;background:#fdf7e7}
+.pill.no{color:var(--bad);border-color:#f0cfcb;background:#fdf1ef}
+.seclist{display:grid;gap:5px}
+.secitem{display:flex;align-items:center;gap:6px;padding:5px 7px;border:1px solid var(--line2);border-radius:7px;background:#fcfdfe;font-size:12px}
+.secitem span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.secitem .mini{font:10px var(--mono);color:var(--ink3);font-weight:400;flex:none}
+.secitem.sel{border-color:var(--cv);background:var(--cv-soft)}
+.iconbtn{width:22px;height:22px;border-radius:5px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;font-size:11px;color:var(--ink2);padding:0;flex:none}
+.iconbtn:hover{background:var(--ins-soft);border-color:var(--ins-line);color:var(--ins)}
+.hr{height:1px;background:var(--line2);margin:14px 0}
+.bank{display:flex;flex-wrap:wrap;gap:5px}
+.bank button{padding:5px 8px;border:1px dashed #b9c6d8;border-radius:6px;background:#fbfcfe;font-size:11.5px;color:var(--ink2);font-weight:600}
+.bank button:hover{border-color:var(--ins);color:var(--ins);background:var(--ins-soft)}
+.bank button:disabled{opacity:.35;cursor:not-allowed}
+.bank button i{font-style:normal;font-family:var(--mono);font-size:9px;opacity:.6;margin-left:3px}
+.budget{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pagetabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+.pagetab{padding:9px;border:1px solid var(--line);border-radius:8px;background:#fff;text-align:left}
+.pagetab b{display:block;font-size:12px;font-weight:700}
+.pagetab small{display:block;font-size:10px;color:var(--ink3);margin-top:2px}
+.pagetab[aria-pressed=true]{border-color:var(--cv);background:var(--cv-soft);box-shadow:0 0 0 2px rgba(13,148,136,.12)}
+.pagetab[aria-pressed=true] b{color:#0b6f66}
+
+/* 抽屉 */
+.drawer{position:fixed;left:0;right:0;bottom:0;background:var(--spec);color:var(--spec-ink);z-index:9;height:36px;overflow:hidden;display:flex;flex-direction:column;transition:height .3s var(--ease);border-top:2px solid var(--gold)}
+/* 裁剪弹窗 */
+.cropmask{position:fixed;inset:0;background:rgba(12,16,22,.62);z-index:99;display:flex;align-items:center;justify-content:center;padding:24px}
+.cropmask[hidden]{display:none}
+.cropbox{background:#fff;border-radius:12px;box-shadow:0 24px 60px rgba(8,12,20,.35);width:min(420px,94vw);padding:14px 14px 12px;display:flex;flex-direction:column;gap:10px}
+.crophead{display:flex;flex-direction:column;gap:3px}
+.crophead b{font-size:13px;color:var(--cv)}
+.crophead span{font-size:10.5px;color:#7b8494;line-height:1.5}
+.cropstage{position:relative;width:100%;aspect-ratio:1;overflow:hidden;background:#101318;border-radius:8px;cursor:grab;touch-action:none}
+.cropstage.grab{cursor:grabbing}
+.cropstage img{position:absolute;left:0;top:0;max-width:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.cropstage i{position:absolute;background:rgba(255,255,255,.5);pointer-events:none}
+.cropstage .cl,.cropstage .cr{left:50%;width:1px;height:100%;top:0}
+.cropstage .ct,.cropstage .cb{top:50%;height:1px;width:100%;left:0}
+.cropzoom{display:flex;align-items:center;gap:8px;font-size:10.5px;color:#5d6675;font-weight:700}
+.cropzoom input{flex:1;accent-color:#14372c}
+.cropzoom b{width:38px;text-align:right;font-variant-numeric:tabular-nums;color:var(--cv)}
+.cropfoot{display:flex;align-items:center;gap:8px}
+.cropfoot .cropinfo{margin-right:auto;font-size:10px;color:#8a93a1}.drawer.open{height:46vh}
+.drawer .dh{height:34px;display:flex;align-items:center;gap:10px;padding:0 14px;cursor:pointer;flex:none}
+.drawer .dh b{font-size:12px;letter-spacing:.06em;color:var(--gold);font-weight:800}
+.drawer .dh span{font-size:11px;color:#78828f}
+.drawer .dh .sp{margin-left:auto;display:flex;gap:8px}
+.drawer pre{flex:1;min-height:0;margin:0;padding:0 14px 16px;overflow:auto;white-space:pre-wrap;font:11.5px/1.75 var(--mono);color:#d5dde9}
+@media(max-width:1200px){.work{grid-template-columns:212px minmax(0,1fr) 312px}}
+@media(max-width:1120px){.work{grid-template-columns:186px minmax(0,1fr) 292px}}
+/* 入场动效：按动效基调的 --dur / --stag 跑，只在进视口时播一次 */
+@keyframes blkUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes blkRitual{from{opacity:0;transform:translateY(16px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+@keyframes blkQuiet{from{opacity:0}to{opacity:1}}
+.page[data-mot] .blk{opacity:0}
+.page[data-mot] .blk.in{opacity:1;animation:blkUp var(--dur,600ms) var(--ease) both;animation-delay:calc(var(--i,0) * var(--stag,60ms))}
+.page[data-mot=quiet] .blk.in{animation-name:blkQuiet}
+.page[data-mot=ritual] .blk.in{animation-name:blkRitual}
+@media(prefers-reduced-motion:reduce){.page[data-mot] .blk{opacity:1;animation:none}}
+/* 暂停：整张画布零动画零过渡，纯静态 */
+.page.paused,.page.paused *{animation:none!important;transition:none!important}
+.page.paused .blk{opacity:1!important;transform:none!important;filter:none!important}
+</style>
+<script>
+window.__PUB_S = {"step":4,"name":"一棵藤酒庄","goal":"产品转化","audience":"30–45 岁红酒消费者 / 经销商","kpi":"点开详情≥3 款，加微≥20 人","tech":["微信内打开","纯静态单文件","要可分享链接","需要多页面"],"bp":"phone","page":"home","sel":"manifesto","layout":{"home":"grid","detail":"narrow"},"wine":6,"draftKey":"wineHero:6","draft":{"img":"assets/wines/pear-cut.png","name":"雪漠 · 梨酒","en":"XUEMO PEAR WINE","type":"甜型果酒","vol":"5%vol","cap":"500ml"},"secName":{"buy":"实例照片","wineHero":"酒款","flavor":"风味","footer":"地址","manifesto":"品牌"},"copy":{"home":{"h":"","s":"","d":"","img":""},"detail":{"h":"","s":"","d":"","img":""}},"pages":{"home":{"secs":["hero","manifesto","wineList","footer"]},"detail":{"secs":["crumb","wineHero","specs","flavor","notes","pairing","buy","related","footer"]}},"pal":"cellar","type":"std","rad":"20","mot":"ritual","tf":"adobeming","bf":"notosans","wf":"zhongsong","ef":"trajanpro","vis":{"scope":"page","home":{"pal":"deco"},"detail":{"pal":"cellar"}},"skills":["html","mobile","kit","moments","qa","pony"],"moP":{"manifesto":0},"budgetF":300,"budgetI":1.5,"checks":[0,1,2,3,4,5,6,7,8,9],"route":"hash","data":"js","hero":{"kk":"河北龙泉葡萄酒有限公司 · 怀来桑园镇","tt":"龙泉酒庄","sub":"中国葡萄之乡 · 沙城产区核心，南望老君山，北临永定河湿地","v1":"1995年","l1":"建庄","v2":"3000 吨","l2":"年产量","foot":"中国长城葡萄酒原酒供应商 · G100 国际葡萄酒及烈酒评选赛 金奖","en":"LONGQUAN WINERY","v3":"13267 ㎡","l3":"厂区占地","capT":"","s1":"酿酒","s2":"灌酒","s3":"贴标","s4":"装箱","s5":"蒸馏","s6":"脱醇","capH":"加工能力"},"man":{"q":"龙泉酒庄    佳酿天成","b1":"一棵藤","n1":"沉稳、雅致与醇厚为调性，富有层次的风味与低调奢华的品位","b2":"黄金地带","n2":"柔顺的口感和饱满的果香，轻松自在的日常饮酒品位","b3":"雪漠","n3":"清新果香、柔和甜润和轻盈口感，甜美自在的生活情调","t1":"高端","t2":"餐酒","t3":"果酒·甜酒"},"firm":{"name":"河北龙泉葡萄酒有限公司","addr":"河北省张家口市怀来县桑园镇后郝窑村","tel":""},"wopen":false};
+(function(){
+  var raw = window.fetch;
+  window.fetch = function(u, o){
+    var url = String((u && u.url) ? u.url : u);
+    var m = (((o && o.method) || 'GET')).toUpperCase();
+    var ok = function(obj){ return Promise.resolve(new Response(JSON.stringify(obj), {status:200, headers:{'Content-Type':'application/json'}})); };
+    if (url.indexOf('/api/project') === 0) return m === 'GET' ? ok({S: window.__PUB_S}) : ok({ok:true});
+    if (url.indexOf('/api/') === 0) return ok({ok:true, list:[]});
+    return raw.apply(window, arguments);
+  };
+})();
+</script><style>
+/* ── 发布版覆盖（build-pub.ps1 自动生成，勿手改） ── */
+body.pub{background:#fff!important;overflow:auto!important}
+body.pub>.bar,body.pub>.work,body.pub>.drawer,body.pub .cropmask,body.pub .tplmask,body.pub .zoommask{display:none!important}
+body.pub .pv,body.pub .pv[hidden]{position:static!important;inset:auto!important;display:block!important;background:#fff!important}
+body.pub .pvbar{display:none!important}
+body.pub .pvstage{display:block!important;padding:0!important;background:#fff!important;overflow:visible!important}
+body.pub #pvPage .hd{display:none!important}
+body.pub .pvpage{width:100%!important;max-width:480px!important;height:auto!important;min-height:100vh!important;aspect-ratio:auto!important;margin:0 auto!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
+</style></head>
+<body>
+<div class="bar">
+  <div class="logo"><img class="mark" src="assets/brand-logo.png" alt="龙泉酒庄">龙泉酒庄网页项目<em title="只记功能增删改；改酒的数据/文案不动这个号">功能 v101</em></div>
+  <span class="file" id="fileName" data-act="nameEdit" title="点一下改工程名（回车保存 / Esc 放弃）">未命名网站</span>
+  <div class="right">
+    <button class="btn ghost sm" data-act="newProj" id="newProjBtn" title="新建空白工程：色板/字阶/圆角/动效与页面结构照旧，酒款数据与图片清空">新建工程</button>
+    <button class="btn ghost sm" data-act="undoBlk" id="undoBtn" title="把选中板块的上一步操作退回去（清空、删图、改字段都能退）">↶ 上一步</button>
+    <button class="btn ghost sm" data-act="clearSec" id="clearBtn" title="只清当前选中这块里的内容，区块和版式不动">清空</button>
+    <button class="btn" data-act="sample" title="打开模板库：看缩略图选模板，也能把现在这一版存成模板">模板库</button>
+    <button class="btn" data-act="openProj" title="已保存的工程版本，带缩略图，选一版整份装回来">加载工程</button>
+    <button class="btn saveall" data-act="saveAll" id="saveAllBtn" title="把三款酒写回工程文件 + 把流程/版型/色板等状态存下来">保存工程</button>
+    <button class="btn pvbtn" data-act="openPv" title="去掉所有编辑标记，按手机宽度看真实样子">预览网页</button>
+    <button class="btn pri" data-act="openDrawer">看开工单</button>
+  </div>
+</div>
+
+<div class="work">
+  <aside class="rail" id="rail"></aside>
+  <div class="wmenu" id="wineMenu" hidden></div>
+  <section class="canvas">
+    <div class="cbar">
+      <div class="seg blue" id="pageSeg"></div>
+      <span class="dvd"></span>
+      <div class="seg" id="bpSeg">
+        <button data-act="bp" data-id="phone">手机 390</button>
+        <button data-act="bp" data-id="desktop">桌面 1440</button>
+      </div>
+      <div class="seg" id="pauseSeg"></div>
+      <div class="seg wine" id="wineSeg" style="font-size:11px"></div>
+      <span class="tip" id="canvasTip"></span>
+    </div>
+    <div class="stage">
+      <div class="frame" id="frame">
+        <div class="chrome"><i></i><i></i><i></i><span id="frameUrl">yoursite.doubao.link</span></div>
+        <div class="page" id="page"></div>
+        <div class="toolbar"><span id="frameMeta"></span><span class="style-tip" style="margin-left:auto"></span><span>滚动=真实顺序</span></div>
+      </div>
+    </div>
+  </section>
+  <aside class="insp" id="insp"></aside>
+</div>
+
+<div class="drawer" id="drawer">
+  <div class="dh" data-act="toggleDrawer">
+    <b>开工单</b><span id="drawerHint">七步填完 → 展开复制给我</span>
+    <span class="sp">
+      <button class="btn sm" data-act="copy" id="copyBtn">复制</button>
+      <button class="btn sm ghost" data-act="toggleDrawer" style="color:#8d96a3">收起</button>
+    </span>
+  </div>
+  <pre id="spec"></pre>
+</div>
+
+<!-- 裁剪弹窗：选完图先进这里，拖动 + 缩放自由调，确定后上传 -->
+<div class="cropmask" id="cropMask" hidden>
+  <div class="cropbox">
+    <div class="crophead"><b>裁剪酒款照片</b><span>拖动调位置 · 滑杆缩放（可缩到整张都进来，留白是白底）· 框内就是成品</span></div>
+    <div class="cropstage" id="cropStage">
+      <img id="cropImg" alt="">
+      <i class="cl"></i><i class="cr"></i><i class="ct"></i><i class="cb"></i>
+    </div>
+    <div class="cropzoom"><span>缩放</span><input type="range" id="cropZoom" min="60" max="400" value="100"><b id="cropZoomVal">1.0×</b></div>
+    <div class="cropfoot"><span class="cropinfo" id="cropInfo">输出 480×480 PNG</span>
+      <button class="btn-sec" id="cropCancel">取消</button>
+      <button class="btn-pri" id="cropOk">确定裁剪</button></div>
+  </div>
+</div>
+
+<!-- 预览网页：去掉编辑标记，按手机宽度看真实效果 -->
+<div class="pv" id="pv" hidden>
+  <div class="pvbar">
+    <b>预览网页</b>
+    <div class="pvseg" id="pvSeg"></div>
+    <span class="pvtip" id="pvTip">手机 390 宽 · 可滚动 · 空白处按真实网页留白</span>
+    <button class="pvx" data-act="closePv">关闭 ✕</button>
+  </div>
+  <div class="pvstage"><div class="page pvpage" id="pvPage"></div></div>
+</div>
+
+<!-- 点图看全图 -->
+<div class="zoommask" id="zoomMask" hidden>
+  <img id="zoomImg" alt="">
+  <div class="ztip">点任意处关闭</div>
+</div>
+
+<div class="tplmask" id="tplMask" hidden>
+  <div class="tplbox">
+    <div class="tplhead">
+      <b id="tplTitle">模板库</b>
+      <span id="tplDesc">缩略图就是真实页面；点「载入」把这套版型＋数据装回来</span>
+      <button class="tplx" data-act="tplClose">关闭 ✕</button>
+    </div>
+    <div class="tplgrid" id="tplGrid"></div>
+    <div class="tplfoot" id="tplFoot">
+      <input class="tplin" id="tplName" maxlength="20" placeholder="给这一版起个名字，例：龙泉·第一版（不填自动用时间）">
+      <button class="btn saveall" data-act="tplSave">把当前项目存为模板</button>
+      <span class="tplhint" id="tplHint"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+var MINI=(location.search.match(/[?&]mini=([^&]+)/)||[])[1]||'';
+/* ═════ 数据 ═════ */
+var PAL=[
+  {id:'deco',name:'米白金 Art Deco',hex:['#f8f2e6','#eae0cb','#a8873f','#14372c'],src:'模板-酒单ArtDeco（已验证）',note:'米白纸底 + 金线 + 墨绿，最稳的一版'},
+  {id:'cellar',name:'酒窖勃艮第',hex:['#f4eade','#e6d6c3','#6e1423','#2b2b2b'],src:'参考 Cellar Burgundy 系列（#6E1423 酒红 / #F4EADE 米白）',note:'正红只用在标题与按钮，像酒标里的老酒窖'},
+  {id:'emerald',name:'石灰岩墨绿',hex:['#f2f1ec','#e0e2d8','#0d4c3c','#22282a'],src:'参考 Harrods Emerald #0D4C3C + 石灰岩中性灰',note:'冷灰打底、深绿做重音，克制的老钱感'},
+  {id:'champagne',name:'香槟古铜',hex:['#fbf6ec','#f0e3cb','#8a6430','#2a2419'],src:'参考香槟金 / ivory + 古铜金属色',note:'比 Art Deco 更暖更淡，礼盒与节庆场合适用'},
+  {id:'clay',name:'陶土沙岩',hex:['#f7ede4','#ead7c3','#9e4a26','#35251c'],src:'参考 terracotta 陶土色系 + 沙岩中性',note:'暖橙棕，乡土与手工感，适合山庄/民宿调性'}
+];
+var TYPES=[
+  {id:'compact',name:'紧凑 34/22/14',h1:34,h2:22,b:14,src:'mobile-native 规范'},
+  {id:'std',name:'标准 40/26/16',h1:40,h2:26,b:16,src:'通用'},
+  {id:'bold',name:'大标题 54/30/16',h1:54,h2:30,b:16,src:'品牌首屏常用'},
+  {id:'mag',name:'杂志感 64/32/15',h1:64,h2:32,b:15,src:'品牌/艺术向'}
+];
+var RAD=[{id:'0',name:'直角 0'},{id:'10',name:'轻圆角 10'},{id:'20',name:'大圆角 20'}];
+var MOT=[
+  {id:'quiet',name:'克制',dur:400,stag:0,note:'只做透明度与 8px 位移，信息密集页首选'},
+  {id:'std',name:'标准',dur:600,stag:60,note:'入场 600ms + 60ms 级联，最稳'},
+  {id:'ritual',name:'仪式感',dur:900,stag:80,note:'遮罩揭示、长缓动，品牌页用，注意别卡'}
+];
+var FONTS=[
+  {id:'zhongsong',name:'华文中宋（本机）',use:'酒名/品牌名 首选',fam:"'华文中宋',STZhongsong,'SimSun',serif"},
+  {id:'fzbaosong',name:'方正报宋（本机）',use:'酒名备选 更秀',fam:"'方正报宋_GBK','FZBSJW--GB1-0','SimSun',serif"},
+  {id:'adobeming',name:'Adobe 明体 Light',use:'Art Deco 标题',fam:"'Adobe Ming Std','PMingLiU-ExtB',serif"},
+  {id:'trajanpro',name:'Trajan Pro 3（本机）',use:'英文酒标 首选',fam:"'Trajan Pro 3','Trajan Pro','Times New Roman',serif"},
+  {id:'garamondpro',name:'Adobe Garamond Pro（本机）',use:'英文备选 更柔',fam:"'Adobe Garamond Pro',Garamond,serif"},
+  {id:'instrument',name:'Instrument Serif',use:'英文年份/酒庄名',fam:"'Instrument Serif',Georgia,serif"},
+  {id:'fraunces',name:'Fraunces',use:'英文标题',fam:"Fraunces,Georgia,serif"},
+  {id:'notosans',name:'思源黑体',use:'正文/几何标题',fam:"'Noto Sans SC','Microsoft YaHei',sans-serif"},
+  {id:'simhei',name:'黑体',use:'数据大字',fam:"SimHei,'Microsoft YaHei',sans-serif"},
+  {id:'msyhl',name:'微软雅黑 Light',use:'极简正文',fam:"'Microsoft YaHei Light','Microsoft YaHei',sans-serif"},
+  {id:'simkai',name:'楷体',use:'国潮副标',fam:"KaiTi,'华文楷体',serif"},
+  {id:'simsun',name:'宋体',use:'说明文字',fam:"SimSun,serif"}
+];
+/* pg: home=首页清单 detail=二级详情 both */
+var LAYOUTS=[
+  {id:'narrow',name:'单栏居中',grid:'1 栏 · 内容宽 78% · 页边距 11%',dens:'每屏 3–4 个元素，留白最大',use:'品牌叙事、详情页长文与参数',note:'留白=高端；上下滑最省力'},
+  {id:'full',name:'通栏大图',grid:'1 栏满宽 · 图出血 · 文字内缩',dens:'每屏 1–2 个元素',use:'首屏主视觉、酒庄实景',note:'冲击最强，图必须压（首屏预算）'},
+  {id:'duo',name:'双栏图文',grid:'2 栏 50/50 · 沟槽 16 · 可镜像交替',dens:'每屏 2 个元素，图文平衡',use:'产品故事、参数+图、配餐',note:'左右交替能打破单调'},
+  {id:'grid',name:'卡片网格',grid:'手机 2 列 / 桌面 3 列 · 沟槽 8–12',dens:'每屏 4–6 张卡，效率最高',use:'酒款汇总清单（首页默认）',note:'清单页就靠它一屏多款'},
+  {id:'mag',name:'杂志拼贴',grid:'错位栅格 · 大小混排 · 大边距',dens:'每屏 3–5 个元素，节奏感强',use:'品牌故事、图集、艺术联名',note:'好看但难维护，内容要够'},
+  {id:'panel',name:'数据面板',grid:'等宽小卡行 · 4 列数字 · 紧凑内边距',dens:'每屏 6–8 个元素，最密',use:'数据条、招商、产区对比',note:'信息效率优先，情绪最弱'},
+  {id:'split',name:'首屏分屏',grid:'左右 50/50 · 一图一文',dens:'首屏 2 个元素',use:'首页首屏（图 + 一句话 + 一个按钮）',note:'首屏决策最快，适合微信里打开'},
+  {id:'timeline',name:'纵向时间轴',grid:'单列 + 左侧竖线 · 步骤等距',dens:'每屏 2–3 步',use:'酿造工艺、年份故事',note:'步骤感强，超过 6 步会显长'}
+];
+var LAYDIMS=[
+  ['栅格','几栏、栏宽、沟槽、页边距——决定"骨相"'],
+  ['密度','每屏放几个元素：3–4 舒适，6+ 密集'],
+  ['图文比','图主导 / 平衡 / 文字主导'],
+  ['首屏策略','满屏沉浸，还是首屏就见到清单'],
+  ['留白','大留白显高端，紧凑显效率'],
+  ['断点退让','手机几栏退成 1 栏、图改纵向'],
+  ['转化目标','浏览型（清单）还是决策型（详情/询价）']
+];
+/* 三款实装酒（龙泉酒庄 · 沙城产区），图在 assets/wines/ */
+var WINES=[
+  {id:'yiketeng',name:'一棵藤 · 赤霞珠',en:'YIKETENG CABERNET SAUVIGNON',img:'assets/wines/cabernet-yiketeng-240-trim.png',stars:5,type:'干红',
+   grape:'赤霞珠',vol:'14%vol',cap:'750ml',region:'沙城产区',year:'2020',oak:'大磅瓶',
+   line:'橡木桶陈酿，黑加仑与雪松，单宁细',rate:'r-red',
+   note:'酒色深邃如宝石红，黑醋栗与成熟李子的香气缓缓绽放，伴随橡木桶赋予的香草、烘烤和淡淡雪松气息。入口醇厚饱满，单宁细腻紧致，果香与橡木香层层交融，余韵悠长。搭配炭烤牛排、红烧牛肉或熟成芝士，尤能展现其丰富层次。',
+   pair:'炭烤肋眼牛排 / 迷迭香羊排 / 陈年硬质奶酪',pairs:'炭烤肋眼牛排|assets/pair/yiketeng-1.jpg?v=91;迷迭香羊排|assets/pair/yiketeng-2.jpg?v=91;陈年硬质奶酪|assets/pair/yiketeng-3.jpg?v=91',flavor:[22,56,78,76],price:'待定',photoFull:'assets/wines/-_20260301162705_30_156--1219190107.png|',photos:'assets/wines/-_20260301162705_30_156-1219190107.png|'},
+  {id:'golden',name:'黄金地带 · 赤霞珠',en:'GOLDEN ZONE CABERNET SAUVIGNON',img:'assets/wines/golden-cut.png',stars:5,type:'干红',
+   grape:'赤霞珠',vol:'13.5%vol',cap:'750ml',region:'沙城产区',year:'2022',oak:'大磅瓶',
+   line:'不过桶，红樱桃与紫罗兰，果味直给',rate:'r-gold',
+   note:'酒体呈现鲜亮的宝石红色，散发着黑醋栗、黑樱桃与淡淡紫罗兰的清新香气。入口果味饱满，酸度明快，单宁适度，酒体流畅自然，余味清爽，洋溢着鲜活的果香。',
+   pair:'番茄罗勒意面 / 香草烤鸡 / 意式冷切拼盘',pairs:'番茄罗勒意面|assets/pair/golden-1.jpg?v=91;香草烤鸡|assets/pair/golden-2.jpg?v=91;意式冷切拼盘|assets/pair/golden-3.jpg?v=91',flavor:[32,60,56,58],price:'待定',photoFull:'assets/wines/--full-1220190306.png|',photos:'assets/wines/--1220190306.png|'},
+  {id:'marselan',name:'一棵藤 · 马瑟兰',en:'YIKETENG MARSELAN',img:'assets/wines/marselan-yiketeng-240-trim.png',stars:5,type:'干红',
+   grape:'马瑟兰',vol:'14.5%vol',cap:'750ml',region:'沙城产区',year:'2020',oak:'大磅瓶',
+   line:'橡木桶陈酿，蓝莓与紫罗兰，酒体饱满',rate:'r-premium',
+   note:'酒体色泽浓郁，泛着深宝石红的光泽。黑莓、桑葚与成熟李子的果香交织，伴随橡木桶带来的香草、烘烤和淡淡可可气息。入口醇厚柔顺，单宁细腻，果味与木香层层展开，余韵悠长，带有微妙的香料气息。',
+   pair:'孜然烤羊腿 / 黑椒牛柳 / 70% 黑巧克力',pairs:'孜然烤羊腿|assets/pair/marselan-1.jpg?v=91;黑椒牛柳|assets/pair/marselan-2.jpg?v=91;70% 黑巧克力|assets/pair/marselan-3.jpg?v=91',flavor:[36,50,70,86],price:'待定',photoFull:'assets/wines/-_20260301162703_29_156--1219190013.png|',photos:'assets/wines/-_20260301162703_29_156-1219190013.png|'},
+  {id:'xuemo',name:'雪漠 · 甜桃红',en:'XUEMO SWEET ROSE',img:'assets/wines/peach-cut.png',stars:5,type:'甜型',
+   grape:'龙眼葡萄',vol:'9%vol',cap:'750ml',region:'沙城产区',year:'2017',oak:'波尔多瓶',
+   line:'甜型桃红，蜜桃与荔枝，冰镇更顺',rate:'r-fruit',
+   note:'酒体呈玫瑰红，泛着晶莹的桃粉色光泽。散发着清新的水蜜桃、草莓与淡淡的荔枝香气。入口香甜柔顺，果味鲜活，酸甜平衡，余味清爽绵长，仿佛将夏日的清甜凝入杯中。',
+   pair:'蜜桃奶油挞 / 蓝纹奶酪配蜂蜜 / 香辣虾',pairs:'蜜桃奶油挞|assets/pair/xuemo-1.jpg?v=91;蓝纹奶酪配蜂蜜|assets/pair/xuemo-2.jpg?v=91;香辣虾|assets/pair/xuemo-3.jpg?v=91',flavor:[78,60,20,30],price:'待定',photoFull:'assets/wines/-_20260301162655_25_156--1219204022.png|',photos:'assets/wines/-_20260301162655_25_156-1219204022.png|'},
+  {id:'apricot',name:'雪漠 · 黄杏果酒',en:'XUEMO APRICOT WINE',img:'assets/wines/apricot-cut.png',stars:5,type:'甜型果酒',
+   grape:'石片黄杏',vol:'8%vol',cap:'375ml',region:'沙城产区',year:'2026',oak:'冰酒瓶',
+   line:'甜型果酒，黄杏与蜂蜜，冰镇更清',rate:'r-apricot',
+   note:'酒体呈浅金黄，像化开的杏酱透光。熟透的黄杏果香先上来，尾端一点杏仁与蜂蜜的暖；入口柔甜，酸度不高却把甜托住，不黏不腻，收口干净，余味留着杏皮的清。',
+   pair:'黄杏奶油挞 / 杏干杏仁拼盘 / 布里淋蜂蜜',pairs:'黄杏奶油挞|assets/pair/apricot-1.jpg?v=91;杏干杏仁拼盘|assets/pair/apricot-2.jpg?v=91;布里淋蜂蜜|assets/pair/apricot-3.jpg?v=91',flavor:[70,45,12,26],price:'待定',photoFull:'assets/wines/-_20260301162714_34_156--1219222136.png|',photos:'assets/wines/-_20260301162714_34_156-1219222136.png|'},
+  {id:'haitang',name:'雪漠 · 海棠果酒',en:'XUEMO CRABAPPLE WINE',img:'assets/wines/haitang-cut.png',stars:5,type:'甜型果酒',
+   grape:'海棠果',vol:'8%vol',cap:'500ml',region:'沙城产区',year:'2026',oak:'锥形瓶',
+   line:'甜型果酒，海棠清酸，冰镇更爽',rate:'r-haitang',
+   note:'酒体色泽红润透亮，散发着清新的果香，伴有淡淡的蜜甜气息。入口柔和清甜，海棠果特有的微酸与甜味相互交融，果味鲜活而饱满，甜而不腻，余味清爽悠长。',
+   pair:'果木烤鸭 / 糖醋小排 / 帕尔玛火腿配蜜瓜',pairs:'果木烤鸭|assets/pair/haitang-1.jpg;糖醋小排|assets/pair/haitang-2.jpg;帕尔玛火腿配蜜瓜|assets/pair/haitang-3.jpg',flavor:[64,58,10,24],price:'待定',photoFull:'assets/wines/-_20260301162711_33_156--1220180537.png|',photos:'assets/wines/-_20260301162711_33_156-1220180537.png|'},
+  {id:'pear',name:'雪漠 · 梨酒',en:'XUEMO PEAR WINE',img:'assets/wines/pear-cut.png',stars:5,type:'甜型果酒',
+   grape:'梨',vol:'5%vol',cap:'500ml',region:'沙城产区',year:'2026',oak:'锥形瓶',
+   line:'甜型果酒，梨香清甜，冰镇更爽',rate:'r-pear',
+   note:'酒体清澈明亮，散发着清新的鲜梨香气，伴有淡淡的蜜甜气息。入口柔顺甘甜，细腻的果香在口中缓缓散开，微微的果酸与甜味相映，甜而不腻，余味清润悠长。',
+   pair:'清蒸鲈鱼 / 香煎扇贝 / 轻乳酪蛋糕',pairs:'清蒸鲈鱼|assets/pair/pear-1.jpg;香煎扇贝|assets/pair/pear-2.jpg;轻乳酪蛋糕|assets/pair/pear-3.jpg',flavor:[72,40,8,18],price:'待定',photoFull:'assets/wines/-_20260301162746_38_156--1220180925.png|',photos:'assets/wines/-_20260301162746_38_156-1220180925.png|'},
+  {id:'longyan',name:'雪漠 · 龙眼甜白',en:'XUEMO SWEET WHITE',img:'assets/wines/longyan-cut.png',stars:5,type:'甜型',
+   grape:'龙眼葡萄',vol:'10%vol',cap:'750ml',region:'沙城产区',year:'2026',oak:'波尔多瓶',
+   line:'甜型白葡萄，蜜香清甜，冰镇更净',rate:'r-longyan',
+   note:'酒体呈浅金黄色，清澈透亮，散发着鲜梨、白桃与淡淡槐花蜜的香气。入口柔润清甜，细腻的果香伴着自然的酸度徐徐展开，甜而不腻，余味清新甘美。',
+   pair:'白灼基围虾 / 盐焗鸡 / 桂花糖藕',pairs:'白灼基围虾|assets/pair/longyan-1.jpg;盐焗鸡|assets/pair/longyan-2.jpg;桂花糖藕|assets/pair/longyan-3.jpg',flavor:[74,44,10,28],price:'待定',photoFull:'assets/wines/--full-1220183354.png|',photos:'assets/wines/--1220183354.png|'},
+  {id:'syrah',name:'一棵藤 · 西拉',en:'YIKETENG SYRAH',img:'assets/wines/syrah-cut.png',stars:5,type:'干红',
+   grape:'西拉',vol:'13.5%vol',cap:'750ml',region:'沙城产区',year:'2026',oak:'锥形波尔多瓶',
+   line:'干红，黑胡椒与黑莓，单宁紧实',rate:'r-red',
+   note:'酒体呈深紫红色，色泽浓郁透亮。散发着黑莓、黑樱桃与黑胡椒的香气，伴有淡淡的香料气息。入口醇厚饱满，单宁紧实细腻，果香浓郁，酸度平衡，余味悠长，带有鲜明的辛香韵味。',
+   pair:'红酒炖牛肉 / 烟熏鸭胸 / 普罗旺斯炖菜',pairs:'红酒炖牛肉|assets/pair/syrah-1.jpg;烟熏鸭胸|assets/pair/syrah-2.jpg;普罗旺斯炖菜|assets/pair/syrah-3.jpg',flavor:[30,54,70,74],price:'待定',photoFull:'assets/wines/--full-1220183338.png|',photos:'assets/wines/--1220183338.png|'},
+  {id:'select',name:'黄金地带 · 优选',en:'GOLDENBELT SELECT',img:'assets/wines/select-cut.png',stars:5,type:'干红',
+   grape:'赤霞珠',vol:'12.5%vol',cap:'750ml',region:'沙城产区',year:'2026',oak:'波尔多瓶',
+   line:'优选级，红果轻香料，日常佐餐',rate:'r-blackgrape',
+   note:'酒体呈现明亮的宝石红色，散发着黑醋栗、桑葚与成熟李子的果香。入口醇和顺滑，单宁适中，酸度清爽，饱满的果味中透着淡淡的香料气息。余味柔和悠长，展现出赤霞珠鲜活而均衡的风味。',
+   pair:'蜜汁叉烧 / 卤牛腱 / 蒜香烤口蘑',pairs:'蜜汁叉烧|assets/pair/xuanqi-1.jpg;卤牛腱|assets/pair/xuanqi-2.jpg;蒜香烤口蘑|assets/pair/xuanqi-3.jpg',flavor:[26,58,50,52],price:'待定',photoFull:'assets/wines/--full-1220183316.png|',photos:'assets/wines/--1220183316.png|'},
+  {id:'drywhite',name:'雪漠 · 龙眼干白',en:'XUEMO DRY WHITE',img:'assets/wines/drywhite-cut.png',stars:5,type:'干白',
+   grape:'龙眼葡萄',vol:'11.5%vol',cap:'750ml',region:'沙城产区',year:'2026',oak:'勃艮第瓶',
+   line:'干白，龙眼清冽，冰镇更爽',rate:'r-longyan',
+   note:'酒体呈浅禾黄色，清澈明亮，散发着鲜梨、青苹果与淡淡白花的香气。入口清爽干净，酸度明快，果香细腻舒展，酒体轻盈柔和，余味清新悠长，带有淡淡的鲜果气息。',
+   pair:'蒜蓉烤生蚝 / 蛤蜊意面 / 清炒芦笋',pairs:'蒜蓉烤生蚝|assets/pair/drywhite-1.jpg;蛤蜊意面|assets/pair/drywhite-2.jpg;清炒芦笋|assets/pair/drywhite-3.jpg',flavor:[8,62,12,32],price:'待定',photoFull:'assets/wines/--full-1220185118.png|',photos:'assets/wines/--1220185118.png|'},
+  {id:'longpan',name:'龙盘庄园 · 三星',en:'LONGPAN CABERNET SAUVIGNON',img:'assets/wines/longpan3-cut.png',stars:3,type:'干红',
+   grape:'赤霞珠',vol:'11.5%vol',cap:'750ml',region:'沙城产区',year:'2026',oak:'波尔多瓶',
+   line:'三星赤霞珠，果香轻快，日常易饮',rate:'r-3star',
+   note:'酒体呈宝石红色，清澈透亮，散发着黑醋栗、成熟李子与黑樱桃的果香，伴有淡淡的香料气息。入口醇和顺滑，果味饱满，单宁细腻适中，酸度清爽平衡，余味柔和悠长。',
+   pair:'烤羊肉串 / 蘑菇烩饭 / 蒜香烤面包',pairs:'烤羊肉串|assets/pair/longpan-1.jpg;蘑菇烩饭|assets/pair/longpan-2.jpg;蒜香烤面包|assets/pair/longpan-3.jpg',flavor:[24,54,44,40],price:'待定',photoFull:'assets/wines/--full-1220185537.png|',photos:'assets/wines/--1220185537.png|'},
+  {id:'longpan4',name:'龙盘庄园 · 四星',en:'LONGPAN CABERNET SAUVIGNON',img:'assets/wines/longpan4-cut.png',stars:4,type:'干红',
+   grape:'赤霞珠',vol:'11.5%vol',cap:'750ml',region:'沙城产区',year:'2026',oak:'波尔多瓶',
+   line:'四星赤霞珠，果香更足，单宁柔和',rate:'r-4star',
+   note:'酒体呈深宝石红色，散发着浓郁的黑醋栗、黑樱桃与熟李子的香气，伴有淡淡的香料气息。入口醇厚饱满，单宁细腻而有力量，果香与酸度协调，余味悠长，留有清晰的黑果香。',
+   pair:'香煎鹅肝 / 西班牙海鲜饭 / 意式烤时蔬',pairs:'香煎鹅肝|assets/pair/longpan4-1.jpg;西班牙海鲜饭|assets/pair/longpan4-2.jpg;意式烤时蔬|assets/pair/longpan4-3.jpg',flavor:[26,56,48,46],price:'待定',photoFull:'assets/wines/--full-1220185849.png|',photos:'assets/wines/--1220185849.png|'},
+  {id:'goldenb',name:'黄金地带 · B级',en:'GOLDEN ZONE CABERNET SAUVIGNON',img:'assets/wines/goldenb-cut.png',stars:5,type:'干红',
+   grape:'赤霞珠',vol:'13.5%vol',cap:'750ml',region:'沙城产区',year:'2026',oak:'锥形波尔多瓶',
+   line:'小宽肩锥形瓶，赤霞珠，13.5 度',rate:'r-red',
+   note:'',
+   pair:'红烧牛尾 / 蒜香排骨 / 芝士焗土豆',pairs:'红烧牛尾|assets/pair/goldenb-1.jpg;蒜香排骨|assets/pair/goldenb-2.jpg;芝士焗土豆|assets/pair/goldenb-3.jpg',flavor:[30,58,54,54],price:'待定',photoFull:'',photos:''}
+];
+function wineOf(i){return WINES[i]||WINES[0];}
+/* 区块序号：Art Deco 细线框 + 一条短线绕框走（横→竖→横→竖），CSS 无限循环，暂停动效会一起停 */
+function dnNo(n){
+  var d=('0'+n).slice(-2);
+  return '<u class="dn"><svg viewBox="0 0 26 17" aria-hidden="true">'+
+    '<path class="fr" d="M1.5 1.5H24.5V15.5H1.5Z"/>'+
+    '<path class="sc" pathLength="100" d="M1.5 1.5H24.5V15.5H1.5Z"/>'+
+    '<path class="tk" d="M10.5 1.5H15.5M10.5 15.5H15.5"/>'+
+    '</svg><span>'+d+'</span></u>';
+}
+function pairList(w){
+  if(w.pairs)return w.pairs.split(';').filter(function(s){return s;}).map(function(s){var a=s.split('|');return {n:a[0]||'',i:a[1]||''};});
+  return (w.pair||'').split(' / ').filter(function(s){return s;}).map(function(n){return {n:n,i:''};});
+}
+function pairsStr(arr){return (arr||[]).map(function(p){return (p.n||'')+'|'+(p.i||'');}).join(';');}
+function pairText(w){return pairList(w).map(function(p){return p.n;}).join(' / ');}
+/* 07 两张酒款实拍：photos 存方图（格子显示），photoFull 存大图（点开看原图） */
+function okPath(v){return (v&&v!=='undefined')?v:'';}
+function photoList(w){var a=String((w&&w.photos)||'').split('|');return [okPath(a[0]),okPath(a[1])];}
+function fullList(w){var a=String((w&&w.photoFull)||'').split('|');return [okPath(a[0]),okPath(a[1])];}
+function postImg(blob,name){
+  return new Promise(function(res,rej){
+    var fr=new FileReader();
+    fr.onload=function(){
+      fetch('/api/upload',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({name:name,b64:String(fr.result).split(',')[1],folder:'wines'})})
+        .then(function(r){return r.json();})
+        .then(function(j){j.ok?res(j.path):rej(new Error(j.msg));})
+        .catch(function(){rej(new Error('没连上本地服务 lj-serve.py'));});
+    };
+    fr.readAsDataURL(blob);
+  });
+}
+
+/* ═════ 内容编辑：可改字段 + 本区块历史 ═════ */
+var OAKS=['大磅瓶','波尔多瓶','勃艮第瓶','锥形波尔多瓶',''];
+var EDITF={
+  specs:[['year','年份'],['grape','品种'],['vol','酒精度'],['cap','容量'],['region','产区'],['oak','瓶型',0,OAKS]],
+  notes:[['note','品鉴笔记',1]],
+  wineHero:[['img','酒瓶图路径'],['name','酒名（中文）'],['en','英文副标'],['type','左标签 · 类型'],['vol','中间标签 · 酒精度'],['cap','右标签 · 容量']]
+};
+var HIST=(function(){try{return JSON.parse(localStorage.getItem('ljEditHist')||'{}');}catch(e){return {};}})();
+function histSave(){try{localStorage.setItem('ljEditHist',JSON.stringify(HIST));}catch(e){}}
+/* 07 两张实拍：先弹裁剪，确认后才上传 */
+var CR={img:null,idx:0,file:null,s:1,base:1,tx:0,ty:0,fw:0,fh:0,zoom:1};
+function cropClamp(){
+  var w=CR.img.naturalWidth*CR.s,h=CR.img.naturalHeight*CR.s;
+  /* 图比舞台小就锁居中、留白；比舞台大才允许在框内挪 */
+  CR.tx=(w<=CR.fw)?(CR.fw-w)/2:Math.min(0,Math.max(CR.fw-w,CR.tx));
+  CR.ty=(h<=CR.fh)?(CR.fh-h)/2:Math.min(0,Math.max(CR.fh-h,CR.ty));
+}
+function cropPaint(){
+  var im=$('cropImg');
+  im.style.width=(CR.img.naturalWidth*CR.s)+'px';
+  im.style.height=(CR.img.naturalHeight*CR.s)+'px';
+  im.style.left=CR.tx+'px';im.style.top=CR.ty+'px';
+  $('cropZoomVal').textContent=(CR.base?CR.s/CR.base:1).toFixed(1)+'×';
+}
+function cropFit(keepCenter,mul){
+  var st=$('cropStage');
+  CR.fw=st.clientWidth;CR.fh=st.clientHeight;
+  var cx=0,cy=0;
+  if(CR.img&&keepCenter){cx=(CR.fw/2-CR.tx)/CR.s;cy=(CR.fh/2-CR.ty)/CR.s;}
+  CR.base=Math.max(CR.fw/CR.img.naturalWidth,CR.fh/CR.img.naturalHeight);
+  CR.s=CR.base*(mul||1);
+  if(keepCenter){CR.tx=CR.fw/2-cx*CR.s;CR.ty=CR.fh/2-cy*CR.s;}
+  else{CR.tx=(CR.fw-CR.img.naturalWidth*CR.s)/2;CR.ty=(CR.fh-CR.img.naturalHeight*CR.s)/2;}
+  cropClamp();cropPaint();
+}
+function openCrop(file,idx){
+  CR.file=file;CR.idx=idx;
+  var rd=new FileReader();
+  rd.onload=function(){
+    var im=$('cropImg');
+    im.onload=function(){
+      CR.img=im;
+      $('cropMask').hidden=false;
+      $('cropZoom').value=100;
+      cropFit(false,1);
+      $('cropInfo').textContent='输出 480×480 PNG · 原图 '+im.naturalWidth+'×'+im.naturalHeight;
+    };
+    im.src=rd.result;
+  };
+  rd.readAsDataURL(file);
+}
+function closeCrop(keepFile){
+  $('cropMask').hidden=true;
+  $('cropImg').removeAttribute('src');
+  if(!keepFile)CR.file=null;
+}
+function cropUpload(){
+  var im=CR.img||$('cropImg');if(!CR.img)return;
+  var c=document.createElement('canvas');c.width=480;c.height=480;
+  var x=c.getContext('2d');
+  x.imageSmoothingQuality='high';
+  x.fillStyle='#ffffff';x.fillRect(0,0,480,480);   /* 缩小到留白时用白底，不出现黑边 */
+  var sx=-CR.tx/CR.s,sy=-CR.ty/CR.s,sw=CR.fw/CR.s,sh=CR.fh/CR.s;
+  x.drawImage(CR.img,sx,sy,sw,sh,0,0,480,480);
+  /* 另存一张大图给「点开看原图」：长边最多 1400，够清又不至于太大 */
+  var nw=CR.img.naturalWidth,nh=CR.img.naturalHeight,long=Math.max(nw,nh),k=long>1400?1400/long:1;
+  var fc=document.createElement('canvas');
+  fc.width=Math.round(nw*k);fc.height=Math.round(nh*k);
+  var fx=fc.getContext('2d');fx.imageSmoothingQuality='high';
+  fx.drawImage(CR.img,0,0,fc.width,fc.height);
+  var base=String((CR.file&&CR.file.name)||'wine-photo').replace(/\.[^.]+$/,'');
+  if($('canvasTip'))$('canvasTip').textContent='正在上传第 '+(CR.idx+1)+' 张…';
+  var toBlob=function(cv){return new Promise(function(r){cv.toBlob(r,'image/png');});};
+  Promise.all([toBlob(c),toBlob(fc)]).then(function(bs){
+    return Promise.all([postImg(bs[0],base),postImg(bs[1],base+'-full')]);
+  }).then(function(paths){
+    var w=WINES[S.wine],arr=photoList(w),fl=fullList(w);
+    var oldP=w.photos||'',oldF=w.photoFull||'';
+    arr[CR.idx]=paths[0];fl[CR.idx]=paths[1];
+    w.photos=(arr[0]||'')+'|'+(arr[1]||'');w.photoFull=(fl[0]||'')+'|'+(fl[1]||'');
+    pushHist({t:Date.now(),before:{photos:oldP,photoFull:oldF},after:{photos:w.photos,photoFull:w.photoFull}},'buy:'+S.wine);
+    closeCrop();
+    renderCanvas();renderInsp();renderSpec();
+    histLog('换实拍 · '+(w.name||'未命名'));
+    persistWine({photos:w.photos,photoFull:w.photoFull},function(msg){
+      if($('canvasTip'))$('canvasTip').textContent='第 '+(CR.idx+1)+' 张已存好 · '+(/已写入/.test(msg)?'刷新也在':'只改了页面（服务没连上）');
+    });
+  }).catch(function(err){alert('上传失败：'+err.message);});
+}
+function bindCrop(){
+  $('cropCancel').addEventListener('click',function(){closeCrop();});
+  $('cropOk').addEventListener('click',cropUpload);
+  $('cropZoom').addEventListener('input',function(){
+    cropFit(true,(+this.value)/100);
+  });
+  var st=$('cropStage'),drag=null;
+  st.addEventListener('pointerdown',function(e){
+    if(!CR.img)return;
+    drag={x:e.clientX,y:e.clientY,tx:CR.tx,ty:CR.ty};
+    st.classList.add('grab');st.setPointerCapture(e.pointerId);
+  });
+  st.addEventListener('pointermove',function(e){
+    if(!drag)return;
+    CR.tx=drag.tx+(e.clientX-drag.x);CR.ty=drag.ty+(e.clientY-drag.y);
+    cropClamp();cropPaint();
+  });
+  st.addEventListener('pointerup',function(e){drag=null;st.classList.remove('grab');
+    try{st.releasePointerCapture(e.pointerId);}catch(err){}});
+  st.addEventListener('pointercancel',function(){drag=null;st.classList.remove('grab');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('cropMask').hidden)closeCrop();});
+}
+/* 07 两张实拍：直挂 change，避免外层重渲染把 input 换掉后事件丢失 */
+function onBuyPhoto(e){
+  var t=e.target,bf=t.files&&t.files[0];if(!bf)return;
+  t.value='';
+  openCrop(bf,+t.dataset.i||0);
+}
+/* ═════ 预览网页：拿同一套渲染结果，去掉编辑标记 ═════ */
+var PV={page:'detail',wine:0};
+function pvBuild(page,wine){
+  var sp=S.page,sw=S.wine,ss=S.sel;
+  S.page=page;S.wine=wine;S.sel='';
+  renderCanvas();
+  var el=$('page');
+  var lay=el.getAttribute('data-lay'),mot=el.getAttribute('data-mot'),st=el.getAttribute('style')||'';
+  var box=document.createElement('div');box.innerHTML=el.innerHTML;
+  S.page=sp;S.wine=sw;S.sel=ss;
+  renderCanvas();
+  /* 去掉只有编辑器才需要的东西（区块头的序号/名字保留，只去掉「自适应」小标签） */
+  [].forEach.call(box.querySelectorAll('.hd .mo'),function(n){n.remove();});
+  [].forEach.call(box.querySelectorAll('.bshotx,.bshotph,.bshotctl,.fph'),function(n){n.remove();});
+  [].forEach.call(box.querySelectorAll('.bshot.empty,.bshot.ghost'),function(n){n.remove();});
+  [].forEach.call(box.querySelectorAll('[data-sel]'),function(n){n.removeAttribute('data-sel');});
+  [].forEach.call(box.querySelectorAll('[data-in]'),function(n){n.remove();});
+  /* 一张照片都没有的区块，在真实网页里整块不出现 */
+  [].forEach.call(box.querySelectorAll('.bshots'),function(g){
+    if(!g.querySelector('img')){var b=g.closest('.blk');if(b)b.remove();}
+  });
+  return {html:box.innerHTML,lay:lay,mot:mot,st:st};
+}
+function pvRender(){
+  var pg=PV.page,wn=PV.wine,o=pvBuild(pg,wn),el=$('pvPage');
+  el.setAttribute('class','page pvpage');
+  if(paused)el.classList.add('paused');
+  el.setAttribute('data-lay',o.lay||'grid');
+  el.setAttribute('data-mot',o.mot||'std');
+  el.setAttribute('style',o.st);
+  el.innerHTML=o.html;
+  $('pvSeg').innerHTML=['home','detail'].map(function(k){
+    var t=k==='home'?'首页 · 清单':'详情 · '+esc(WINES[wn].name.replace(/^[^·]*·\s*/,''));
+    return '<button data-act="pvGo" data-id="'+k+'" aria-pressed="'+(PV.page===k)+'">'+t+'</button>';
+  }).join('');
+  $('pvTip').textContent=(paused?'动效已暂停（静态预览）· ':'')+'手机 390×844 · 框内滚动 · 卡片可点';
+  /* 进场：进视口才播一次，和画布同一套批次逻辑，滚动容器是 .pvstage */
+  watchMot(el,el,'pv');
+  [].forEach.call(el.querySelectorAll('.rate'),function(n){if(!paused)n.classList.add('play');});   /* 预览是独立舞台，评级直接跳 */
+  flavorCount(el);
+  setTimeout(fitEn,0);
+  var pg0=$('pvPage');if(pg0)pg0.scrollTop=0;
+  var st0=$('pv').querySelector('.pvstage');if(st0)st0.scrollTop=0;
+}
+function openPv(){
+  if($('pv').hidden===true){PV.page=S.page;PV.wine=S.wine;}
+  $('pv').hidden=false;
+  pvRender();
+}
+function bindPv(){
+  document.addEventListener('click',function(e){
+    var card=e.target.closest('#pvPage [data-act=wineCard]');
+    if(card){e.preventDefault();e.stopPropagation();
+      PV.wine=+card.dataset.id;PV.page='detail';pvRender();return;}
+    /* 详情页「← 返回」：预览里直接回首页清单，不动编辑器状态 */
+    var bk=e.target.closest('#pvPage [data-act=page]');
+    if(bk){e.preventDefault();e.stopPropagation();
+      PV.page=bk.dataset.id||'home';pvRender();return;}
+    /* 页脚「↑ 返回顶部」：滚预览的容器 */
+    var tp=e.target.closest('#pvPage [data-act=toTop]');
+    if(tp){e.preventDefault();e.stopPropagation();
+      var stg=document.getElementById('pvPage');
+      if(stg){if(stg.scrollTo)stg.scrollTo({top:0,behavior:'smooth'});else stg.scrollTop=0;}
+      var stg2=document.querySelector('#pv .pvstage');if(stg2)stg2.scrollTop=0;
+      return;}
+  },true);
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&!$('pv').hidden)$('pv').hidden=true;
+  });
+}
+function bindZoom(){
+  document.addEventListener('click',function(e){
+    var im=e.target.closest('.bshot img');if(!im)return;
+    if(e.target.closest('.bshotx'))return;
+    e.preventDefault();e.stopPropagation();
+    $('zoomImg').src=im.getAttribute('data-full')||im.getAttribute('src');
+    $('zoomMask').hidden=false;
+  },true);
+  $('zoomMask').addEventListener('click',function(){this.hidden=true;$('zoomImg').removeAttribute('src');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')$('zoomMask').hidden=true;});
+}
+/* 防旧页覆盖：记住加载时文件版本，写盘带上；服务端发现文件已被别处更新就拒写 */
+var BASE=0,STALE=false;
+if(!MINI)fetch(location.pathname,{method:'HEAD',cache:'no-store'}).then(function(r){BASE=Date.parse(r.headers.get('Last-Modified'))||0;}).catch(function(){});
+function staleHit(j){
+  if(j&&j.mtime&&!j.stale)BASE=j.mtime;
+  if(j&&j.stale&&!STALE){STALE=true;
+    var d=document.createElement('div');
+    d.style.cssText='position:fixed;top:0;left:0;right:0;z-index:9999;background:#8a2f22;color:#fff;padding:10px 16px;font-size:13px;text-align:center';
+    d.textContent='⚠ 本页是旧版本：工程文件已在别处更新。为防止覆盖新数据，已暂停保存——请刷新本页后再继续。';
+    document.body.appendChild(d);}
+  return !!(j&&j.stale);
+}
+function persistWine(fields,done){
+  fetch('/api/wine',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:WINES[S.wine].id,fields:fields,base:BASE||undefined})})
+    .then(function(r){return r.json();})
+    .then(function(j){if(staleHit(j)){done('没写进文件：本页是旧版本，请刷新后再保存');return;}done(j.ok?'已写入工程文件（'+j.msg+'），刷新也在':'没写进文件：'+j.msg);})
+    .catch(function(){done('只改了当前页面，没连上本地服务，刷新会丢');});
+}
+function commitDraft(){  /* 保存整个工程前，把右侧还没点「保存到页面」的草稿也算进去 */
+  if(!S.draft||S.draftKey!==editKey())return;
+  var w=WINES[S.wine];if(!w)return;
+  if(S.sel==='pairing'){
+    if(S.draft.pairs){w.pairs=pairsStr(S.draft.pairs);w.pair=pairText(w);}
+    return;
+  }
+  (EDITF[S.sel]||[]).forEach(function(f){if(S.draft[f[0]]!==undefined)w[f[0]]=S.draft[f[0]];});
+}
+function saveProject(btn){
+  var old='保存工程';
+  commitDraft();
+  renderCanvas();renderSpec();
+  btn.disabled=true;btn.textContent='保存中…';
+  fetch('/api/project',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({wines:WINES,S:S,base:BASE||undefined})})
+   .then(function(r){return r.json();})
+   .then(function(j){
+     btn.disabled=false;
+     if(staleHit(j)){btn.textContent=old;alert('本页是旧版本，保存已暂停。请刷新页面后再保存。');return;}
+     if(j.ok){histLog('保存工程');btn.textContent='已保存 '+j.time;btn.classList.add('saved');
+       /* 同时存一版可回选的工程快照（缩略图在「加载工程」里） */
+       fetch('/api/projects',{method:'POST',headers:{'Content-Type':'application/json'},
+         body:JSON.stringify({name:S.name||'未命名工程',S:S,wines:WINES})}).catch(function(){});
+       setTimeout(function(){btn.textContent=old;btn.classList.remove('saved');},2600);}
+     else{btn.textContent=old;alert('保存失败：'+j.msg);}
+   })
+   .catch(function(){btn.disabled=false;btn.textContent=old;
+     alert('没连上本地服务 lj-serve.py，这次没存下来（只改了页面）。');});
+}
+function restoreProject(){
+  fetch('/api/project',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+    if(!j||!j.S)return;
+    Object.keys(j.S).forEach(function(k){S[k]=j.S[k];});
+    ['pal','type','rad','mot'].forEach(function(k){if(!S[k])S[k]={pal:'deco',type:'std',rad:'10',mot:'std'}[k];});
+    renderAll();
+    var b=$('saveAllBtn');
+    if(b){b.title='上次保存：'+j.time+'（已自动恢复）';
+      b.textContent='已恢复 '+j.time.slice(0,5);
+      setTimeout(function(){b.textContent='保存工程';},2600);}
+  }).catch(function(){});
+}
+function fieldLabel(sec,key){if(key==='pairs')return '配餐';var a=EDITF[sec]||[],i;for(i=0;i<a.length;i++)if(a[i][0]===key)return a[i][1];return key;}
+function histHtml(k){
+  var all=HIST[k]||[];if(!all.length)return '';
+  var h='<h6>这表改过 '+all.length+' 次（最近 '+Math.min(all.length,6)+' 次）</h6>';
+  all.slice(-6).reverse().forEach(function(e){
+    var parts=[];
+    Object.keys(e.after).forEach(function(f){
+      if(e.before[f]!==e.after[f])parts.push(fieldLabel(S.sel,f)+' '+(e.before[f]||'空')+' → '+(e.after[f]||'空'));
+    });
+    h+='<div class="histrow'+(e.u?' undo':'')+'"><b>'+timeStr(e.t)+'</b><span>'+esc(parts.join('；'))+'</span>'+(e.u?'<i>已撤销</i>':'')+'</div>';
+  });
+  return h;
+}
+function editKey(){return S.sel+':'+S.wine;}
+function wineVal(sec,key){return WINES[S.wine][key];}
+function ensureDraft(){
+  var k=editKey(),defs=EDITF[S.sel]||[];
+  if(S.draftKey!==k){S.draftKey=k;S.draft={};}
+  if(!S.draft)S.draft={};
+  defs.forEach(function(f){if(S.draft[f[0]]===undefined)S.draft[f[0]]=wineVal(S.sel,f[0])||'';});  /* 旧草稿缺新字段就补上，免得存成空 */
+  if(S.sel==='pairing'&&!S.draft.pairs)S.draft.pairs=pairList(WINES[S.wine]).map(function(p){return {n:p.n,i:p.i};});
+}
+function usedVals(sec,key){
+  var out=[],seen={};
+  (HIST[editKey()]||[]).forEach(function(e){
+    [e.before[key],e.after[key]].forEach(function(v){if(v&&!seen[v]){seen[v]=1;out.push(v);}});
+  });
+  return out.slice(-6).reverse();
+}
+function timeStr(t){var d=new Date(t),p=function(n){return('0'+n).slice(-2);};return p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());}
+function miniLay(id){
+  var bar='background:#b4c2d6;border-radius:1px;height:100%;';
+  function b(w){return '<i style="'+bar+'grid-column:span '+w+'"></i>';}
+  var g='display:grid;gap:2px;width:46px;height:32px;border:1px solid #cfd8e4;border-radius:5px;background:#f7f9fc;padding:3px;';
+  if(id==='narrow')return '<div style="'+g+'grid-template-columns:1fr 1fr 1fr"><i style="grid-column:2;grid-row:1/3;'+bar+'"></i></div>';
+  if(id==='full')return '<div style="'+g+'grid-template-rows:2fr 1fr 1fr">'+b(1)+'<i style="background:#dae2ec;border-radius:1px"></i><i style="background:#dae2ec;border-radius:1px"></i></div>';
+  if(id==='duo')return '<div style="'+g+'grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr"><i style="'+bar+'"></i><i style="background:#dae2ec;border-radius:1px"></i><i style="background:#dae2ec;border-radius:1px"></i><i style="'+bar+'"></i></div>';
+  if(id==='grid')return '<div style="'+g+'grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr"><i style="'+bar+'"></i><i style="'+bar+'"></i><i style="'+bar+'"></i><i style="'+bar+'"></i></div>';
+  if(id==='mag')return '<div style="'+g+'grid-template-columns:2fr 1fr;grid-template-rows:2fr 1fr"><i style="'+bar+'"></i><i style="background:#dae2ec;border-radius:1px"></i><i style="background:#dae2ec;border-radius:1px;grid-column:1/3"></i></div>';
+  if(id==='panel')return '<div style="'+g+'grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr"><i style="'+bar+'"></i><i style="'+bar+'"></i><i style="'+bar+'"></i><i style="'+bar+'"></i><i style="background:#dae2ec;border-radius:1px;grid-column:1/5"></i></div>';
+  if(id==='split')return '<div style="'+g+'grid-template-columns:1fr 1fr"><i style="'+bar+'"></i><div style="display:grid;gap:2px"><i style="background:#dae2ec;border-radius:1px"></i><i style="background:#dae2ec;border-radius:1px"></i><i style="background:#9fb1c9;border-radius:1px;width:60%"></i></div></div>';
+  if(id==='timeline')return '<div style="'+g+'grid-template-columns:3px 1fr;grid-template-rows:repeat(3,1fr)"><i style="background:#9fb1c9"></i><i style="background:#dae2ec;border-radius:1px"></i><i style="background:#9fb1c9"></i><i style="background:#dae2ec;border-radius:1px"></i><i style="background:#9fb1c9"></i><i style="background:#dae2ec;border-radius:1px"></i></div>';
+  return '<div style="'+g+'"></div>';
+}
+function layOf(id){return LAYOUTS.filter(function(l){return l.id===id;})[0];}
+var SEC=[
+  {id:'hero',name:'首屏',sk:'hero',pg:'home',h:'100svh',need:'主标题 / 副标 / 主视觉 / 下滑提示',mo:['遮罩升起 + 字距收紧','淡入上移 8px','静态'],src:'ui-motion-kit 遮罩 + 手写 CSS'},
+  {id:'manifesto',name:'品牌/酒庄宣言',sk:'text',pg:'home',need:'2–3 句主张 / 一句口号放大',mo:['逐行淡入 stagger','遮罩逐行揭示'],src:'ui-motion-kit'},
+  {id:'filter',name:'分类/筛选条',sk:'filter',pg:'home',h:'48px',need:'全部 / 干红 / 干白 / 甜酒 / 价格带',mo:['切换 160ms 高亮','横滑 + 吸顶'],src:'UI Moments chips + 手写 CSS'},
+  {id:'wineList',name:'酒款清单',sk:'rows',pg:'home',need:'每款一行：瓶图 / 中英名 / 规格 / 一句风味 → 点进详情',mo:['行 hover 微高亮','滚动淡入','无'],src:'手写 CSS 单列行卡 + 链接'},
+  {id:'stats',name:'数据条',sk:'stats',pg:'home',need:'3–4 个数字 + 单位 + 一行说明',mo:['进入视口 countUp','静态'],src:'ui-motion-kit countUp'},
+  {id:'craft',name:'工艺/流程',sk:'steps',pg:'both',need:'3 步，每步一句',mo:['级联入场 60ms','滚动进度线'],src:'animate 时长规范'},
+  {id:'terroir',name:'风土/产区',sk:'text',pg:'both',need:'产区、海拔、气候、年份',mo:['轻视差 ≤8%','无'],src:'手写 CSS'},
+  {id:'gallery',name:'图集/画廊',sk:'gallery',pg:'both',need:'4–6 张图，点击可放大',mo:['点击灯箱 220ms','无'],src:'UI Moments 灯箱'},
+  {id:'quote',name:'评价/引言',sk:'quote',pg:'home',need:'1 句评价 + 署名',mo:['渐显 + 引号缩放'],src:'手写 CSS'},
+  {id:'faq',name:'FAQ 手风琴',sk:'faq',pg:'home',need:'4–6 问：价格/配送/存储/退换',mo:['高度过渡 220ms'],src:'UI Moments accordion'},
+  {id:'visit',name:'到访/联系',sk:'form',pg:'home',need:'地址 / 电话 / 微信一键复制 / 地图',mo:['复制成功 toast'],src:'navigator.clipboard + 手写'},
+  {id:'footer',name:'页脚',sk:'footer',pg:'both',need:'公司名称 / 地址 / 联系电话：点字就地改，金线+菱形+圆徽居中式留白',mo:['无','淡入'],src:'手写 CSS'},
+  /* 二级页专用 */
+  {id:'crumb',name:'返回导航条',sk:'crumb',pg:'detail',h:'44px',need:'左「← 返回」回酒款清单；右显示所在路径 首页 › 清单 › 本篇',mo:['无','滑入'],src:'手写 CSS + hash 路由'},
+  {id:'wineHero',name:'单酒头图',sk:'wineHero',pg:'detail',need:'大图 + 酒名 + 年份 + 类型标签 + 返回',mo:['图遮罩揭示','淡入'],src:'ui-motion-kit 遮罩'},
+  {id:'specs',name:'参数表',sk:'specs',pg:'detail',need:'年份 / 品种 / 酒精度 / 容量 / 产区 / 瓶型',mo:['逐行淡入','静态'],src:'手写 CSS grid'},
+  {id:'flavor',name:'风味条',sk:'flavor',pg:'detail',need:'甜度 / 酸度 / 单宁 / 酒体 / 余味（0–5）',mo:['scaleX 生长','数字滚动'],src:'ui-motion-kit scaleX'},
+  {id:'notes',name:'品鉴笔记',sk:'text',pg:'detail',need:'色泽 / 香气 / 口感 三段',mo:['逐段淡入'],src:'手写 CSS'},
+  {id:'pairing',name:'配餐建议',sk:'list',pg:'detail',need:'3–4 种搭配 + 小图标',mo:['错位入场'],src:'手写 CSS'},
+  {id:'buy',name:'酒款实拍',sk:'form',pg:'detail',need:'两张酒款实拍：点图看大图、点「换图」重选并裁剪',mo:['图 hover 轻微放大'],src:'animate + clipboard'},
+  {id:'related',name:'相关推荐',sk:'cards',pg:'detail',need:'3 款同类，可跳转',mo:['横滑','错位入场'],src:'手写 CSS scroll-snap'}
+];
+var SKILLS=[
+  {id:'html',name:'html 技能',desc:'单文件 HTML、发布成 doubao 链接',src:'技能 html',fit:'rec'},
+  {id:'mobile',name:'mobile-native',desc:'100svh、safe-area、44px 热区',src:'技能',fit:'rec'},
+  {id:'kit',name:'ui-motion-kit',desc:'遮罩揭示 / countUp / scaleX / seek(t)',src:'技能',fit:'rec'},
+  {id:'moments',name:'UI Moments 325 例',desc:'chips、手风琴、灯箱、旋钮、加载',src:'本地 5180 图鉴',fit:'rec'},
+  {id:'native',name:'UI Moments 原生控件',desc:'墨滴开关/磁吸网格，可整段拷',src:'gallery\\originals\\dist',fit:'ok'},
+  {id:'ldrs',name:'LDRS 44 加载动效',desc:'开屏 / 转场点缀',src:'ui-motion-kit',fit:'ok'},
+  {id:'charts',name:'lieflat-charts',desc:'成套图表模板',src:'技能',fit:'ok'},
+  {id:'design',name:'doubao-creative-design',desc:'酒瓶/场景配图生图修图',src:'技能',fit:'ok'},
+  {id:'rembg',name:'rembg 抠图',desc:'酒瓶透明底，本地 u2net',src:'D:\\ComfyUI',fit:'ok'},
+  {id:'qa',name:'质量检查四件套',desc:'review / fix-layout-shift / animation-performance / break-ui',src:'技能',fit:'rec'},
+  {id:'pony',name:'ponytail 最小实现',desc:'只写必要代码，不堆库',src:'技能',fit:'rec'},
+  {id:'remotion',name:'Remotion 逐帧',desc:'1.9GB 依赖，做视频才用',src:'projects\\motion-starter',fit:'no'},
+  {id:'pix',name:'pixelfx 像素特效',desc:'与酒类调性冲突',src:'动效库',fit:'no'},
+  {id:'mh',name:'MotionHarness',desc:'视频管线，网页不需要',src:'tools',fit:'no'}
+];
+var PRESETS={
+  home:[
+    {id:'list',name:'酒款清单首页',secs:['hero','wineList','manifesto','visit','footer']},
+    {id:'list2',name:'清单+分类筛选',secs:['hero','filter','wineList','stats','visit','footer']},
+    {id:'brand',name:'品牌故事首页',secs:['hero','manifesto','stats','craft','terroir','gallery','visit','footer']}
+  ],
+  detail:[
+    {id:'full',name:'完整详情页',secs:['crumb','wineHero','specs','flavor','notes','pairing','buy','related','footer']},
+    {id:'lite',name:'轻详情（图+参数+买）',secs:['crumb','wineHero','specs','buy','footer']},
+    {id:'story',name:'故事型详情',secs:['crumb','wineHero','notes','terroir','craft','pairing','buy','footer']}
+  ]
+};
+var CHECKS=['首屏 LCP < 2.5s，首屏资源不超预算','360/768/1440 三档无横向滚动','对比度 ≥4.5:1、焦点可见、图片有 alt','prefers-reduced-motion 有降级','触控热区 ≥44px、100svh + safe-area','无 CLS：图片定宽高、font-display:swap','break-ui：超长酒名/超长邮箱不破版','animation-performance：连滑 5 次不掉帧','二级页返回可用、刷新后仍在原酒','发布后微信内可打开'];
+
+/* ═════ 状态 ═════ */
+var S={
+  step:0,name:'',goal:'产品转化',audience:'',kpi:'',
+  tech:['微信内打开','纯静态单文件','要可分享链接','需要多页面'],
+  bp:'phone',page:'home',sel:'wineList',
+  layout:{home:'grid',detail:'narrow'},
+  wine:0,draftKey:'',draft:{},secName:{},
+  copy:{home:{h:'',s:'',d:'',img:''},detail:{h:'',s:'',d:'',img:''}},
+  pages:{
+    home:{secs:['hero','manifesto','wineList','footer']},
+    detail:{secs:['crumb','wineHero','specs','flavor','notes','pairing','buy','related','footer']}
+  },
+  pal:'deco',type:'std',rad:'10',mot:'std',tf:'adobeming',bf:'notosans',wf:'zhongsong',ef:'trajanpro',
+  vis:{scope:'all',home:null,detail:null},
+  skills:['html','mobile','kit','moments','qa','pony'],moP:{},
+  budgetF:300,budgetI:1.5,checks:CHECKS.map(function(_,i){return i;}),
+  route:'hash',data:'js'
+};
+var STEPS=[
+  {t:'简报',d:'目标 / 受众 / KPI / 路由'},
+  {t:'两级结构',d:'首页清单 + 二级详情，各排区块'},
+  {t:'版型与栅格',d:'先定骨相：栏数 / 密度 / 留白'},
+  {t:'视觉方向',d:'色板 / 字阶 / 圆角 / 动效基调'},
+  {t:'组件与动效',d:'每块怎么做、出处'},
+  {t:'验收与预算',d:'性能 / 断点 / 可访问'},
+  {t:'出开工单',d:'复制给我就能开工'}
+];
+var PAGENAME={home:'首页 · 酒款清单',detail:'二级 · 单酒详情'};
+
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+function secOf(id){return SEC.filter(function(s){return s.id===id;})[0];}
+function secName(id){var c=S.secName&&S.secName[id];return c?c:((secOf(id)||{}).name||id);}
+function palOf(id){return PAL.filter(function(p){return p.id===id;})[0];}
+function typeOf(id){return TYPES.filter(function(t){return t.id===id;})[0];}
+function motOf(id){return MOT.filter(function(m){return m.id===id;})[0];}
+/* 视觉四件（色板/字阶/圆角/动效）：全局共用 或 只给当前页单独设 */
+function visState(){if(!S.vis)S.vis={scope:'all',home:null,detail:null};return S.vis;}
+function viz(k){var v=visState(),o=(v.scope==='page'&&v[S.page])||null;return (o&&o[k])||S[k];}
+function setViz(k,val){var v=visState();if(v.scope==='page'){v[S.page]=v[S.page]||{};v[S.page][k]=val;}else{S[k]=val;}}
+function fontOf(id){return FONTS.filter(function(f){return f.id===id;})[0];}
+function famOf(id){var f=fontOf(id);return (f&&f.fam)||'inherit';}
+function skillOf(id){return SKILLS.filter(function(s){return s.id===id;})[0];}
+function curSecs(){return S.pages[S.page].secs;}
+
+/* ═════ 历史（PS 式历史记录）：每步存一份状态快照，点一行回到那一步 ═════ */
+var HLOG=[];
+window.LJ={get S(){return S;},get W(){return WINES;},get H(){return HLOG;}};   /* 调试用：控制台 LJ.S / LJ.H */
+var SNAPKEYS=['name','goal','audience','kpi','pal','type','rad','mot','vis','fonts','wf','ef','pages','secName','firm','page','wine','sel','step','route','data','bp','budgetF'];
+function snapPick(){
+  var o={};
+  SNAPKEYS.forEach(function(k){o[k]=JSON.parse(JSON.stringify(S[k]===undefined?null:S[k]));});
+  return {S:o,wines:JSON.parse(JSON.stringify(WINES))};
+}
+function histLog(label){
+  HLOG.push({t:Date.now(),label:label,snap:snapPick()});
+  if(HLOG.length>120)HLOG.shift();
+  renderHist();
+}
+function renderHist(){
+  var box=$('hlist'),cnt=$('hcnt');
+  if(cnt)cnt.textContent=HLOG.length;
+  if(!box)return;
+  if(!HLOG.length){box.innerHTML='<div class="hempty">还没有操作</div>';return;}
+  var out='',i;
+  for(i=HLOG.length-1;i>=0;i--){
+    out+='<div class="hrow'+(i===HLOG.length-1?' on':'')+'" data-act="hgo" data-id="'+i+'" title="点一下回到这一步">'+
+      '<span class="ht">'+timeStr(HLOG[i].t).slice(-5)+'</span><span class="hl">'+esc(HLOG[i].label)+'</span></div>';
+  }
+  box.innerHTML=out;
+}
+function histGo(i){
+  var e=HLOG[i];if(!e)return;
+  var sk=e.snap;
+  WINES.length=0;
+  sk.wines.forEach(function(w){WINES.push(JSON.parse(JSON.stringify(w)));});
+  Object.keys(sk.S).forEach(function(k){if(sk.S[k]!==null)S[k]=JSON.parse(JSON.stringify(sk.S[k]));});
+  S.draftKey='';
+  HLOG.length=i+1;
+  renderAll();
+  sk.wines.forEach(function(w){persistWineOf(w.id,w);});
+  renderHist();
+}
+
+/* ═════ 左栏 ═════ */
+function renderRail(){
+  var h='<div class="zlab"><i></i>流程区<span class="cnt">'+(S.step+1)+'/'+STEPS.length+'</span></div>';
+  STEPS.forEach(function(s,i){
+    h+='<button class="step'+(i<S.step?' done':'')+'" data-act="step" data-id="'+i+'" aria-current="'+(i===S.step)+'">'+
+       '<span class="no">'+(i<S.step?'✓':(i+1))+'</span>'+
+       '<span class="tx"><b>'+esc(s.t)+'</b><small>'+esc(s.d)+'</small></span></button>';
+  });
+  var m=motOf(viz('mot'));
+  h+='<div class="meta">'+
+     '<div><span>站点</span><b>'+(S.name?esc(S.name):'未命名')+'</b></div>'+
+     '<div><span>页面</span><b>2（首页+详情）</b></div>'+
+     '<div><span>区块</span><b>'+S.pages.home.secs.length+' + '+S.pages.detail.secs.length+'</b></div>'+
+     '<div><span>断点</span><b>'+(S.bp==='phone'?'手机 390':'桌面 1440')+'</b></div>'+
+     '<div><span>色板</span><b>'+esc(palOf(viz('pal')).name)+'</b></div>'+
+     '<div><span>动效</span><b>'+esc(m.name)+' · '+m.dur+'ms</b></div>'+
+     '<div><span>首屏预算</span><b>'+S.budgetF+' KB</b></div>'+
+     '</div>';
+  h+='<div class="hlog"><div class="zlab"><i></i>历史<span class="cnt" id="hcnt">'+HLOG.length+'</span></div><div class="hlist" id="hlist"></div></div>';
+  $('rail').innerHTML=h;
+  renderHist();
+}
+
+/* ═════ 画布 ═════ */
+function skBlock(k){
+  switch(k){
+    case 'nav':return '<div style="display:flex;align-items:center;gap:8px"><div class="sk" style="width:22px;height:22px;border-radius:6px"></div><div class="sk l" style="width:56px;margin:0"></div><div class="sk l" style="width:34px;margin:0 0 0 auto"></div></div>';
+    case 'hero':return '<div class="hero-h"><div class="sk t"></div><div class="sk t s"></div><div class="sk l s"></div><div class="sk btnline"></div></div>';
+    case 'text':return '<div class="sk t s"></div><div class="sk l"></div><div class="sk l"></div><div class="sk l s"></div>';
+    case 'filter':return '<div style="display:flex;gap:5px"><b style="font-size:9.5px;padding:4px 9px;border-radius:999px;background:var(--acc);color:#fff">全部</b><b style="font-size:9.5px;padding:4px 9px;border-radius:999px;background:#fff;border:1px solid rgba(0,0,0,.12)">干红</b><b style="font-size:9.5px;padding:4px 9px;border-radius:999px;background:#fff;border:1px solid rgba(0,0,0,.12)">干白</b><b style="font-size:9.5px;padding:4px 9px;border-radius:999px;background:#fff;border:1px solid rgba(0,0,0,.12)">果酒</b></div>';
+    case 'stats':return '<div class="grid4">'+[['40°','纬度'],['560m','海拔'],['3000h','日照'],['12年','树龄']].map(function(a){return '<div class="skstat"><b>'+a[0]+'</b><i>'+a[1]+'</i></div>';}).join('')+'</div>';
+    case 'cards':return '<div class="grid2">'+[0,1,2,3].map(function(){return '<div class="skcard"><div class="ph"></div><div class="sk l" style="margin-bottom:4px"></div><div class="sk l s" style="margin:0;"></div></div>';}).join('')+'</div>';
+    case 'steps':return [0,1,2].map(function(i){return '<div class="skrow"><span class="n">'+(i+1)+'</span><div style="flex:1"><div class="sk l"></div><div class="sk l s"></div></div></div>';}).join('');
+    case 'gallery':return '<div class="grid2">'+[0,1,2,3].map(function(){return '<div class="ph" style="height:50px;border-radius:calc(var(--r) - 6px);background:linear-gradient(135deg,var(--sub),rgba(0,0,0,.06))"></div>';}).join('')+'</div>';
+    case 'quote':return '<div style="font-size:22px;line-height:1;color:var(--acc);opacity:.85;font-family:Georgia,serif">“</div><div class="sk l"></div><div class="sk l s"></div>';
+    case 'faq':return [0,1,2].map(function(){return '<div class="skrow"><div style="flex:1"><div class="sk l" style="margin:0"></div></div><span style="color:#9aa4b4;font-size:10px">+</span></div>';}).join('');
+    case 'form':return '<div class="sk" style="height:28px;margin-bottom:8px"></div><div class="sk btnline" style="margin-top:0"></div>';
+    case 'footer':return '<div class="grid3">'+[0,1,2].map(function(){return '<div><div class="sk l"></div><div class="sk l s"></div></div>';}).join('')+'</div>';
+    case 'crumb':return '<div style="font-size:9.5px;color:#6b7686;display:flex;gap:5px;align-items:center"><span style="border:1px solid rgba(0,0,0,.1);border-radius:20px;padding:1px 7px">← 返回</span><span>首页 › 清单 ›</span><b style="color:var(--ink)">本篇</b></div>';
+    case 'wineHero':return '<div class="grid2" style="align-items:center"><div class="ph" style="height:120px;border-radius:calc(var(--r) - 4px);background:linear-gradient(135deg,var(--sub),rgba(0,0,0,.08))"></div><div><div class="sk t s"></div><div class="sk l"></div><div class="tagrow"><b>干红</b><b>13.5%vol</b><b>750ml</b></div></div></div>';
+    case 'specs':return '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 10px">'+['年份 2020','品种 赤霞珠','酒精度 13.5%','容量 750ml','产区 沙城','适饮 16–18℃'].map(function(x){return '<div style="font-size:9.5px;color:#4b5563;border-bottom:1px solid rgba(0,0,0,.08);padding:3px 0">'+x+'</div>';}).join('')+'</div>';
+    case 'flavor':return ['甜度','酸度','单宁','酒体'].map(function(n,i){var w=[40,62,78,55][i];return '<div style="display:flex;align-items:center;gap:7px;margin-bottom:5px"><span style="font-size:9px;width:26px;color:#5b6573">'+n+'</span><div style="flex:1;height:6px;background:rgba(0,0,0,.09);border-radius:3px"><div class="skbar" style="width:'+w+'%;height:6px"></div></div></div>';}).join('');
+    case 'list':return [0,1,2].map(function(){return '<div class="skrow"><span class="n" style="background:transparent;border:1.5px solid var(--acc);color:var(--acc)">◦</span><div style="flex:1"><div class="sk l" style="margin:0"></div></div></div>';}).join('');
+    default:return '<div class="sk l"></div>';
+  }
+}
+var HERO_DEF={kk:'河北龙泉葡萄酒有限公司 · 怀来桑园镇',tt:'龙泉酒庄',en:'LONGQUAN WINERY',
+  sub:'中国葡萄之乡 · 沙城产区核心，南望老君山，北临永定河湿地',
+  v1:'1995',l1:'建庄',v2:'3000 吨',l2:'年产量',v3:'13267 ㎡',l3:'厂区占地',
+  capH:'加工能力',capT:'实力强劲',s1:'酿酒',s2:'灌酒',s3:'贴标',s4:'装箱',s5:'蒸馏',s6:'脱醇',
+  foot:'中国长城葡萄酒原酒供应商 · G100 国际葡萄酒及烈酒评选赛 金奖'};
+var HERO_IC={
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 20.4h18.8"/><path d="M6.2 20.4V10.2l5.8-4.1 5.8 4.1v10.2"/><path d="M10 20.4v-4.4h4v4.4"/><path d="M12 2.4v3.4"/></svg>',
+  tank:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M7.2 7.6h9.6v10.4H7.2z"/><path d="M7.2 7.6c0-2 2.15-3.4 4.8-3.4s4.8 1.4 4.8 3.4"/><path d="M12 4.2V2.4"/><path d="M7.2 11h9.6M7.2 14.6h9.6"/><path d="M16.8 13.8h2.2"/><path d="M8.6 18v2.4M15.4 18v2.4"/></svg>',
+  gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.9"/><circle cx="12" cy="12" r="1.7"/><g stroke-width="2.2" stroke-linecap="butt"><path d="M12 7.1v-2.3M12 18.9v-2.3M7.1 12H4.8M18.9 12h-2.3M8.6 8.6 7 7M16.8 16.8 15.4 15.4M15.4 8.6 16.8 7.2M7 16.8l1.4-1.4"/></g></svg>',
+  factory:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M2.8 19.9h18.4"/><path d="M5 19.9v-7.3l3.5-2.1v2.3l3.5-2.1v2.3l3.5-2.1v9"/><path d="M17.6 19.9V7.2h1.9v12.7"/><path d="M9.6 19.9v-2.7h1.9v2.7"/></svg>',
+  brew:'<svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="20" cy="6.2" rx="6.8" ry="1.9"/><path d="M13.2 6.2v12.4M26.8 6.2v12.4"/><path d="M13.2 18.6q6.8 2.6 13.6 0"/><path d="M13.4 10.4q6.6 2.2 13.2 0"/><path d="M13.4 14.2q6.6 2.2 13.2 0"/><path d="M18.6 19.2v1.9h2.6"/><circle cx="21.2" cy="22.5" r=".55"/></svg>',
+  fill:'<svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5.6 3.2h28.8"/><path d="M6.9 3.2v1.9M33.1 3.2v1.9"/><path d="M11 3.2v2.6M20 3.2v2.6M29 3.2v2.6"/><circle cx="11" cy="7.5" r=".7"/><circle cx="20" cy="7.5" r=".7"/><circle cx="29" cy="7.5" r=".7"/><path d="M8.8 21.2V12.4a2.2 2.2 0 0 1 4.4 0v8.8z"/><path d="M10.3 10.4V8.2h1.4v2.2M10 8.2h2M9.5 18.4h3"/><path d="M17.8 21.2V12.4a2.2 2.2 0 0 1 4.4 0v8.8z"/><path d="M19.3 10.4V8.2h1.4v2.2M19 8.2h2M18.5 18.4h3"/><path d="M26.8 21.2V12.4a2.2 2.2 0 0 1 4.4 0v8.8z"/><path d="M28.3 10.4V8.2h1.4v2.2M28 8.2h2M27.5 18.4h3"/></svg>',
+  label:'<svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="18.6" width="34" height="3.2" rx="1.6"/><circle cx="8" cy="20.2" r=".55"/><circle cx="16" cy="20.2" r=".55"/><circle cx="24" cy="20.2" r=".55"/><circle cx="32" cy="20.2" r=".55"/><path d="M6.5 18.6V10.6a2 2 0 0 1 4 0v8z"/><path d="M7.9 8.8V6.6h1.2v2.2M7.6 6.6h1.8"/><path d="M17 18.6V10.6a2 2 0 0 1 4 0v8z"/><path d="M18.4 8.8V6.6h1.2v2.2M18.1 6.6h1.8"/><rect x="16.4" y="2.4" width="6.8" height="4.2" rx=".6"/><path d="M19.8 6.6v1.6"/><path d="M17.6 12.2h3.8v3.8h-3.8z"/><path d="M18.4 13.4h2.2M18.4 14.8h1.4"/><circle cx="30.6" cy="6.4" r="2.6"/><circle cx="30.6" cy="6.4" r=".8"/><path d="M28.6 7.9 25.2 10.2"/></svg>',
+  box:'<svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 18.4V10.4a2.2 2.2 0 0 1 4.4 0v8z"/><path d="M6.3 8.4V6.2h1.4v2.2M6 6.2h2M5.5 15.4h3"/><path d="M11.6 12.6h2.4"/><path d="M12.8 11.4 14.2 12.6 12.8 13.8"/><rect x="17" y="12.2" width="18" height="8.8"/><path d="M17 12.2 18.6 9.8h14.8l1.6 2.4"/><path d="M23.4 12.2v8.8M28.6 12.2v8.8"/></svg>',
+  still:'<svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20.4c0-5 2.6-7.6 5.8-8.4V8.6h2.4v3.4c3.2.8 5.8 3.4 5.8 8.4z"/><path d="M13 8.6V5.2h8.4"/><path d="M21.4 5.2a2.1 2.1 0 1 1 0 3.6 2.1 2.1 0 1 0 0 3.6 2.1 2.1 0 1 1 0 3.6"/><path d="M21.4 16.1v1.2"/><path d="M9.6 12.8h4.8"/><rect x="19.2" y="17.2" width="5" height="4.6" rx=".9"/><path d="M20 20.2h3.4"/><path d="M6.2 22.2h11.6"/><path d="M10.6 21.7c.3-.9 1-1.2 1.2-2 .3.8.9 1.1 1.2 2"/></svg>',
+  dealc:'<svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="9.4" y="6.6" width="9.8" height="14" rx="2"/><path d="M9.4 6.6c0-1.5 2.2-2.2 4.9-2.2s4.9.7 4.9 2.2"/><path d="M14.3 4.4V2.4h3.4"/><path d="M11.2 15.2h6.2"/><circle cx="12.6" cy="12.6" r=".55"/><circle cx="14.9" cy="10.8" r=".45"/><path d="M19.2 9.8h1.6"/><circle cx="24.4" cy="9.8" r="2.9"/><path d="M24.4 9.8 23.1 8.5"/><path d="M14.3 20.6v1.7"/><circle cx="14.3" cy="23" r=".5"/></svg>'
+};
+function heroV(){
+  if(!S.hero||typeof S.hero!=='object')S.hero={};
+  Object.keys(HERO_DEF).forEach(function(k){if(S.hero[k]===undefined)S.hero[k]=HERO_DEF[k];});
+  return S.hero;
+}
+function heroNum(v){                      /* 数字放大，后面单位转小号金色 */
+  var m=String(v).trim().match(/^([\d.,]+)\s*(.*)$/);
+  if(!m)return esc(v);
+  return esc(m[1])+(m[2]?'<em>'+esc(m[2])+'</em>':'');
+}
+function homeHero(){
+  var h=heroV(),ph='<span class="fph">＋ 点此填</span>';
+  function ed(k,tag,cls,html,tip){
+    return '<'+tag+' class="'+cls+' frow" data-act="editHero" data-id="'+k+'" title="'+(tip||'点这里改文字')+'">'+
+      (((h[k]||'').trim())?html:ph)+'</'+tag+'>';
+  }
+  function cell(n,icon){
+    var v=(h['v'+n]||'').trim(),l=(h['l'+n]||'').trim();
+    return '<div><i class="hf-ic">'+icon+'</i>'+
+      ed('v'+n,'b','hnum',v?heroNum(v):'','点这里改这一项')+
+      ed('l'+n,'span','hlab',l?esc(l):'','点这里改这格的说明')+
+    '</div>';
+  }
+  return '<div class="hhero">'+
+    '<i class="hbar"></i>'+
+    ed('kk','div','hkk',esc(h.kk),'点这里改这行小字')+
+    ed('tt','h1','htt',esc(h.tt),'点这里改酒庄名')+
+    ed('en','div','hen',esc(h.en),'点这里改英文名')+
+    '<i class="hrule"></i>'+
+    ed('sub','p','hsub',esc(h.sub),'点这里改这句介绍')+
+    '<div class="hfeat">'+cell(1,HERO_IC.home)+cell(2,HERO_IC.tank)+cell(3,HERO_IC.factory)+'</div>'+
+    '<div class="hcap">'+
+      '<div class="hcaph">'+ed('capH','span','hk',esc(h.capH),'点这里改这块的主题')+'<i></i>'+ed('capT','span','hs',esc(h.capT),'点这里改这行小字')+'</div>'+
+      '<div class="hcraft">'+[1,2,3,4,5,6].map(function(n){
+        var ic=[HERO_IC.brew,HERO_IC.fill,HERO_IC.label,HERO_IC.box,HERO_IC.still,HERO_IC.dealc][n-1];
+        return '<div><i class="hf-ic">'+ic+'</i>'+ed('s'+n,'span','',esc(h['s'+n]),'点这里改这道工序')+'</div>';
+      }).join('')+'</div>'+
+    '</div>'+
+    ed('foot','div','hfoot',esc(h.foot),'点这里改这行小字')+
+  '</div>';
+}
+var MAN_DEF={q:'自家地里，自家的酒。',
+  b1:'一棵藤',n1:'单株挑果，橡木桶陈够时间',
+  b2:'黄金地带',n2:'产区中间，日常口粮',
+  b3:'雪漠',n3:'冰镇喝，果香在酒里',
+  t1:'高端',t2:'餐酒',t3:'果酒·甜酒'};
+function manV(){
+  if(!S.man||typeof S.man!=='object')S.man={};
+  Object.keys(MAN_DEF).forEach(function(k){if(S.man[k]===undefined)S.man[k]=MAN_DEF[k];});
+  return S.man;
+}
+function homeManifesto(){
+  var m=manV(),ph='<span class="fph">＋ 点此填</span>';
+  function edM(k,tag,cls,html,tip){
+    return '<'+tag+' class="'+cls+' frow" data-act="editMan" data-id="'+k+'" title="'+(tip||'点这里改文字')+'">'+
+      (((m[k]||'').trim())?html:ph)+'</'+tag+'>';
+  }
+  var qp=String(m.q||'').trim().split(/\s+/);
+  var q1=(qp.length>1?qp[0]:''),q2=(qp.length>1?qp.slice(1).join(' '):qp[0]);
+  return '<div class="hman hmanE hmanB">'+
+    '<div class="hei"><img src="assets/vineyard-oil.jpg" alt="桑园镇的葡萄园" title="想换这张图，把照片发我就行"></div>'+
+    '<div class="het">'+
+      (q1?'<p class="hb-k">'+esc(q1)+'</p>':'')+
+      edM('q','p','hb-t',esc(q2),'点这里改这两行（用空格分开：酒庄名 / 口号）')+
+      '<i class="hmrule"></i>'+
+      '<div class="hmlist">'+[1,2,3].map(function(n){
+        return '<div class="hmi">'+
+          '<span class="hb-ln">'+
+            edM('t'+n,'i','hb-tag',esc(m['t'+n]||''),'点这里改这个标签')+
+            edM('b'+n,'b','',esc(m['b'+n]),'点这里改系列名')+
+          '</span>'+
+          edM('n'+n,'span','',esc(m['n'+n]),'点这里改这句系列调性')+
+        '</div>';
+      }).join('')+'</div>'+
+    '</div>'+
+  '</div>';
+}
+function wineCard(i,small){
+  var w=WINES[i];
+  return '<div class="wcard'+(small?' sm':'')+'" data-act="wineCard" data-id="'+i+'">'+
+    (w.img?'<img src="'+w.img+'" alt="'+esc(w.name)+'">':'<div class="noimg">＋ 瓶图</div>')+
+    '<b class="wn">'+(w.name?esc(w.name):'<em class="phname">未命名酒款</em>')+'</b>'+
+    '<span class="wt">'+[w.type||'干红',w.vol,w.cap].filter(Boolean).join(' · ')+'</span>'+
+    '<span class="wl">'+esc(w.line)+'</span>'+
+    (small?'':'<i class="wgo">查看详情 ›</i>')+'</div>';
+}
+function wineRow(i){
+  var w=WINES[i];
+  return '<div class="wrow" data-act="wineCard" data-id="'+i+'">'+
+    '<div class="rimg">'+(w.img?'<img src="'+w.img+'" alt="'+esc(w.name)+'">':'<span class="noimg">＋ 瓶图</span>')+'</div>'+
+    '<div class="rinfo">'+
+      '<b class="rname">'+(w.name?esc(w.name):'<em class="phname">未命名酒款</em>')+'</b>'+
+      (w.en?'<div class="ren">'+esc(w.en)+'</div>':'')+
+      '<div class="rmeta">'+esc([w.type||'干红',w.vol,w.cap].filter(Boolean).join(' · '))+'</div>'+
+      '<div class="rline">'+esc(w.line)+'</div>'+
+      '<i class="rgo">查看详情 →</i>'+
+    '</div>'+
+  '</div>';
+}
+function rateHtml(w){
+  var s='',i;
+  if(w.rate==='r-fruit'){   /* 甜/果香款：3 粒青绿葡萄，跳法跟五星一样（错峰 starwave） */
+    var gr='<svg viewBox="0 0 16 18" aria-hidden="true">'+
+      '<path d="M8 4V1.2" stroke="#5f7a2c" stroke-width="1.2" stroke-linecap="round"/>'+
+      '<path d="M8 4.2c-1.9-1.7-3.9-1.9-5.4-1.2.9 1.7 3.2 2.3 5.4 1.2Z" fill="#6f8a35"/>'+
+      '<circle cx="8" cy="10.6" r="5.9" fill="#6f8a35" stroke="rgba(0,0,0,.14)" stroke-width=".5"/>'+
+      '<circle cx="6" cy="8.6" r="2.1" fill="#93b449"/>'+
+      '<circle cx="5.5" cy="8" r="1" fill="rgba(255,255,255,.85)"/></svg>';
+    return '<div class="rate r-fruit"><i>'+gr+'</i><i>'+gr+'</i><i>'+gr+'</i></div>';
+  }
+  if(w.rate==='r-apricot'){   /* 果酒款：3 颗黄杏，跳法与葡萄/五星一致（错峰 starwave） */
+    var ap='<svg viewBox="0 0 16 18" aria-hidden="true">'+
+      '<path d="M8 4.2V1.6" stroke="#8a6a2e" stroke-width="1.1" stroke-linecap="round"/>'+
+      '<path d="M8 4.4c1.5-1.4 3.3-1.6 4.7-1.1-.9 1.6-2.8 2.1-4.7 1.1Z" fill="#7d9c3c"/>'+
+      '<circle cx="8" cy="11" r="5.6" fill="#e8a33c" stroke="rgba(0,0,0,.12)" stroke-width=".5"/>'+
+      '<path d="M8 8.4v5.2" stroke="#c9822c" stroke-width=".7" stroke-linecap="round" opacity=".7"/>'+
+      '<circle cx="6.2" cy="9.2" r="2" fill="#f5c163"/>'+
+      '<circle cx="5.5" cy="8.6" r=".9" fill="rgba(255,255,255,.85)"/></svg>';
+    return '<div class="rate r-apricot"><i>'+ap+'</i><i>'+ap+'</i><i>'+ap+'</i></div>';
+  }
+  if(w.rate==='r-haitang'){   /* 果酒款：3 颗红海棠果，跳法与黄杏/葡萄一致（错峰 starwave） */
+    var ht='<svg viewBox="0 0 16 18" aria-hidden="true">'+
+      '<path d="M8 4.2V1.6" stroke="#7a4326" stroke-width="1.1" stroke-linecap="round"/>'+
+      '<path d="M8 4.4c-1.5-1.4-3.3-1.6-4.7-1.1.9 1.6 2.8 2.1 4.7 1.1Z" fill="#5f8a34"/>'+
+      '<circle cx="8" cy="11" r="5.6" fill="#cf3b30" stroke="rgba(0,0,0,.12)" stroke-width=".5"/>'+
+      '<path d="M8 6.2v9.6" stroke="#a82b23" stroke-width=".6" stroke-linecap="round" opacity=".3"/>'+
+      '<circle cx="6" cy="9.2" r="2.1" fill="#e8695a"/>'+
+      '<ellipse cx="5.6" cy="8.2" rx="1" ry="1.4" fill="rgba(255,255,255,.8)" transform="rotate(-25 5.6 8.2)"/></svg>';
+    return '<div class="rate r-haitang"><i>'+ht+'</i><i>'+ht+'</i><i>'+ht+'</i></div>';
+  }
+  if(w.rate==='r-pear'){   /* 果酒款：3 颗黄梨（葫芦形双圆），跳法与黄杏/海棠一致 */
+    var pr='<svg viewBox="0 0 16 18" aria-hidden="true">'+
+      '<path d="M8 4.2V1.6" stroke="#8a6a2e" stroke-width="1.1" stroke-linecap="round"/>'+
+      '<path d="M8 4.4c1.5-1.3 3.2-1.5 4.5-1-.9 1.5-2.7 2-4.5 1Z" fill="#6f8a35"/>'+
+      '<circle cx="8" cy="7.8" r="3.3" fill="#e8c84a" stroke="rgba(0,0,0,.1)" stroke-width=".4"/>'+
+      '<circle cx="8" cy="11.8" r="4.9" fill="#e8c84a" stroke="rgba(0,0,0,.1)" stroke-width=".4"/>'+
+      '<ellipse cx="5.9" cy="10.4" rx="1.5" ry="2.1" fill="#f5e08a" transform="rotate(-18 5.9 10.4)"/>'+
+      '<circle cx="5.4" cy="9.4" r=".9" fill="rgba(255,255,255,.85)"/></svg>';
+    return '<div class="rate r-pear"><i>'+pr+'</i><i>'+pr+'</i><i>'+pr+'</i></div>';
+  }
+  if(w.rate==='r-longyan'){   /* 甜白款：3 颗龙眼（带壳圆果+果蒂），跳法与其他果款一致 */
+    var ly='<svg viewBox="0 0 16 18" aria-hidden="true">'+
+      '<path d="M8 4.6V2.2" stroke="#7d5a2e" stroke-width="1.1" stroke-linecap="round"/>'+
+      '<circle cx="8" cy="11" r="5.6" fill="#b98a48" stroke="rgba(0,0,0,.12)" stroke-width=".5"/>'+
+      '<circle cx="6.2" cy="9.2" r="2.1" fill="#cda469" opacity=".85"/>'+
+      '<ellipse cx="5.6" cy="8.2" rx="1" ry="1.3" fill="rgba(255,255,255,.8)" transform="rotate(-22 5.6 8.2)"/>'+
+      '<circle cx="10" cy="13.4" r=".7" fill="#a3763a" opacity=".6"/>'+
+      '<circle cx="7" cy="13.8" r=".6" fill="#a3763a" opacity=".5"/></svg>';
+    return '<div class="rate r-longyan"><i>'+ly+'</i><i>'+ly+'</i><i>'+ly+'</i></div>';
+  }
+  if(w.rate==='r-blackgrape'){   /* 优选款：3 颗黑葡萄，跳法与其他果款一致 */
+    var bg='<svg viewBox="0 0 16 18" aria-hidden="true">'+
+      '<path d="M8 4.2V1.8" stroke="#4a2f3c" stroke-width="1.1" stroke-linecap="round"/>'+
+      '<circle cx="8" cy="11" r="5.6" fill="#2e1a33" stroke="rgba(0,0,0,.25)" stroke-width=".5"/>'+
+      '<circle cx="6.1" cy="9" r="2" fill="#4d3357" opacity=".9"/>'+
+      '<ellipse cx="5.5" cy="8" rx=".95" ry="1.25" fill="rgba(206,180,220,.75)" transform="rotate(-22 5.5 8)"/>'+
+      '<circle cx="10.2" cy="13.6" r=".7" fill="#1d0f21"/></svg>';
+    return '<div class="rate r-blackgrape"><i>'+bg+'</i><i>'+bg+'</i><i>'+bg+'</i></div>';
+  }
+  if(w.rate==='r-3star'){   /* 三星款：就 3 颗星，与五星星形一致、错峰跳动 */
+    for(i=0;i<3;i++)s+='<i>★</i>';
+    return '<div class="rate r-3star">'+s+'</div>';
+  }
+  if(w.rate==='r-4star'){   /* 四星款：就 4 颗星 */
+    for(i=0;i<4;i++)s+='<i>★</i>';
+    return '<div class="rate r-4star">'+s+'</div>';
+  }
+  if(w.rate==='r-premium'){
+    for(i=0;i<5;i++)s+='<i><svg viewBox="0 0 10 24" aria-hidden="true"><path d="M4 0h2v6.4l2 3.1V22a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9.5l2-3.1V0Z"/></svg></i>';
+    return '<div class="rate r-premium"><span class="bots">'+s+'</span>'+
+      '<svg class="rwave" viewBox="0 0 72 6" preserveAspectRatio="none" aria-hidden="true"><path d="M0 3q4.5-3 9 0t9 0t9 0t9 0t9 0t9 0t9 0t9 0"/></svg></div>';
+  }
+  for(i=0;i<5;i++)s+='<i>★</i>';
+  return '<div class="rate '+(w.rate||'r-red')+'">'+s+'</div>';
+}
+/* 风味条：每次重画都从 0 长到目标，右边百分比同步数上去（后台标签/暂停时直接落终值） */
+function flavorCount(root){
+  var sc=root||$('page'),els=[].slice.call(sc.querySelectorAll('.fv[data-v]')),t0=Date.now(),DUR=950,id=0;
+  if(!els.length)return;
+  function end(){els.forEach(function(el){el.textContent=el.dataset.v+'%';});}
+  if(paused){end();return;}
+  (function step(){
+    var k=Math.min(1,(Date.now()-t0)/DUR),e=1-Math.pow(1-k,3);
+    els.forEach(function(el){el.textContent=Math.round(el.dataset.v*e)+'%';});
+    if(k<1)id=requestAnimationFrame(step);
+  })();
+  setTimeout(function(){cancelAnimationFrame(id);end();},DUR+150);
+}
+function wineBlock(k){
+  var w=WINES[S.wine];
+  if(k==='crumb')return '<div class="crumb"><button class="crb" data-act="page" data-id="home" title="点这里等于从酒款清单再来一遍">← 返回</button>'+
+    '<span class="crp">首页 <i>›</i> 酒款清单 <i>›</i> <b>'+esc(w.name)+'</b></span></div>';
+  if(k==='wineHero')return '<div class="whero"><div class="wph">'+(w.img?'<img src="'+w.img+'" alt="'+esc(w.name)+'">':'<div class="noimg">＋ 瓶图</div>')+'</div><div>'+
+    '<h1 class="wname" style="font-family:'+famOf(S.wf)+'">'+esc(w.name)+'</h1>'+
+    '<div class="csub" style="font-family:'+famOf(S.ef)+'">'+esc(w.en)+'</div>'+
+    rateHtml(w)+
+    '<div class="tagrow" style="margin-top:0;font-family:'+famOf(S.bf)+'">'+[w.type||'干红',w.vol,w.cap].map(function(x,i){return '<b data-tag="'+['type','vol','cap'][i]+'">'+esc(x)+'</b>';}).join('')+'</div></div></div>';
+  if(k==='specs')return '<div class="spec2">'+[['年份',w.year],['品种',w.grape],['酒精度',w.vol],['容量',w.cap],['产区',w.region],['瓶型',w.oak]].map(function(a){
+    return '<div><b>'+a[0]+'</b>'+(a[1]?'<span>'+esc(a[1])+'</span>':'<span class="sph">待填写</span>')+'</div>';}).join('')+'</div>';
+  if(k==='flavor')return [['甜度',w.flavor[0]],['酸度',w.flavor[1]],['单宁',w.flavor[2]],['醇厚感',w.flavor[3]]].map(function(a){
+    return '<div class="flrow"><span class="fn">'+a[0]+'</span>'+
+      '<div class="ftrack"><div class="skbar" style="--w:'+a[1]+'%"></div></div>'+
+      '<b class="fv" data-v="'+a[1]+'">'+(paused?a[1]+'%':'0%')+'</b></div>';}).join('')+
+    '<div class="fnote">相对强度，按本款口感自比，非理化指标</div>';
+  if(k==='notes')return '<div class="cdesc">'+esc(w.note)+'</div>';
+  if(k==='pairing')return '<div class="pairs">'+pairList(w).map(function(p){
+    return '<div class="pair"><div class="pimg">'+(p.i?'<img src="'+esc(p.i)+'" alt="'+esc(p.n)+'">':'<span class="sph">待加图</span>')+'</div>'+
+      '<div class="pn">'+esc(p.n)+'</div></div>';}).join('')+'</div>';
+  if(k==='buy'){
+    var ph=photoList(w),fl=fullList(w);
+    var n=(ph[0]?1:0)+(ph[1]?1:0);
+    var slot=function(i){
+      var u=ph[i],ox=1-i;
+      if(u){
+        return '<div class="bshot"><img src="'+esc(u)+'"'+(fl[i]?' data-full="'+esc(fl[i])+'"':'')+' alt="'+esc(w.name)+' 实拍">'+
+          '<span class="bshotctl">'+
+            (ph[ox]?'':'<span class="cx add" data-act="pick" data-id="'+ox+'" title="再加一张">＋</span>')+
+            '<span class="cx del" data-act="delPhoto" data-id="'+i+'" title="删掉这张">－</span>'+
+          '</span>'+
+          '<span class="bshotx" data-act="pick" data-id="'+i+'" title="换这张">换图</span></div>';
+      }
+      if(n===0)return '<div class="bshot empty" data-act="pick" data-id="'+i+'" title="点击上传本地图，可先裁剪">'+
+        '<span class="bshotph">＋ 上传酒款照片<br><i>选图后可裁剪</i></span></div>';
+      return '<div class="bshot ghost"></div>';   /* 只拍了一张：另一边留白，不出现空框 */
+    };
+    return '<div class="bshots">'+slot(0)+slot(1)+
+      '<input type="file" accept="image/*" data-in="buyphoto" data-i="0" style="display:none">'+
+      '<input type="file" accept="image/*" data-in="buyphoto" data-i="1" style="display:none"></div>';
+  }
+  if(k==='related'){
+    var cur=WINES[S.wine]||{};
+    var br=function(w){return String(w.name||'').split('·')[0];};
+    var pick=[];
+    WINES.forEach(function(w,i){if(i!==S.wine&&pick.length<2&&br(w)===br(cur))pick.push(i);});
+    WINES.forEach(function(w,i){if(i!==S.wine&&pick.length<2&&pick.indexOf(i)<0)pick.push(i);});
+    return '<div class="wgrid">'+pick.map(function(i){return wineCard(i,true);}).join('')+'</div>';
+  }
+  return null;
+}
+/* 酒款菜单（折叠）：酒多了也不撑爆顶栏 */
+function rateColor(w){var M={'r-premium':'#c9a86a','r-gold':'#a67c1e','r-fruit':'#6d2742','r-apricot':'#c8842a','r-haitang':'#c0392f','r-pear':'#c9a227','r-longyan':'#b98a48','r-blackgrape':'#2e1a33','r-3star':'#b3261e','r-4star':'#b3261e'};return M[w.rate]||'#b3272d';}
+function wineMenuOpen(on){
+  var m=$('wineMenu');if(!m)return;
+  S.wopen=!!on;
+  var pb=document.querySelector('.wpick');
+  if(pb)pb.setAttribute('aria-pressed',on?'true':'false');
+  if(!on){m.hidden=true;m.innerHTML='';return;}
+  m.innerHTML=WINES.map(function(w,i){
+    return '<button data-act="wine" data-id="'+i+'" aria-pressed="'+(S.wine===i)+'">'+
+      '<i style="background:'+rateColor(w)+'"></i>'+
+      '<span>'+esc(w.name)+'</span><em>'+esc(w.grape)+' · '+w.vol+'</em></button>';
+  }).join('')+'<div class="wfoot">共 '+WINES.length+' 款 · 点一款切到它的详情</div>';
+  m.hidden=false;m.style.visibility='hidden';
+  var b=document.querySelector('.wpick');
+  var r=b.getBoundingClientRect();
+  m.style.left=Math.max(8,Math.min(r.left,innerWidth-m.offsetWidth-8))+'px';
+  m.style.top=(r.bottom+6)+'px';
+  m.style.visibility='visible';
+}
+/* 09 页脚：公司名 / 地址 / 电话，点字就地改，存在 S.firm */
+function firmV(k){
+  S.firm=S.firm||{};
+  if(S.firm[k]===undefined)S.firm[k]=(k==='name'?'龙泉酒庄':'');
+  return S.firm[k];
+}
+function firmBlock(){
+  var n=firmV('name'),a=firmV('addr'),t=firmV('tel');
+  var row=function(k,v,cls,ph){
+    return '<div class="frow '+cls+'" data-act="editFirm" data-id="'+k+'" title="点这里改文字">'+
+      (v?esc(v):'<span class="fph">'+ph+'</span>')+'</div>';
+  };
+  return '<div class="firm">'+
+    '<div class="forn"><i></i></div>'+
+    '<img class="flogo" src="assets/brand-logo.png" alt="">'+
+    row('name',n,'fname','＋ 点此填公司名称')+
+    row('addr',a,'faddr','＋ 点此填地址')+
+    row('tel',t,'ftel','＋ 点此填联系电话')+
+    '<button class="totop" data-act="toTop" title="回到页面顶部">↑ 返回顶部</button>'+
+    '<div class="fcopy">© '+(new Date().getFullYear())+' '+esc(n||S.name||'公司名称')+'</div>'+
+  '</div>';
+}
+function renderCanvas(){  var p=palOf(viz('pal')),t=typeOf(viz('type')),m=motOf(viz('mot')),page=$('page');
+  page.style.setProperty('--bg',p.hex[0]);page.style.setProperty('--sub',p.hex[1]);
+  page.style.setProperty('--acc',p.hex[2]);page.style.setProperty('--ink',p.hex[3]);
+  page.style.setProperty('--r',viz('rad')+'px');
+  page.setAttribute('data-mot',m.id);
+  page.style.setProperty('--dur',m.dur+'ms');
+  page.style.setProperty('--stag',m.stag+'ms');
+  page.style.setProperty('--fsH',(1+(t.h1-40)/40*0.6).toFixed(3));
+  page.style.setProperty('--fsS',(1+(t.h2-26)/26*0.5).toFixed(3));
+  page.style.setProperty('--fsB',(1+(t.b-16)/16*0.6).toFixed(3));
+  $('frame').className='frame'+(S.bp==='desktop'?' desktop':'');
+  var h='';
+  curSecs().forEach(function(id,i){
+    var s=secOf(id);if(!s)return;
+    var inner=skBlock(s.sk),real=null;
+    if(S.page==='home'&&id==='wineList')real='<div class="wgrid">'+WINES.map(function(_,wi){return wineCard(wi);}).join('')+'</div>';
+    if(S.page==='home'&&id==='hero')real=homeHero();
+    if(S.page==='home'&&id==='manifesto')real=homeManifesto();
+    if(S.page==='detail')real=wineBlock(id);
+    if(real)inner=real;
+    if(id==='footer')inner=firmBlock();
+    h+='<div class="blk" data-act="selSec" data-id="'+id+'"'+(S.sel===id?' data-sel="true"':'')+'>'+
+       '<div class="hd">'+dnNo(i+1)+'<b>'+esc(secName(id))+'</b><span class="mo">'+esc(s.h||'自适应')+'</span></div>'+
+       inner+'</div>';
+  });
+  if(!curSecs().length)h='<div class="blk" style="text-align:center;color:#8a94a4">这一页还没有区块，右侧「区块库」点一个加进来</div>';
+  page.innerHTML=h;
+  page.setAttribute('data-lay',S.layout[S.page]);
+  $('pageSeg').innerHTML=['home','detail'].map(function(k){
+    return '<button data-act="page" data-id="'+k+'" aria-pressed="'+(S.page===k)+'">'+(k==='home'?'首页·清单':'二级·详情')+'</button>';
+  }).join('');
+  $('bpSeg').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.id===S.bp);});
+  $('wineSeg').innerHTML='<button class="wpick" data-act="wineMenu" aria-pressed="'+!!S.wopen+'">'+
+    '<b>'+esc(WINES[S.wine].name||'未命名酒款')+'</b><i>▾</i><em>'+WINES.length+' 款</em></button>';
+  if(S.wopen)wineMenuOpen(true);
+  var slug=(S.name||'').toLowerCase().replace(/[^a-z0-9]+/g,'')||'yoursite';
+  $('frameUrl').textContent=slug+'.doubao.link'+(S.page==='detail'?'/#/wine/cabernet':'');
+  $('frameMeta').textContent=PAGENAME[S.page]+' · '+layOf(S.layout[S.page]).name+' · '+curSecs().length+' 区块 · 字阶 '+t.h1+'/'+t.h2+'/'+t.b;
+  $('canvasTip').textContent=paused?'动效已暂停 = 纯静态页，什么都不动':'点区块→右侧改做法 · 琥珀色虚框＝还没填';
+  $('fileName').textContent=S.name||'未命名网站';
+  page.classList.toggle('paused',paused);
+  $('pauseSeg').innerHTML='<button data-act="pauseMot" aria-pressed="'+paused+'" title="暂停后画布是纯静态页，任何动画都不跑">'+(paused?'播放动效':'暂停动效')+'</button>';
+  watchRates(page);
+  if(!paused)watchMot(page);
+  flavorCount();
+  setTimeout(fitEn,0);
+  /* 兜底：标签页在后台时 IntersectionObserver 可能不回调，画布会一直透明。1.2s 还没任何区块入场就全放出来 */
+  setTimeout(function(){var anyIn=page.querySelector('.blk.in'),dead=!anyIn;if(anyIn){var an=anyIn.getAnimations()[0];if(an&&an.currentTime<1&&getComputedStyle(anyIn).opacity==='0')dead=true;}if(dead){[].forEach.call(page.querySelectorAll('.blk'),function(b){b.classList.add('in');});page.classList.add('noanim');}},1500);
+  [].forEach.call(page.querySelectorAll('[data-in=buyphoto]'),function(inp){inp.addEventListener('change',onBuyPhoto);});
+}
+/* 英文副标题单行自适应：宽度对齐上面的中文酒名（中文不动，英文按比例缩字号，差的那点用字距补） */
+function txtW(el){var r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect().width;}
+function fitEn(){
+  [].forEach.call(document.querySelectorAll('.csub'),function(e){
+    e.style.fontSize='';e.style.letterSpacing='';
+    var avail=e.clientWidth||0; if(!avail)return;
+    var base=parseFloat(getComputedStyle(e).fontSize)||12;
+    var wNat=txtW(e); if(!wNat)return;
+    var h=e.parentElement&&e.parentElement.querySelector('.wname');
+    var target=avail;
+    if(h){var hw=txtW(h);if(hw>0)target=Math.min(hw,avail);}
+    var fs=base*target/wNat;
+    if(fs>base*1.35)fs=base*1.35;            /* 英文比中文短时最多放大到 1.35 倍，剩下靠字距 */
+    if(fs<6)fs=6;
+    e.style.fontSize=fs.toFixed(2)+'px';
+    var n=e.textContent.length||1,w2=txtW(e);
+    if(n>1&&Math.abs(w2-target)>1){          /* 二次校：还差多少就摊到字距上，做到等宽 */
+      var cur=parseFloat(getComputedStyle(e).letterSpacing)||0;
+      e.style.letterSpacing=(cur+(target-w2)/n).toFixed(3)+'px';
+    }
+    if(txtW(e)>avail){                       /* 兜底：绝不溢出容器 */
+      var f2=parseFloat(getComputedStyle(e).fontSize)*avail/txtW(e);
+      e.style.letterSpacing='';e.style.fontSize=Math.max(6,f2*0.98).toFixed(2)+'px';
+    }
+  });
+}
+/* 只让视口内的评级动：进视口才加 .play，出去就停 */
+var rateIO=null;
+function watchRates(root){
+  var list=root.querySelectorAll('.rate');
+  if(!window.IntersectionObserver){for(var i=0;i<list.length;i++)list[i].classList.add('play');return;}
+  if(!rateIO){
+    rateIO=new IntersectionObserver(function(es){
+      es.forEach(function(en){en.target.classList.toggle('play',en.isIntersecting);});
+    },{rootMargin:'60px 0px'});
+  }else{
+    rateIO.disconnect();
+  }
+  for(var j=0;j<list.length;j++)rateIO.observe(list[j]);
+}
+/* 入场动效：进视口才播，播过就停（重播见 renderCanvas 末尾） */
+var paused=false;   /* 动效总开关：暂停=纯静态，画布上任何动画都不跑 */
+var motIO=null;
+var motIOs={};
+function watchMot(root,rootEl,key){
+  key=key||'canvas';
+  var list=root.querySelectorAll('.blk');
+  if(!window.IntersectionObserver){[].forEach.call(list,function(b){b.style.setProperty('--i',0);b.classList.add('in');});return;}
+  if(motIOs[key])motIOs[key].disconnect();
+  var pend=[],tm=null,io;
+  function flush(){
+    tm=null;
+    var fresh=pend.slice();pend=[];
+    fresh.sort(function(a,b){return a.offsetTop-b.offsetTop;});
+    fresh.forEach(function(b,i){b.style.setProperty('--i',Math.min(i,4));b.classList.add('in');});
+  }
+  [].forEach.call(list,function(b){b.classList.remove('in');b.style.setProperty('--i',0);});
+  io=new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(en.isIntersecting&&!en.target.classList.contains('in')&&pend.indexOf(en.target)<0){
+        pend.push(en.target);io.unobserve(en.target);
+      }
+    });
+    if(pend.length&&!tm)tm=setTimeout(flush,40);
+  },{root:rootEl||null,rootMargin:'40px 0px 0px'});
+  motIOs[key]=io;
+  /* 等一帧布局稳定再观察，否则预览刚展开时所有块高度为 0，会一次性全员入场 */
+  requestAnimationFrame(function(){setTimeout(function(){
+    [].forEach.call(list,function(b){if(!b.classList.contains('in'))io.observe(b);});
+  },24);});
+}
+function replayMot(){
+  if(paused){$('canvasTip').textContent='现在是暂停状态，先点「▶ 播放」再重播';return;}
+  var list=document.querySelectorAll('#page .blk');
+  [].forEach.call(list,function(b,i){b.style.setProperty('--i',Math.min(i,4));b.classList.remove('in');void b.offsetWidth;b.classList.add('in');});
+}
+
+/* ═════ 检查器 ═════ */
+function optBtn(on,act,id,title,sub,badge,extra){
+  return '<button class="opt" data-act="'+act+'" data-id="'+id+'" aria-pressed="'+on+'">'+(extra||'')+
+    '<span class="tx"><b>'+title+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span>'+(badge||'')+'</button>';
+}
+function renderInsp(){
+  var h='<div class="zlab"><i></i>检查器<span class="cnt">'+(S.step+1)+' '+esc(STEPS[S.step].t)+'</span></div>';
+  var st=S.step;
+
+  if(st===0){
+    h+='<h5>① 简报</h5><p class="sub">先定"为什么做、给谁看、算成功"。你要做的是清单→详情的两级站，这一项直接决定结构。</p>';
+    h+='<div class="fld"><label>站点名</label><input type="text" data-in="name" value="'+esc(S.name)+'" placeholder="例：一棵藤酒庄站"></div>';
+    h+='<div class="fld"><label>首要目标</label><select data-in="goal">'+['品牌认知','产品转化','招商加盟','到访引流','活动报名'].map(function(g){return '<option'+(S.goal===g?' selected':'')+'>'+g+'</option>';}).join('')+'</select></div>';
+    h+='<div class="fld"><label>给谁看</label><input type="text" data-in="audience" value="'+esc(S.audience)+'" placeholder="例：30–45 岁红酒消费者 / 经销商"></div>';
+    h+='<div class="fld"><label>KPI</label><input type="text" data-in="kpi" value="'+esc(S.kpi)+'" placeholder="例：微信内停留≥40s，点开详情≥3 款，加微≥20 人"></div>';
+    h+='<h6>技术约束</h6>';
+    ['微信内打开','纯静态单文件','要可分享链接','需要多页面','后期自己换酒上新','要后台改内容'].forEach(function(t){
+      h+='<label class="chk"><input type="checkbox" data-act="tech" data-id="'+esc(t)+'"'+(S.tech.indexOf(t)>-1?' checked':'')+'><span><b>'+esc(t)+'</b></span></label>';
+    });
+    h+='<h6>两级页的路由方案</h6>';
+    h+='<div class="pick">'+
+       optBtn(S.route==='hash','route','hash','单文件 + hash 路由','一个 index.html，#/wine/xxx 切详情，发布一条链接就够 · 推荐')+
+       optBtn(S.route==='files','route','files','两个 HTML 文件','index.html + wine.html?id=xxx，好维护但链接是两个')+
+       '</div>';
+    h+='<h6>酒款数据放哪</h6><div class="pick">'+
+       optBtn(S.data==='js','data','js','页面里一个 JS 数组','N 款酒写成 wines[]，详情页按 id 取值渲染，换酒只改数组')+
+       optBtn(S.data==='json','data','json','独立 wines.json','数据外置，以后能接后台')+
+       '</div>';
+    h+='<button class="btn pri" data-act="step" data-id="1" style="width:100%;margin-top:10px">下一步：排两级区块 →</button>';
+  }
+
+  if(st===1){
+    h+='<h5>② 两级结构</h5><p class="sub">先选在编哪一页，再排它的区块。首页负责"让人把每款酒都想点开"，详情页负责"看完就敢买/敢联系"。</p>';
+    h+='<div class="pagetabs">'+['home','detail'].map(function(k){
+      return '<button class="pagetab" data-act="page" data-id="'+k+'" aria-pressed="'+(S.page===k)+'"><b>'+PAGENAME[k].replace(' · ','·')+'</b><small>'+S.pages[k].secs.length+' 个区块</small></button>';
+    }).join('')+'</div>';
+    h+='<h6>本页模板</h6><div class="pick">'+PRESETS[S.page].map(function(p){
+      return optBtn(false,'preset',p.id,esc(p.name),p.secs.map(function(x){return secOf(x).name;}).slice(0,3).join(' / ')+'…');
+    }).join('')+'</div>';
+    if(S.presetUndo&&S.presetUndo.page===S.page)h+='<button class="btn-sec" data-act="undoPreset" style="width:100%;margin-top:6px">撤销换模板，回到换之前的区块排列</button>';
+    h+='<p class="sub">换模板只改「区块怎么排」，酒款信息、文案、配图、区块新名都不动；你自加或自排过的块会保留在末尾。</p>';
+    h+='<h6>当前顺序（'+curSecs().length+'）</h6><div class="seclist">';
+    curSecs().forEach(function(id,i){
+      var s=secOf(id);
+      h+='<div class="secitem'+(S.sel===id?' sel':'')+'"><span class="mini">'+(i+1).toString().padStart(2,'0')+'</span><span>'+esc(secName(id))+'</span>'+
+        '<button class="iconbtn" data-act="up" data-id="'+i+'">↑</button>'+
+        '<button class="iconbtn" data-act="down" data-id="'+i+'">↓</button>'+
+        '<button class="iconbtn" data-act="del" data-id="'+i+'">×</button></div>';
+    });
+    h+='</div><h6>区块库（标 H=首页 D=详情）</h6><div class="bank">';
+    SEC.forEach(function(s){
+      var own=S.pages[S.page].secs.indexOf(s.id)>-1;
+      h+='<button data-act="add" data-id="'+s.id+'"'+(own?' disabled':'')+'>+ '+esc(s.name)+'<i>'+(s.pg==='both'?'HD':(s.pg==='home'?'H':'D'))+'</i></button>';
+    });
+    h+='</div>';
+  }
+
+  if(st===2){
+    h+='<h5>③ 版型与栅格</h5><p class="sub">版型是"骨相"：先定栏数、密度、留白，配色才有地方站。两页各选一套。</p>';
+    h+='<div class="pagetabs">'+['home','detail'].map(function(k){
+      return '<button class="pagetab" data-act="page" data-id="'+k+'" aria-pressed="'+(S.page===k)+'"><b>'+(k==='home'?'首页':'二级页')+'版型</b><small>'+esc(layOf(S.layout[k]).name)+'</small></button>';
+    }).join('')+'</div>';
+    h+='<h6>七条判据（按这个顺序想）</h6><div class="laydims">'+LAYDIMS.map(function(d){return '<div><b>'+esc(d[0])+'</b><span>'+esc(d[1])+'</span></div>';}).join('')+'</div>';
+    h+='<h6>选版型 · 作用在「'+PAGENAME[S.page]+'」</h6><div class="laygrid">'+LAYOUTS.map(function(l){
+      return '<button class="opt" data-act="lay" data-id="'+l.id+'" aria-pressed="'+(S.layout[S.page]===l.id)+'">'+
+        '<span class="laythumb">'+miniLay(l.id)+'</span>'+
+        '<span class="tx"><b>'+esc(l.name)+'</b><small>'+esc(l.grid)+'</small><small>'+esc(l.use)+'</small></span></button>';
+    }).join('')+'</div>';
+    var cl=layOf(S.layout[S.page]);
+    h+='<div class="hr"></div><div class="laydims">'+
+       '<div><b>密度</b><span>'+esc(cl.dens)+'</span></div>'+
+       '<div><b>栅格</b><span>'+esc(cl.grid)+'</span></div>'+
+       '<div><b>注意</b><span>'+esc(cl.note)+'</span></div></div>';
+    h+='<p class="sub" style="color:var(--ins);font-weight:600">换版型只改栏数、密度、留白这些「骨相」，不会动任何内容与数据：酒款信息、参数表、风味条、笔记、配餐、区块顺序和名字全部原样保留。</p>';
+    h+='<p class="sub">首屏是酒庄封面（点任意一行字就能改）；酒款数据走「酒款清单」与「二级详情」。</p>';
+    h+='<p class="sub">手机版型定了，桌面只是加列（清单 2→3 列），不要另做一套。</p>';
+  }
+  if(st===3){
+    var vs=visState(),ov=vs[S.page],pgName=(PAGENAME[S.page]||'').split(' · ')[0];
+    h+='<h5>④ 视觉方向</h5>';
+    h+='<h6>应用范围</h6><div class="seg" style="width:100%;background:#dfe4ec;padding:2px" id="visSeg">'+
+       '<button data-act="visscope" data-id="all" aria-pressed="'+(vs.scope!=='page')+'" style="flex:1">全局（两级共用）</button>'+
+       '<button data-act="visscope" data-id="page" aria-pressed="'+(vs.scope==='page')+'" style="flex:1">仅当前页（'+esc(pgName)+'）</button></div>';
+    h+=vs.scope==='page'
+      ? '<p class="sub" style="color:var(--ins);font-weight:600">现在只改「'+esc(pgName)+'」这一页：色板/字阶/圆角/动效都只写进本页，另一页保持原样。内容、酒款数据、区块顺序一律不动。</p>'
+      : '<p class="sub">现在是全局：改一次两级一起变，保证是同一个站。只想给某一页换个面貌时，把上面切到「仅当前页」。</p>';
+    if(ov&&Object.keys(ov).length){
+      h+='<div class="sub" style="background:#fff3dd;border:1px dashed #e2942f;color:#8a4b00;font-weight:700;border-radius:6px;padding:7px 9px;margin:4px 0 8px">本页已单独设过：'+
+         ['pal','type','rad','mot'].filter(function(k){return ov[k];}).map(function(k){return {pal:'色板',type:'字阶',rad:'圆角',mot:'动效'}[k];}).join(' / ')+
+         '<button data-act="visreset" style="margin-left:6px;border:1px solid #e2942f;background:#fff;color:#8a4b00;border-radius:5px;font-size:11px;padding:1px 7px;font-weight:700;cursor:pointer">恢复跟全局</button></div>';
+    }
+    h+='<h6>色板</h6><div class="pick">'+PAL.map(function(p){
+      var sw='<span class="sw">'+p.hex.map(function(c){return '<i style="background:'+c+'"></i>';}).join('')+'</span>';
+      return optBtn(viz('pal')===p.id,'pal',p.id,esc(p.name),esc(p.src+' · '+p.note),'',sw);
+    }).join('')+'</div>';
+    h+='<h6>字阶（标题/小标/正文）</h6><div class="pick">'+TYPES.map(function(t){return optBtn(viz('type')===t.id,'type',t.id,esc(t.name),esc(t.src));}).join('')+'</div>';
+    h+='<p class="sub">当前「'+esc(typeOf(viz('type')).name)+'」：画布里的酒名、英文名、笔记正文会跟着变。手机屏窄，字号按比例收敛（桌面 64px 的杂志感不会真的在 390 宽里塞 30px），保证酒名不折成两行。</p>';
+    h+='<h6>圆角</h6><div class="pick">'+RAD.map(function(r){return optBtn(viz('rad')===r.id,'rad',r.id,esc(r.name),'');}).join('')+'</div>';
+    var rr=viz('rad');
+    h+='<p class="sub">圆角作用在酒款卡片、瓶图框、配餐图、「干红/14%vol」标签上：'+(rr==='0'?'现在是直角，硬朗、像印刷品':(rr==='10'?'现在是轻圆角，卡片 7px、瓶图 12px、标签 6px':'现在是大圆角，卡片 17px、瓶图 22px、标签 11px'))+'。</p>';
+    h+='<h6>动效基调</h6><div class="pick">'+MOT.map(function(m){return optBtn(viz('mot')===m.id,'mot',m.id,esc(m.name),m.dur+'ms · '+esc(m.note));}).join('')+'</div>';
+    h+='<p class="sub">当前「'+esc(motOf(viz('mot')).name)+'」：每一块进视口时按 入场 '+motOf(viz('mot')).dur+'ms、级联 '+motOf(viz('mot')).stag+'ms 播放，播完就停，不占性能。</p>';
+    h+='<button class="btn-sec" data-act="replayMot" style="width:100%;margin-top:6px">重播入场动效</button>';
+    h+='<h6>字体</h6><div class="fld row2"><div><label>标题字</label><select data-in="tf">'+FONTS.map(function(f){return '<option value="'+f.id+'"'+(S.tf===f.id?' selected':'')+'>'+esc(f.name)+'</option>';}).join('')+'</select></div>'+
+       '<div><label>正文字</label><select data-in="bf">'+FONTS.map(function(f){return '<option value="'+f.id+'"'+(S.bf===f.id?' selected':'')+'>'+esc(f.name)+'</option>';}).join('')+'</select></div></div>'+
+       '<div class="fld row2" style="margin-top:8px"><div><label>酒名（品牌字）</label><select data-in="wf">'+FONTS.map(function(f){return '<option value="'+f.id+'"'+(S.wf===f.id?' selected':'')+'>'+esc(f.name)+'</option>';}).join('')+'</select></div>'+
+       '<div><label>英文酒标</label><select data-in="ef">'+FONTS.map(function(f){return '<option value="'+f.id+'"'+(S.ef===f.id?' selected':'')+'>'+esc(f.name)+'</option>';}).join('')+'</select></div></div>'+
+       '<p class="sub">酒名与英文只作用在详情页「酒款」头图那一块：中文默认华文中宋（笔画有粗细对比，比明体有份量），英文默认 Trajan Pro 3（罗马碑体大写，酒标最常见的英文体）。列表卡、参数表还是走标题字/正文字。</p>';
+  }
+
+  if(st===4){
+    var s=secOf(S.sel);
+    h+='<h5>⑤ 组件与动效</h5><p class="sub">先点左画布（或第②步列表）里的区块，再定它怎么做。</p>';
+    if(!s)h+='<p class="sub">这一页还没有区块。</p>';
+    else{
+      h+='<div class="fld" style="border:1px solid var(--ins-line);background:var(--ins-soft);border-radius:8px;padding:9px 10px"><label style="margin:0;color:var(--ins)">正在编辑 · '+PAGENAME[S.page]+'</label><div id="secNameCur" style="font-weight:800;font-size:13px;margin-top:2px">'+esc(secName(s.id))+'</div>'+
+        '<div class="fld" style="margin:7px 0 0"><label>这块叫什么（画布/开工单里显示）</label>'+
+        '<input type="text" data-in="secname" value="'+esc(secName(s.id))+'" placeholder="'+esc(s.name)+'">'+
+        '<button class="btn-sec" data-act="resetName" data-id="'+s.id+'" style="margin-top:6px;width:100%">恢复原名「'+esc(s.name)+'」</button>'+
+        '</div><div class="sub" style="margin:4px 0 0">需要内容：'+esc(s.need)+'</div></div>';
+      h+='<h6>动效方案</h6><div class="pick">'+s.mo.map(function(m,i){
+        return '<button class="opt" data-act="mo" data-sec="'+s.id+'" data-id="'+i+'" aria-pressed="'+((S.moP[s.id]||0)===i)+'"><span class="tx"><b>'+esc(m)+'</b></span></button>';
+      }).join('')+'</div>';
+      h+='<p class="sub" style="margin:6px 0 0">参考实现：'+esc(s.src)+'</p>';
+      if(s.id==='pairing'){
+        ensureDraft();
+        var kp=editKey(),hnp=(HIST[kp]||[]).filter(function(e){return !e.u;}).length;
+        h+='<h6>内容编辑 · 配餐建议（'+esc(WINES[S.wine].name)+'）</h6>';
+        S.draft.pairs.forEach(function(p,i){
+          h+='<div class="fld"><label>第 '+(i+1)+' 道菜名</label><input type="text" data-in="pairn" data-i="'+i+'" value="'+esc(p.n)+'"></div>'+
+             '<div class="fld" style="margin-top:-4px"><label>图片路径（留空=待加图）</label><input type="text" data-in="pairi" data-i="'+i+'" value="'+esc(p.i)+'" placeholder="assets/pair/xxx.png"></div>'+
+             '<div style="display:flex;gap:8px;align-items:center;margin:-4px 0 10px">'+
+             (p.i?'<img src="'+esc(p.i)+'" alt="" style="width:40px;height:40px;object-fit:contain;border:1px solid var(--line2);border-radius:6px;background:#fff">':'<span style="width:40px;height:40px;border:1px dashed var(--line2);border-radius:6px;display:inline-block"></span>')+
+             '<label class="btn-sec" style="display:inline-block;cursor:pointer">上传本地图<input type="file" accept="image/*" data-in="pairfile" data-i="'+i+'" style="display:none"></label></div>';
+        });
+        h+='<div class="ebar"><button class="btn-pri" data-act="saveDraft">保存到页面</button>'+
+           '<button class="btn-sec" data-act="undoDraft"'+(hnp?'':' disabled')+'>撤销上一步</button></div>';
+        h+='<p class="sub" id="editHint">菜名、图片都能改；图可填路径，也可上传本地图（自动存进 assets/pair）。</p>';
+        h+=histHtml(kp);
+      }
+      else if(EDITF[s.id]){
+        ensureDraft();
+        var k=editKey(),hn=(HIST[k]||[]).filter(function(e){return !e.u;}).length;
+        h+='<h6>内容编辑 · '+esc(secName(s.id))+'（'+esc(WINES[S.wine].name)+'）</h6>';
+        EDITF[s.id].forEach(function(f){
+          var past=usedVals(s.id,f[0]).filter(function(v){return v!==S.draft[f[0]];});
+          var fld;
+          if(f[3]){
+            var opts=f[3].slice();
+            if(opts.indexOf(S.draft[f[0]]||'')<0)opts.unshift(S.draft[f[0]]||'');
+            fld='<select data-in="draft" data-k="'+f[0]+'">'+opts.map(function(o){
+              return '<option value="'+esc(o)+'"'+(String(S.draft[f[0]]||'')===o?' selected':'')+'>'+(o?esc(o):'（未填）')+'</option>';
+            }).join('')+'</select>';
+          }else{
+            fld=f[2]?'<textarea data-in="draft" data-k="'+f[0]+'" rows="3">'+esc(S.draft[f[0]]||'')+'</textarea>'
+                     :'<input type="text" data-in="draft" data-k="'+f[0]+'" value="'+esc(S.draft[f[0]]||'')+'">';
+          }
+          h+='<div class="fld"><label>'+f[1]+'</label>'+fld+
+             '</div>';
+          if(past.length)h+='<div class="chips"><span style="font-size:10px;color:#8a94a4;margin-right:2px">用过</span>'+
+            past.map(function(v){return '<b class="chip" data-act="useVal" data-k="'+f[0]+'" data-v="'+esc(v)+'">'+esc(v)+'</b>';}).join('')+'</div>';
+          if(f[0]==='img'){
+            h+='<div style="display:flex;gap:8px;align-items:center;margin:-6px 0 12px">'+
+               (S.draft.img?'<img src="'+esc(S.draft.img)+'" alt="" style="width:44px;height:44px;object-fit:contain;border:1px solid var(--line2);border-radius:6px;background:#fff">':'<span style="width:44px;height:44px;border:1px dashed var(--line2);border-radius:6px;display:inline-block"></span>')+
+               '<label class="btn-sec" style="display:inline-block;cursor:pointer">上传本地图 · 自动裁剪<input type="file" accept="image/*" data-in="imgfile" style="display:none"></label></div>';
+          }
+        });
+        if(s.id==='wineHero'){
+          h+='<h6>这块的字形（只影响这块）</h6><div class="fld row2"><div><label>酒名（品牌字）</label><select data-in="wf">'+FONTS.map(function(f){return '<option value="'+f.id+'"'+(S.wf===f.id?' selected':'')+'>'+esc(f.name)+'</option>';}).join('')+'</select></div>'+
+             '<div><label>英文酒标</label><select data-in="ef">'+FONTS.map(function(f){return '<option value="'+f.id+'"'+(S.ef===f.id?' selected':'')+'>'+esc(f.name)+'</option>';}).join('')+'</select></div></div>'+
+             '<p class="sub" style="margin-top:-2px">现在：酒名 '+esc(fontOf(S.wf).name)+' · '+(esc(fontOf(S.wf).use||''))+'；英文 '+esc(fontOf(S.ef).name)+' · '+(esc(fontOf(S.ef).use||''))+'。</p>';
+        }
+        h+='<div class="ebar"><button class="btn-pri" data-act="saveDraft">保存到页面</button>'+
+           '<button class="btn-sec" data-act="undoDraft"'+(hn?'':' disabled')+'>撤销上一步</button></div>';
+        h+='<p class="sub" id="editHint">撤销只回退这张表的上一次保存，不动别的区块。</p>';
+        h+=histHtml(k);
+      }
+    }
+    h+='<h6>要调用的技能</h6>';
+    SKILLS.forEach(function(k){
+      var badge='<span class="pill '+(k.fit==='rec'?'rec':k.fit==='no'?'no':'ok')+'">'+(k.fit==='rec'?'推荐':k.fit==='no'?'不推荐':'可用')+'</span>';
+      h+='<label class="chk"><input type="checkbox" data-act="skill" data-id="'+k.id+'"'+(S.skills.indexOf(k.id)>-1?' checked':'')+'><span><b>'+esc(k.name)+'</b><em>'+esc(k.desc)+' · 出处：'+esc(k.src)+'</em></span>'+badge+'</label>';
+    });
+  }
+
+  if(st===5){
+    h+='<h5>⑥ 验收与预算</h5><p class="sub">预算写进单子，我按这个标准收工，超了回来重做。</p>';
+    h+='<h6>性能预算</h6><div class="fld budget">'+
+       '<div><input type="number" data-in="budgetF" value="'+S.budgetF+'"><div class="sub" style="margin:2px 0 0">首屏 KB</div></div>'+
+       '<div><input type="number" step="0.1" data-in="budgetI" value="'+S.budgetI+'"><div class="sub" style="margin:2px 0 0">图片总 MB</div></div></div>';
+    h+='<h6>断点</h6><div class="sub" style="margin-top:-4px">360 / 390 / 768 / 1440 四档必过；清单页在 360 下需退成单列。</div>';
+    h+='<h6>上线前必过</h6>';
+    CHECKS.forEach(function(c,i){
+      h+='<label class="chk"><input type="checkbox" data-act="check" data-id="'+i+'"'+(S.checks.indexOf(i)>-1?' checked':'')+'><span><b>'+esc(c)+'</b></span></label>';
+    });
+  }
+
+  if(st===6){
+    var miss=[];
+    if(!S.name)miss.push('站点名');
+    if(!S.audience)miss.push('给谁看');
+    if(!S.kpi)miss.push('KPI');
+    if(!S.pages.home.secs.length)miss.push('首页区块');
+    if(!S.pages.detail.secs.length)miss.push('详情页区块');
+    h+='<h5>⑦ 出开工单</h5><p class="sub">单子在底部抽屉，点「复制」发我；我拿到先回逐元素出处表 + 分块实现顺序，你确认再写代码。</p>';
+    h+='<div class="fld" style="padding:10px;border-radius:8px;background:'+(miss.length?'#fdf7e7':'#effaf3')+';border:1px solid '+(miss.length?'#ecdcae':'#bfe3cd')+'">'+
+       (miss.length?'<b style="color:#a8660a">还缺：'+miss.join(' / ')+'</b>':'<b style="color:#12864a">填齐了，可以复制</b>')+'</div>';
+    h+='<button class="btn pri" data-act="openDrawer" style="width:100%;margin-bottom:8px">展开开工单</button>';
+    h+='<button class="btn" data-act="copy" style="width:100%">复制到剪贴板</button>';
+    h+='<h6>说明</h6><p class="sub">顶栏「载入酒庄两级样例」可一键填好一棵藤的两页结构，再按你的口味改。</p>';
+  }
+  $('insp').innerHTML=h;
+}
+
+/* ═════ 开工单 ═════ */
+function spec(){
+  var p=palOf(S.pal),t=typeOf(S.type),m=motOf(S.mot),L=[];
+  L.push('【网页开工单 · 两级站】'+(S.name||'（未填站点名）'));
+  L.push('■ 目标与受众：'+S.goal+'｜给谁看：'+(S.audience||'待补')+'｜KPI：'+(S.kpi||'待补'));
+  L.push('■ 技术形态：'+(S.tech.join(' / ')||'待定')+'｜断点 360/390/768/1440｜预算 首屏 '+S.budgetF+'KB、图片总 '+S.budgetI+'MB');
+  L.push('■ 路由：'+(S.route==='hash'?'单文件 + hash 路由（#/wine/{id}），一条链接发布':'两个 HTML（index.html + wine.html?id=）'));
+  L.push('■ 数据：'+(S.data==='js'?'页面内 wines[] 数组，字段 id/名/年份/类型/品种/酒精度/规格/价格/风味五项/笔记/配餐/图':'独立 wines.json，可换后台'));
+  L.push('');
+  ['home','detail'].forEach(function(k,pi){
+    L.push('■ 页面 '+(pi+1)+' · '+PAGENAME[k]+'（'+S.pages[k].secs.length+' 区块，从上到下）');
+    S.pages[k].secs.forEach(function(id,i){
+      var s=secOf(id);if(!s)return;
+      L.push('  '+(i+1)+'. '+secName(id)+'｜高度 '+(s.h||'自适应')+'｜内容：'+s.need);
+      L.push('     · 动效：'+s.mo[S.moP[s.id]||0]+'｜参考：'+s.src);
+    });
+    L.push('');
+  });
+  L.push('■ 两级联动：首页「'+secOf('wineList').name+'」卡片 → 详情页（hash #/wine/{id}）→ 详情页底部「相关推荐」回跳另一款；面包屑与返回按钮固定在详情页首屏下方。');
+  L.push('');
+  L.push('■ 已实装 '+WINES.length+' 款酒（首页清单卡 + 详情页共用一套模板渲染）：');
+  WINES.forEach(function(w,i){
+    L.push('  '+'①②③④⑤⑥⑦⑧⑨⑩⑪⑫'.charAt(i)+' '+w.name+'（'+w.en+'）｜'+w.grape+'｜'+w.vol+'｜'+w.cap+'｜'+w.region+'｜'+w.year);
+    L.push('     '+(w.oak?'瓶型：'+w.oak+'｜':'')+'风味 甜'+w.flavor[0]+'/酸'+w.flavor[1]+'/单宁'+w.flavor[2]+'/醇厚'+w.flavor[3]);
+    L.push('     一句：'+w.line+'｜配餐：'+pairText(w)+'（各自配图见 assets/pair）｜图：'+w.img);
+    L.push('     评级：'+({'r-premium':'五只跳动小酒瓶（金瓶+红浪，最贵款）','r-gold':'五星 · 暗金（比红低一档）','r-fruit':'三串跳动葡萄（甜型/果香款，不用星级）','r-apricot':'三颗跳动黄杏（果酒款）','r-haitang':'三颗跳动红海棠果（果酒款）','r-pear':'三颗跳动黄梨（果酒款）','r-longyan':'三颗跳动龙眼（甜白款）','r-blackgrape':'三颗跳动黑葡萄（优选款）','r-3star':'三颗星 · 正红（龙盘三星）','r-4star':'四颗星 · 正红（龙盘四星）'}[w.rate]||'五星 · 正红（最高档）'));
+  });
+  L.push('');
+  L.push('■ 版型（每页各定，栅格即骨相）：');
+  ['home','detail'].forEach(function(k,pi){
+    var l=layOf(S.layout[k]);
+    L.push('  '+(pi+1)+'. '+PAGENAME[k]+' → '+l.name+'：'+l.grid+'｜密度 '+l.dens+'｜用于 '+l.use);
+  });
+  L.push('  判据顺序：栅格 → 密度 → 图文比 → 首屏策略 → 留白 → 断点退让 → 转化目标');
+  L.push('  断点规则：手机版型为准，桌面只加列（清单 2→3 列），不另做一套。');
+  L.push('  首屏＝酒庄封面（酒庄名 / 产区句 / 三项数据 / 加工能力，全部文字可点着改）；酒款内容走酒款数据，导航/跳转/动效/装饰/断点按版型与色板统一配。');
+  L.push('■ 视觉方向：'+p.name+'（'+p.hex.join(' ')+'）出处：'+p.src);
+  L.push('■ 字阶：'+t.name+'（'+t.h1+'/'+t.h2+'/'+t.b+'px）出处：'+t.src);
+  L.push('■ 圆角 '+S.rad+'px｜动效基调 '+m.name+'（'+m.dur+'ms，级联 '+m.stag+'ms）｜标题字 '+fontOf(S.tf).name+'、正文字 '+fontOf(S.bf).name);
+  var vv=visState();
+  ['home','detail'].forEach(function(k){var o=vv[k];if(!o)return;
+    var d=[];if(o.pal)d.push('色板 '+palOf(o.pal).name);if(o.type)d.push('字阶 '+typeOf(o.type).name+'（'+typeOf(o.type).h1+'/'+typeOf(o.type).h2+'/'+typeOf(o.type).b+'px）');
+    if(o.rad!==undefined&&o.rad!==null)d.push('圆角 '+o.rad+'px');if(o.mot)d.push('动效 '+motOf(o.mot).name);
+    if(d.length)L.push('■ 单独覆盖 · '+PAGENAME[k]+'：'+d.join('｜')+'（其余沿用全局）');
+  });
+  L.push('');
+  L.push('■ 设计 tokens：');
+  L.push('  --bg:'+p.hex[0]+'；--sub:'+p.hex[1]+'；--acc:'+p.hex[2]+'；--ink:'+p.hex[3]);
+  L.push('  --r:'+S.rad+'px；--dur:'+m.dur+'ms；--stag:'+m.stag+'ms；--ease:cubic-bezier(.23,1,.32,1)；间距基准 4/8');
+  L.push('');
+  L.push('■ 调用清单（逐条出处）：');
+  if(!S.skills.length)L.push('  · 未勾选，按最小组合：html + mobile-native + 手写 CSS');
+  S.skills.forEach(function(id){var k=skillOf(id);L.push('  · '+k.name+' — '+k.desc+'｜出处：'+k.src);});
+  L.push('');
+  var no=SKILLS.filter(function(k){return S.skills.indexOf(k.id)<0 && k.fit==='no';});
+  L.push('■ 明确不用：');(no.length?no:[{name:'无强烈冲突项',desc:''}]).forEach(function(k){L.push('  · '+k.name+(k.desc?' — '+k.desc:''));});
+  L.push('');
+  L.push('■ 制作步骤：定 tokens → 按本单两页区块当 wireframe → 搭 index.html 骨架 + hash 路由 + wines[] 数据 → 首页清单（卡片→详情跳转）→ 详情页模板（一套模板渲染 N 款）→ 三档断点预览 → 质量检查四件套 → 你确认 → 发布 doubao 链接');
+  L.push('■ 上线前必过（'+S.checks.length+'/'+CHECKS.length+'）：');
+  S.checks.forEach(function(i){L.push('  · '+CHECKS[i]);});
+  L.push('');
+  L.push('（AI 拿到本单：先回逐元素出处表 + 两页实现顺序 + wines 字段表，我确认后再写代码；交付时再报实际调用的技能。）');
+  return L.join('\n');
+}
+function renderSpec(){$('spec').textContent=spec();}
+function renderAll(){renderRail();renderCanvas();renderInsp();renderSpec();autosave();}
+/* 静默自动存档：任何render后1.2秒把当前状态写进 project.json，双击图标重开就是现在这个样子 */
+var _asT=null,_asBusy=false;
+function autosave(){
+  if(MINI||STALE)return;   /* 缩略图 iframe 与旧版本页一律不写盘 */
+  clearTimeout(_asT);
+  _asT=setTimeout(function(){
+    if(_asBusy)return;_asBusy=true;
+    fetch('/api/project',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({wines:WINES,S:S,base:BASE||undefined})})
+     .then(function(r){return r.json();})
+     .then(function(j){staleHit(j);_asBusy=false;})
+     .catch(function(){_asBusy=false;});
+  },1200);
+}
+
+/* ═════ 交互 ═════ */
+/* ═════ 模板库：缩略图选模板 + 把当前项目存成模板 ═════ */
+function tplHintTxt(t){var h=$('tplHint');if(h)h.textContent=t||'';}
+var TPLMODE='tpl';   /* tpl=模板库  proj=加载工程 */
+function openTpl(){TPLMODE='tpl';
+  $('tplTitle').textContent='模板库';$('tplDesc').textContent='缩略图就是真实页面；点「载入」把这套版型＋数据装回来';
+  $('tplFoot').style.display='';
+  $('tplMask').hidden=false;tplHintTxt('');renderTplGrid();}
+function openProj(){TPLMODE='proj';
+  $('tplTitle').textContent='加载工程';$('tplDesc').textContent='每次点「保存工程」自动存一版（留最近 24 版）；缩略图就是那一版的样子，点「载入」整份装回来';
+  $('tplFoot').style.display='none';
+  $('tplMask').hidden=false;tplHintTxt('');renderTplGrid();}
+function closeTpl(){$('tplMask').hidden=true;}
+function scaleThumbs(){
+  [].forEach.call(document.querySelectorAll('.tplthumb'),function(box){
+    var fr=box.querySelector('iframe');if(!fr)return;
+    fr.style.transform='scale('+(box.clientWidth/390)+')';
+  });
+}
+function renderTplGrid(){
+  var g=$('tplGrid'),isProj=(TPLMODE==='proj');
+  g.innerHTML='<div class="tplempty">读取'+(isProj?'已保存的工程':'模板库')+'…</div>';
+  fetch(isProj?'/api/projects':'/api/templates',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+    var list=(j&&j.list)||[];
+    if(!list.length){
+      g.innerHTML=isProj
+        ? '<div class="tplempty">还没有存过工程。<br>点顶栏「保存工程」，就会存下这一版，这里就能选回来了。</div>'
+        : '<div class="tplempty">模板库还是空的。<br>在下面填个名字，点「把当前项目存为模板」，就有第一套了。</div>';
+      return;
+    }
+    g.innerHTML=list.map(function(t){
+      return '<div class="tplcard" data-id="'+t.id+'">'+
+        '<div class="tplthumb"><iframe loading="lazy" scrolling="no" tabindex="-1" src="'+location.pathname+'?mini='+encodeURIComponent(t.id)+'&v='+Date.now()+'"></iframe></div>'+
+        '<div class="tplmeta"><b>'+esc(t.name)+'</b><i>'+esc(t.time)+' · '+t.pages+' 页 · '+t.wines+' 款'+(t.rad?(' · 圆角 '+t.rad):'')+'</i></div>'+
+        '<div class="tplbtns">'+
+          '<button class="load" data-act="tplLoad" data-id="'+t.id+'">载入</button>'+
+          '<button class="del" data-act="tplDel" data-id="'+t.id+'" title="'+(isProj?'删掉这一版工程':'删除这套模板')+'">删</button>'+
+        '</div></div>';
+    }).join('');
+    scaleThumbs();
+  }).catch(function(){g.innerHTML='<div class="tplempty">没连上本地服务，读不到。</div>';});
+}
+function tplSave(){
+  var nm=($('tplName')||{}).value||'';
+  tplHintTxt('存中…');
+  fetch('/api/templates',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({name:nm,S:S,wines:WINES})})
+   .then(function(r){return r.json();})
+   .then(function(j){
+     if(j.ok){histLog('存为模板「'+j.name+'」');tplHintTxt('已存「'+j.name+'」');if($('tplName'))$('tplName').value='';renderTplGrid();}
+     else tplHintTxt('保存失败：'+(j.msg||''));
+   }).catch(function(){tplHintTxt('没连上服务，未保存');});
+}
+function tplLoad(id){
+  var isProj=(TPLMODE==='proj')||/^prj-/.test(id||'');
+  tplHintTxt('载入中…');
+  fetch((isProj?'/api/projects/':'/api/templates/')+encodeURIComponent(id),{cache:'no-store'}).then(function(r){
+    if(!r.ok)throw new Error('404');return r.json();
+  }).then(function(j){
+    if(!j||!j.S)throw new Error('empty');
+    Object.keys(j.S).forEach(function(k){S[k]=j.S[k];});
+    (j.wines||[]).forEach(function(nw,ix){
+      var t=(nw.id&&WINES.filter(function(w){return w.id===nw.id;})[0])||WINES[ix];
+      if(t)Object.keys(nw).forEach(function(k){t[k]=nw[k];});
+    });
+    renderAll();
+    /* 逐款串行写回：每写一款文件版本就变，必须等上一款返回再写下一款 */
+    (j.wines||[]).reduce(function(p,nw){return p.then(function(){return nw.id?persistWineOf(nw.id,nw):null;});},Promise.resolve());
+    histLog((isProj?'载入工程「':'载入模板「')+(j.name||'')+'」');
+    tplHintTxt('已载入「'+(j.name||'')+'」');
+    setTimeout(closeTpl,800);
+  }).catch(function(){tplHintTxt(isProj?'这一版工程读不到':'这套模板读不到');});
+}
+function tplDel(id,btn){
+  var isProj=(TPLMODE==='proj')||/^prj-/.test(id||'');
+  /* 两段确认：第一下变成「真删?」，3 秒内再点才删，不用系统弹窗 */
+  if(!btn||btn.dataset.armed!=='1'){
+    if(btn){btn.dataset.armed='1';btn.textContent='真删?';btn.classList.add('arm');
+      setTimeout(function(){if(btn.isConnected){btn.dataset.armed='';btn.textContent='删';btn.classList.remove('arm');}},3000);}
+    return;
+  }
+  fetch(isProj?'/api/project/del':'/api/template/del',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({id:id})})
+   .then(function(r){return r.json();})
+   .then(function(){renderTplGrid();tplHintTxt(isProj?'已删这一版':'已删一套');})
+   .catch(function(){});
+}
+/* 清空按板块来：只清当前选中这块里的内容，区块本身和版式不动 */
+var CLEARSEC={
+  wineList:['name','en','img','line'],
+  wineHero:['img','name','en'],
+  specs:['year','grape','vol','cap','region','oak'],
+  notes:['note'],
+  pairing:['pairs','pair'],
+  buy:['photos','photoFull']
+};
+function pushHist(ent,key){var k=key||editKey();(HIST[k]=HIST[k]||[]).push(ent);histSave();}
+/* 返回上一步：把当前选中板块最近一次操作退回去 */
+function undoBlk(btn){
+  var k=editKey(),arr=HIST[k]||[],i,las=null;
+  for(i=arr.length-1;i>=0;i--)if(!arr[i].u){las=arr[i];break;}
+  if(!las){
+    if(btn){btn.textContent='这块没有上一步';setTimeout(function(){if(btn.isConnected)btn.textContent='↶ 上一步';},1500);}
+    return;
+  }
+  if(las.firm){S.firm={name:las.firm.name||'',addr:las.firm.addr||'',tel:las.firm.tel||''};}
+  else if(las.multi){
+    las.multi.forEach(function(m){
+      var w=WINES.filter(function(x){return x.id===m.id;})[0];
+      if(!w)return;
+      Object.keys(m.before).forEach(function(f){w[f]=m.before[f];});
+      persistWineOf(w.id,w);
+    });
+  }else if(las.before){
+    var w2=WINES[S.wine];
+    Object.keys(las.before).forEach(function(f){w2[f]=las.before[f];});
+    if(las.before.pairs!==undefined)w2.pair=pairText(w2);
+    persistWineOf(w2.id,w2);
+  }
+  las.u=1;histSave();S.draftKey='';renderAll();histLog('上一步 · '+secName(S.sel));
+  if(btn){btn.textContent='已回退';setTimeout(function(){if(btn.isConnected)btn.textContent='↶ 上一步';},1500);}
+}
+function clearSec(btn){
+  var k=S.sel, nm=k?secName(k):'';
+  if(!k){return;}
+  if(!btn||btn.dataset.armed!=='1'){
+    if(btn){btn.dataset.armed='1';btn.textContent=(CLEARSEC[k]||k==='footer'||k==='flavor')?('清空「'+nm+'」?'):('「'+nm+'」没内容');
+      btn.classList.add('arm');
+      setTimeout(function(){if(btn.isConnected){btn.dataset.armed='';btn.textContent='清空';btn.classList.remove('arm');}},2600);}
+    return;
+  }
+  var w=WINES[S.wine],ent={t:Date.now(),before:{},after:{}};
+  if(k==='footer'){ent.firm={name:firmV('name'),addr:firmV('addr'),tel:firmV('tel')};S.firm={name:'',addr:'',tel:''};}
+  else if(k==='flavor'){ent.before.flavor=w.flavor.slice();w.flavor=[0,0,0,0];ent.after.flavor=[0,0,0,0];persistWineOf(w.id,w);}
+  else if(k==='wineList'){
+    ent.multi=WINES.map(function(x){var o={};['name','en','img','line'].forEach(function(f){o[f]=x[f]||'';});return {id:x.id,before:o};});
+    WINES.forEach(function(x){['name','en','img','line'].forEach(function(f){x[f]='';});persistWineOf(x.id,x);});
+  }
+  else if(CLEARSEC[k]){CLEARSEC[k].forEach(function(f){ent.before[f]=w[f]||'';w[f]='';});persistWineOf(w.id,w);}
+  pushHist(ent);
+  S.draftKey='';
+  renderAll();
+  histLog('清空「'+nm+'」');
+  btn.dataset.armed='';btn.textContent='已清空';btn.classList.remove('arm');
+  setTimeout(function(){if(btn.isConnected)btn.textContent='清空';},1600);
+}
+function blankWine(w){
+  ['name','en','img','grape','vol','cap','region','year','oak','line','note','pair','pairs','photos','photoFull','price'].forEach(function(k){w[k]='';});
+  w.flavor=[0,0,0,0];
+  return w;
+}
+function newProj(btn){
+  if(!btn||btn.dataset.armed!=='1'){
+    if(btn){btn.dataset.armed='1';btn.textContent='真要新建?';btn.classList.add('arm');
+      setTimeout(function(){if(btn.isConnected){btn.dataset.armed='';btn.textContent='新建工程';btn.classList.remove('arm');}},3000);}
+    return;
+  }
+  S.name='新工程';S.goal='';S.audience='';S.kpi='';
+  S.firm={name:'',addr:'',tel:''};
+  S.page='home';S.wine=0;S.sel='wineList';
+  WINES.forEach(function(w){blankWine(w);persistWineOf(w.id,w);});
+  renderAll();histLog('新建空白工程');
+  btn.dataset.armed='';btn.textContent='新建工程';btn.classList.remove('arm');
+}
+function builtinSample(){
+  S.name='一棵藤酒庄';S.goal='产品转化';S.audience='30–45 岁红酒消费者 / 经销商';S.kpi='点开详情≥3 款，加微≥20 人';
+  S.pages.home.secs=['hero','wineList','manifesto','visit','footer'];
+  S.pages.detail.secs=['crumb','wineHero','specs','flavor','notes','pairing','buy','related','footer'];
+  S.page='home';S.sel='wineList';S.pal='deco';S.route='hash';S.data='js';S.step=1;
+  S.vis={scope:'all',home:null,detail:null};
+  renderAll();
+}
+function persistWineOf(id,obj){
+  var f={},KEYS=['name','en','year','grape','vol','cap','region','oak','note','line','rate','pair','pairs','img','photos','photoFull','price','flavor'];
+  KEYS.forEach(function(k){if(obj[k]!==undefined)f[k]=obj[k];});
+  return fetch('/api/wine',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({id:id,fields:f,base:BASE||undefined})})
+   .then(function(r){return r.json();}).then(staleHit).catch(function(){});
+}
+/* 缩略图模式：模板库 iframe 里只渲染一个手机页面 */
+function miniBoot(){
+  document.body.classList.add('mini');
+  var isProj=/^prj-/.test(MINI||'');
+  fetch((isProj?'/api/projects/':'/api/templates/')+encodeURIComponent(MINI),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+    if(j&&j.S){
+      Object.keys(j.S).forEach(function(k){S[k]=j.S[k];});
+      (j.wines||[]).forEach(function(nw,ix){
+        var t=(nw.id&&WINES.filter(function(w){return w.id===nw.id;})[0])||WINES[ix];
+        if(t)Object.keys(nw).forEach(function(k){t[k]=nw[k];});
+      });
+    }
+    renderAll();
+    /* 缩略图要像真页面：摘掉编号/选中框/上传标记/空位 */
+    var pg=$('page');
+    [].forEach.call(pg.querySelectorAll('.hd,.bshotctl,.bshotx,.bshotph,.fph'),function(n){n.remove();});
+    [].forEach.call(pg.querySelectorAll('.bshot.empty,.bshot.ghost'),function(n){n.remove();});
+    [].forEach.call(pg.querySelectorAll('[data-sel]'),function(n){n.removeAttribute('data-sel');});
+    [].forEach.call(pg.querySelectorAll('.bshots'),function(g){
+      if(!g.querySelector('img')){var b=g.closest('.blk');if(b)b.remove();}
+    });
+    var fr=document.querySelector('.frame');
+    if(fr)fr.style.transform='scale('+(window.innerWidth/390)+')';
+  }).catch(function(){renderAll();});
+}
+
+
+/* ═════ 交互 ═════ */
+document.addEventListener('click',function(e){
+  if(e.target.closest('#pvPage'))return;   /* 预览里点什么都不许改编辑器状态 */
+  if(S.wopen&&!e.target.closest('#wineMenu')&&!e.target.closest('[data-act=wineMenu]'))wineMenuOpen(false);
+  var he=e.target.closest('[data-act=editHero]');
+  if(he){
+    var hk=he.dataset.id,hv=heroV()[hk]||'';
+    if(!he.querySelector('input')){
+      var ml=28;
+      if(hk==='sub')ml=90;else if(hk==='foot')ml=64;else if(hk==='en')ml=40;else if(hk==='tt')ml=12;else if(hk==='kk')ml=30;else if(hk==='capT')ml=10;else if(hk==='capH')ml=10;else if(hk.charAt(0)==='s')ml=6;
+      else if(hk.charAt(0)==='v')ml=8;else if(hk.charAt(0)==='l')ml=10;
+      var hw=Math.max(60,Math.min(330,Math.round(he.getBoundingClientRect().width)));
+      he.innerHTML='<input class="fin" maxlength="'+ml+'" style="width:'+hw+'px" value="'+esc(hv)+'">';
+      var hi=he.querySelector('input'),hdone=false;hi.focus();hi.select();
+      var hfin=function(ok){
+        if(hdone)return;hdone=true;
+        var v=(hi.value||'').replace(/[\r\n\t]+/g,' ').trim().slice(0,ml);
+        var old=S.hero[hk];
+        S.hero[hk]=ok?v:hv;
+        renderAll();
+        if(S.hero[hk]!==old)histLog('改首屏 · '+({kk:'顶部小字',tt:'酒庄名',en:'英文名',sub:'介绍句',capH:'加工能力主题',capT:'实力小标题',foot:'末行小字'}[hk]||(hk.charAt(0)==='s'?('工序 '+hk):('数字/说明 '+hk))));
+      };
+      hi.addEventListener('keydown',function(ev){
+        if(ev.key==='Enter'){ev.preventDefault();hfin(true);}
+        if(ev.key==='Escape'){ev.preventDefault();hfin(false);}
+      });
+      hi.addEventListener('blur',function(){hfin(true);});
+    }
+    e.preventDefault();return;
+  }
+  var me=e.target.closest('[data-act=editMan]');
+  if(me){
+    var mk=me.dataset.id,mv=(S.man&&S.man[mk])||'';
+    if(!me.querySelector('input')){
+      var mlm=24;
+      if(mk==='q')mlm=70;else if(mk.charAt(0)==='n')mlm=40;else if(mk.charAt(0)==='t')mlm=8;
+      var mw=Math.max(60,Math.min(320,Math.round(me.getBoundingClientRect().width)));
+      me.innerHTML='<input class="fin" maxlength="'+mlm+'" style="width:'+mw+'px" value="'+esc(mv)+'">';
+      var mi=me.querySelector('input'),mdone=false;mi.focus();mi.select();
+      var mfin=function(ok){
+        if(mdone)return;mdone=true;
+        var v=(mi.value||'').replace(/[\r\n\t]+/g,' ').trim().slice(0,mlm);
+        var oldMv=S.man[mk];
+        S.man[mk]=ok?v:mv;
+        renderAll();
+        if(S.man[mk]!==oldMv)histLog('改品牌宣言 · '+(mk==='q'?'酒庄调性':(mk.charAt(0)==='b'?'品牌名':'品牌调性')));
+      };
+      mi.addEventListener('keydown',function(ev){
+        if(ev.key==='Enter'){ev.preventDefault();mfin(true);}
+        if(ev.key==='Escape'){ev.preventDefault();mfin(false);}
+      });
+      mi.addEventListener('blur',function(){mfin(true);});
+    }
+    e.preventDefault();return;
+  }
+  var fe=e.target.closest('[data-act=editFirm]');
+  if(fe){
+    var fk=fe.dataset.id,fc=firmV(fk);
+    if(!fe.querySelector('input')){
+      var fw=Math.max(70,Math.min(280,Math.round(fe.getBoundingClientRect().width)));
+      fe.innerHTML='<input class="fin" maxlength="40" style="width:'+fw+'px" value="'+esc(fc)+'">';
+      var fi=fe.querySelector('input'),fdone=false;fi.focus();fi.select();
+      var ffin=function(ok){
+        if(fdone)return;fdone=true;
+        var v=(fi.value||'').trim().slice(0,40);
+        var oldFv=S.firm[fk];
+        S.firm[fk]=ok?v:fc;
+        renderAll();
+        if(S.firm[fk]!==oldFv)histLog('改页脚 · '+(fk==='name'?'公司名称':fk==='addr'?'地址':'电话')+' → '+(S.firm[fk]||'（清空）'));
+      };
+      fi.addEventListener('keydown',function(ev){
+        if(ev.key==='Enter'){ev.preventDefault();ffin(true);}
+        if(ev.key==='Escape'){ev.preventDefault();ffin(false);}
+      });
+      fi.addEventListener('blur',function(){ffin(true);});
+    }
+    e.preventDefault();return;
+  }
+  var pk=e.target.closest('[data-act=pick]');
+  if(pk){
+    var box=pk.closest('.bshots'),inp=box&&box.querySelector('[data-in=buyphoto][data-i="'+pk.dataset.id+'"]');
+    if(inp)inp.click();
+    e.preventDefault();return;
+  }
+  var dl=e.target.closest('[data-act=delPhoto]');
+  if(dl){
+    var wd=WINES[S.wine],i5=+dl.dataset.id;
+    var oldP=wd.photos||'',oldF=wd.photoFull||'';
+    var p5=String(wd.photos||'').split('|'),f5=String(wd.photoFull||'').split('|');
+    p5[i5]='';f5[i5]='';wd.photos=p5[0]+'|'+p5[1];wd.photoFull=f5[0]+'|'+f5[1];
+    pushHist({t:Date.now(),before:{photos:oldP,photoFull:oldF},after:{photos:wd.photos,photoFull:wd.photoFull}},'buy:'+S.wine);
+    histLog('删一张实拍 · '+(wd.name||'未命名'));
+    renderAll();
+    persistWine({photos:wd.photos,photoFull:wd.photoFull},function(t){
+      var h=$('buyHint');if(h)h.textContent='已删除一张 · '+t;
+    });
+    e.preventDefault();e.stopPropagation();return;
+  }
+  var tt=e.target.closest('[data-act=toTop]');
+  if(tt){
+    var sc0=document.querySelector('.canvas');
+    if(sc0){if(sc0.scrollTo)sc0.scrollTo({top:0,behavior:'smooth'});else sc0.scrollTop=0;}
+    e.preventDefault();return;
+  }
+  if(e.target.closest('.bshot'))return;   /* 点照片位只负责看图/换图，别让 .blk 的选中把 input 重建掉 */
+  var el=e.target.closest('[data-act]');if(!el)return;
+  var act=el.dataset.act,id=el.dataset.id;
+  if(act==='step'){S.step=+id;renderAll();return;}
+  if(act==='bp'){S.bp=id;renderCanvas();return;}
+  if(act==='page'){S.page=id;var ns=S.pages[id].secs;if(ns.indexOf(S.sel)<0)S.sel=ns[0];renderAll();return;}
+  if(act==='selSec'){S.sel=id;S.step=4;renderAll();return;}
+  if(act==='lay'){S.layout[S.page]=id;renderCanvas();renderInsp();renderSpec();return;}
+  if(act==='wineMenu'){wineMenuOpen(!S.wopen);return;}
+  if(act==='wine'){S.wine=+id;wineMenuOpen(false);renderCanvas();renderInsp();renderSpec();return;}
+  if(act==='resetName'){delete S.secName[id];renderAll();return;}
+  if(act==='saveDraft'){
+    var k=editKey(),before={},after={},chg=0;
+    if(S.sel==='pairing'){
+      var w1=WINES[S.wine],o1=w1.pairs||pairsStr(pairList(w1)),n1=pairsStr(S.draft.pairs||[]);
+      if(o1===n1){if($('editHint'))$('editHint').textContent='没改动，先改菜名或换张图再保存。';return;}
+      before.pairs=o1;after.pairs=n1;chg=1;
+      w1.pairs=n1;w1.pair=pairText(w1);
+    }else{
+      (EDITF[S.sel]||[]).forEach(function(f){
+        var old=WINES[S.wine][f[0]]||'',nv=S.draft[f[0]]||'';
+        if(old!==nv){before[f[0]]=old;after[f[0]]=nv;chg++;}
+      });
+      if(!chg){if($('editHint'))$('editHint').textContent='没改动，先改一处再保存。';return;}
+      Object.keys(after).forEach(function(f){WINES[S.wine][f]=after[f];});
+    }
+    (HIST[k]=HIST[k]||[]).push({t:Date.now(),before:before,after:after});
+    histSave();renderCanvas();renderSpec();renderInsp();
+    persistWine(after,function(t){if($('editHint'))$('editHint').textContent=t;});
+    histLog('改「'+secName(S.sel)+'」· '+Object.keys(after).map(function(f){return fieldLabel(S.sel,f);}).join('/'));
+    return;
+  }
+  if(act==='undoDraft'){
+    var k3=editKey(),arr3=HIST[k3]||[],i3,las=null;
+    for(i3=arr3.length-1;i3>=0;i3--)if(!arr3[i3].u){las=arr3[i3];break;}
+    if(!las){if($('editHint'))$('editHint').textContent='没有可撤销的保存了。';return;}
+    Object.keys(las.before).forEach(function(f){WINES[S.wine][f]=las.before[f];});
+    if(las.before.pairs!==undefined)WINES[S.wine].pair=pairText(WINES[S.wine]);
+    las.u=1;
+    histSave();S.draftKey='';ensureDraft();renderCanvas();renderSpec();renderInsp();
+    persistWine(las.before,function(t){if($('editHint'))$('editHint').textContent='已回退 · '+t;});
+    return;
+  }
+  if(act==='useVal'){S.draft[el.dataset.k]=el.dataset.v;renderInsp();return;}
+  if(act==='wineCard'){S.wine=+id;S.page='detail';S.sel='wineHero';renderAll();return;}
+  if(act==='preset'){
+    var pr=PRESETS[S.page].filter(function(x){return x.id===id;})[0];if(!pr)return;
+    S.presetUndo={page:S.page,secs:curSecs().slice()};
+    var next=pr.secs.slice();
+    curSecs().forEach(function(x){if(next.indexOf(x)<0)next.push(x);});  /* 自加/自排的块不丢，挂末尾 */
+    S.pages[S.page].secs=next;
+    S.sel=next[0];renderAll();histLog('套预设 · '+S.page);return;}
+  if(act==='undoPreset'){
+    if(S.presetUndo&&S.presetUndo.page===S.page){
+      S.pages[S.page].secs=S.presetUndo.secs.slice();S.sel=S.pages[S.page].secs[0];S.presetUndo=null;renderAll();histLog('撤销预设');
+    }return;}
+  if(act==='add'){var arr=S.pages[S.page].secs;if(arr.indexOf(id)<0){arr.push(id);S.sel=id;renderAll();histLog('加区块「'+secName(id)+'」');}return;}
+  if(act==='del'){var gone=S.pages[S.page].secs[+id];S.pages[S.page].secs.splice(+id,1);var a2=curSecs();if(a2.indexOf(S.sel)<0)S.sel=a2[0]||null;renderAll();histLog('删区块「'+secName(gone)+'」');return;}
+  if(act==='up'){var i=+id,arr2=S.pages[S.page].secs;if(i>0){var x=arr2[i-1];arr2[i-1]=arr2[i];arr2[i]=x;renderAll();histLog('区块上移');}return;}
+  if(act==='down'){var j=+id,arr3=S.pages[S.page].secs;if(j<arr3.length-1){var y=arr3[j+1];arr3[j+1]=arr3[j];arr3[j]=y;renderAll();histLog('区块下移');}return;}
+  if(act==='pal'){setViz('pal',id);renderAll();histLog('色板 → '+palOf(id).name);return;}
+  if(act==='openPv'){openPv();return;}
+  if(act==='closePv'){$('pv').hidden=true;return;}
+  if(act==='pvGo'){PV.page=id;pvRender();return;}
+  if(act==='pauseMot'){paused=!paused;renderCanvas();if(!$('pv').hidden)pvRender();return;}
+  if(act==='replayMot'){replayMot();return;}
+  if(act==='type'){setViz('type',id);renderAll();histLog('字阶 → '+typeOf(id).name);return;}
+  if(act==='rad'){setViz('rad',id);renderAll();histLog('圆角 → '+id);return;}
+  if(act==='mot'){setViz('mot',id);renderAll();histLog('动效 → '+motOf(id).name);return;}
+  if(act==='visscope'){visState().scope=id;renderAll();histLog('应用范围 → '+(id==='all'?'全局':'仅本页'));return;}
+  if(act==='visreset'){visState()[S.page]=null;renderAll();histLog('本页恢复跟全局');return;}
+  if(act==='route'){S.route=id;renderInsp();renderSpec();return;}
+  if(act==='data'){S.data=id;renderInsp();renderSpec();return;}
+  if(act==='mo'){S.moP[el.dataset.sec]=+id;renderAll();return;}
+  if(act==='openDrawer'){document.body.classList.add('drawing');$('drawer').classList.add('open');renderSpec();return;}
+  if(act==='toggleDrawer'){var d=$('drawer');d.classList.toggle('open');document.body.classList.toggle('drawing',d.classList.contains('open'));return;}
+  if(act==='copy'){var txt=spec();var done=function(){$('copyBtn').textContent='已复制';setTimeout(function(){$('copyBtn').textContent='复制';},1500);};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,function(){alert(txt);});else alert(txt);return;}
+  if(act==='nameEdit'){
+    var f=$('fileName');
+    if(f.querySelector('input'))return;
+    var oldN=S.name||'';f.innerHTML='<input class="namein" maxlength="24" value="'+esc(oldN)+'">';
+    var inp=f.querySelector('input'),done=false;inp.focus();inp.select();
+    var fin=function(ok){
+      if(done)return;done=true;
+      var v=(inp.value||'').trim().slice(0,24);
+      if(ok&&v&&v!==oldN){S.name=v;saveProject($('saveAllBtn'));histLog('改工程名 → '+v);}
+      f.textContent=S.name||'未命名网站';
+      renderRail();renderInsp();renderSpec();
+    };
+    inp.addEventListener('keydown',function(ev){
+      if(ev.key==='Enter'){ev.preventDefault();fin(true);}
+      if(ev.key==='Escape'){ev.preventDefault();fin(false);}
+    });
+    inp.addEventListener('blur',function(){fin(true);});
+    return;
+  }
+  if(act==='saveAll'){saveProject(el);return;}
+  if(act==='undoBlk'){undoBlk(el);return;}
+  if(act==='clearSec'){clearSec(el);return;}
+  if(act==='newProj'){newProj(el);return;}
+  if(act==='hgo'){histGo(+id);return;}
+  if(act==='reset'){location.reload();return;}
+  if(act==='sample'){openTpl();return;}
+  if(act==='openProj'){openProj();return;}
+  if(act==='tplClose'){closeTpl();return;}
+  if(act==='tplSave'){tplSave();return;}
+  if(act==='tplLoad'){tplLoad(id);return;}
+  if(act==='tplDel'){tplDel(id,el);return;}
+});
+document.addEventListener('change',function(e){   /* 下拉框（瓶型）兜底，select 不一定触发 input */
+  var t=e.target;if(!t.dataset||t.dataset.in!=='draft'||t.tagName!=='SELECT')return;
+  S.draft[t.dataset.k]=t.value;
+});
+document.addEventListener('input',function(e){
+  var t=e.target,k=t.dataset.in;if(!k)return;
+  if(k==='name'){S.name=t.value;renderRail();renderCanvas();}
+  else if(k==='audience'){S.audience=t.value;}
+  else if(k==='kpi'){S.kpi=t.value;}
+  else if(k==='budgetF'){S.budgetF=+t.value||0;}
+  else if(k==='budgetI'){S.budgetI=+t.value||0;}
+  else if(k==='draft'){S.draft[t.dataset.k]=t.value;}
+  else if(k==='secname'){
+    S.secName[S.sel]=t.value;
+    var nm=t.value||secOf(S.sel).name;
+    var cb=document.querySelector('.blk[data-id="'+S.sel+'"] .hd b');if(cb)cb.textContent=nm;
+    var cr=document.querySelector('.secitem.sel span:not(.mini)');if(cr)cr.textContent=nm;
+    var cur=$('secNameCur');if(cur)cur.textContent=nm;
+    renderSpec();
+  }
+  else if(k==='pairn'||k==='pairi'){
+    var idx=+t.dataset.i;if(!S.draft.pairs||!S.draft.pairs[idx])return;
+    S.draft.pairs[idx][k==='pairn'?'n':'i']=t.value;renderCanvas();renderSpec();
+  }
+  renderSpec();
+});
+document.addEventListener('change',function(e){
+  var t=e.target;
+  if(t.dataset.in==='imgfile'){
+    var gf=t.files&&t.files[0];if(!gf)return;
+    var grd=new FileReader();
+    grd.onload=function(){
+      fetch('/api/upload',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({name:gf.name,b64:String(grd.result).split(',')[1],folder:'wines',crop:1,size:480})})
+        .then(function(r){return r.json();})
+        .then(function(j){
+          if(!j.ok){alert('上传失败：'+j.msg);return;}
+          S.draft.img=j.path;renderInsp();renderCanvas();
+          if($('editHint'))$('editHint').textContent='图已裁好存到 '+j.path+'，记得点「保存到页面」';
+        })
+        .catch(function(){alert('上传失败：没连上本地服务');});
+    };
+    grd.readAsDataURL(gf);return;
+  }
+  if(t.dataset.in==='pairfile'){
+    var f=t.files&&t.files[0];if(!f)return;
+    var pidx=+t.dataset.i,rd=new FileReader();
+    rd.onload=function(){
+      fetch('/api/upload',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:f.name,b64:String(rd.result).split(',')[1]})})
+        .then(function(r){return r.json();})
+        .then(function(j){
+          if(!j.ok){alert('上传失败：'+j.msg);return;}
+          if(!S.draft.pairs||!S.draft.pairs[pidx])return;
+          S.draft.pairs[pidx].i=j.path;renderInsp();renderCanvas();
+          if($('editHint'))$('editHint').textContent='图已存到 '+j.path+'，记得点「保存到页面」';
+        })
+        .catch(function(){alert('上传失败：没连上本地服务');});
+    };
+    rd.readAsDataURL(f);return;
+  }
+  if(t.dataset.in==='goal'){S.goal=t.value;renderSpec();}
+  if(t.dataset.in==='tf'){S.tf=t.value;renderSpec();}
+  if(t.dataset.in==='bf'){S.bf=t.value;renderSpec();}
+  if(t.dataset.in==='wf'){S.wf=t.value;renderCanvas();renderSpec();}
+  if(t.dataset.in==='ef'){S.ef=t.value;renderCanvas();renderSpec();}
+  if(t.dataset.act==='tech'){var v=t.dataset.id,k=S.tech.indexOf(v);t.checked?(k<0&&S.tech.push(v)):(k>-1&&S.tech.splice(k,1));renderSpec();}
+  if(t.dataset.act==='skill'){var s=t.dataset.id,kk=S.skills.indexOf(s);t.checked?(kk<0&&S.skills.push(s)):(kk>-1&&S.skills.splice(kk,1));renderSpec();}
+  if(t.dataset.act==='check'){var c=+t.dataset.id,cc=S.checks.indexOf(c);t.checked?(cc<0&&S.checks.push(c)):(cc>-1&&S.checks.splice(cc,1));S.checks.sort(function(a,b){return a-b;});renderSpec();}
+});
+
+bindCrop();
+bindZoom();
+bindPv();
+renderAll();
+if(MINI){miniBoot();}else{restoreProject();setTimeout(function(){histLog('打开当前工程');},1600);}
+window.addEventListener('resize',function(){if(!$('tplMask')||$('tplMask').hidden)return;scaleThumbs();});
+})();
+</script>
+<script>
+window.addEventListener('load',function(){
+  document.body.classList.add('pub');
+  setTimeout(function(){
+    var b=document.querySelector('[data-act="openPv"]');
+    if(b){b.click();}
+    /* 干掉发布版里残留的编辑提示（鼠标悬停才看得见的那种 title / alt） */
+    var HINT=/点这里|想换|发我|改这/;
+    var clean=function(root){
+      if(!root)return;
+      [].forEach.call(root.querySelectorAll('[title]'),function(n){ if(HINT.test(n.getAttribute('title')||''))n.removeAttribute('title'); });
+      [].forEach.call(root.querySelectorAll('img[alt]'),function(n){ if(HINT.test(n.getAttribute('alt')||''))n.setAttribute('alt',''); });
+    };
+    var pg=document.getElementById('pvPage');
+    clean(pg);
+    if(pg&&window.MutationObserver){ new MutationObserver(function(){clean(pg);}).observe(pg,{childList:true,subtree:true,attributes:true,attributeFilter:['title','alt']}); }
+  },120);
+});
+</script></body>
+</html>
