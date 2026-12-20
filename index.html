@@ -2575,7 +2575,18 @@ window.addEventListener('resize',function(){if(!$('tplMask')||$('tplMask').hidde
     };
     var pg=document.getElementById('pvPage');
     clean(pg);
-    if(pg&&window.MutationObserver){ new MutationObserver(function(){clean(pg);}).observe(pg,{childList:true,subtree:true,attributes:true,attributeFilter:['title','alt']}); }
+    /* 每次重绘（进二级页 / 返回首页）都把窗口滚回顶部：发布版里滚动容器是窗口，不是画布 */
+    var onRender=function(){
+      if(document.body.classList.contains('pub')){ window.scrollTo(0,0); }
+    };
+    if(pg&&window.MutationObserver){
+      new MutationObserver(function(muts){
+        clean(pg);
+        var redrawn=false;
+        for(var i=0;i<muts.length;i++){ if(muts[i].type==='childList'){ redrawn=true; break; } }
+        if(redrawn) onRender();
+      }).observe(pg,{childList:true,subtree:true,attributes:true,attributeFilter:['title','alt']});
+    }
     requestAnimationFrame(function(){ requestAnimationFrame(function(){ document.body.classList.add('ready'); }); });
   }
   if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',function(){setTimeout(start,0);}); }
