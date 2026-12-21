@@ -259,9 +259,9 @@ textarea{width:100%;font-family:inherit;font-size:12px;padding:7px 9px;border-ra
 .bshots{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 /* 只拍了一张：单列 + 收到 76% 居中，比半栏大一圈，又不至于铺满 */
 .bshots.one{grid-template-columns:1fr}
-.bshots.one .bshot{max-width:76%;margin:0 auto}
+.bshots.one .bshot{max-width:none;margin:0}
 .bshot{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:1;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:calc(var(--r,10px) + 2px);overflow:hidden;cursor:pointer}
-.bshot img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.2)}
+.bshot img{width:100%;height:100%;object-fit:contain;display:block}
 .bshot.empty{background:#fff3dd;border:1px dashed #e2942f}
 .bshot.ghost{background:transparent;border:0;cursor:default;pointer-events:none}
 .bshot.ghost:empty{width:100%}
@@ -570,7 +570,7 @@ body.mini .blk{opacity:1!important;transform:none!important;animation:none!impor
 .page.paused .blk{opacity:1!important;transform:none!important;filter:none!important}
 </style>
 <script>
-window.__PUB_S = {"step":4,"name":"一棵藤酒庄","goal":"产品转化","audience":"30–45 岁红酒消费者 / 经销商","kpi":"点开详情≥3 款，加微≥20 人","tech":["微信内打开","纯静态单文件","要可分享链接","需要多页面"],"bp":"phone","page":"home","sel":"","layout":{"home":"grid","detail":"narrow"},"wine":0,"draftKey":"wineHero:0","draft":{"img":"assets/wines/cabernet-yiketeng-240-trim.png","name":"一棵藤 · 赤霞珠","en":"YIKETENG CABERNET SAUVIGNON","type":"干红","vol":"14%vol","cap":"750ml"},"secName":{"buy":"实例照片","wineHero":"酒款","flavor":"风味","footer":"地址","manifesto":"品牌"},"copy":{"home":{"h":"","s":"","d":"","img":""},"detail":{"h":"","s":"","d":"","img":""}},"pages":{"home":{"secs":["hero","manifesto","wineList","footer"]},"detail":{"secs":["crumb","wineHero","specs","flavor","notes","pairing","buy","related","footer"]}},"pal":"cellar","type":"std","rad":"20","mot":"ritual","tf":"adobeming","bf":"notosans","wf":"zhongsong","ef":"trajanpro","vis":{"scope":"page","home":{"pal":"deco"},"detail":{"pal":"cellar"}},"skills":["html","mobile","kit","moments","qa","pony"],"moP":{"manifesto":0},"budgetF":300,"budgetI":1.5,"checks":[0,1,2,3,4,5,6,7,8,9],"route":"hash","data":"js","hero":{"kk":"河北龙泉葡萄酒有限公司 · 怀来桑园镇","tt":"龙泉酒庄","sub":"中国葡萄之乡 · 沙城产区核心，南望老君山，北临永定河湿地","v1":"1995年","l1":"建庄","v2":"3000 吨","l2":"年产量","foot":"中国长城葡萄酒原酒供应商 · G100 国际葡萄酒及烈酒评选赛 金奖","en":"LONGQUAN WINERY","v3":"13267 ㎡","l3":"厂区占地","capT":"","s1":"酿酒","s2":"灌酒","s3":"贴标","s4":"装箱","s5":"蒸馏","s6":"脱醇","capH":"加工能力"},"man":{"q":"龙泉酒庄    佳酿天成","b1":"一棵藤","n1":"沉稳、雅致与醇厚为调性，富有层次的风味与低调奢华的品位","b2":"黄金地带","n2":"柔顺的口感和饱满的果香，轻松自在的日常饮酒品位","b3":"雪漠","n3":"清新果香、柔和甜润和轻盈口感，甜美自在的生活情调","t1":"高端","t2":"餐酒","t3":"果酒·甜酒"},"firm":{"name":"河北龙泉葡萄酒有限公司","addr":"河北省张家口市怀来县桑园镇后郝窑村","tel":""},"wopen":false};
+window.__PUB_S = {"step":1,"name":"一棵藤酒庄","goal":"产品转化","audience":"30–45 岁红酒消费者 / 经销商","kpi":"点开详情≥3 款，加微≥20 人","tech":["微信内打开","纯静态单文件","要可分享链接","需要多页面"],"bp":"phone","page":"home","sel":"","layout":{"home":"grid","detail":"narrow"},"wine":10,"draftKey":"wineHero:1","draft":{"img":"assets/wines/golden-cut.png","name":"黄金地带 · 赤霞珠","en":"GOLDEN ZONE CABERNET SAUVIGNON","type":"干红","vol":"13.5%vol","cap":"750ml"},"secName":{"buy":"实例照片","wineHero":"酒款","flavor":"风味","footer":"地址","manifesto":"品牌"},"copy":{"home":{"h":"","s":"","d":"","img":""},"detail":{"h":"","s":"","d":"","img":""}},"pages":{"home":{"secs":["hero","manifesto","wineList","footer"]},"detail":{"secs":["crumb","wineHero","specs","flavor","notes","pairing","buy","related","footer"]}},"pal":"cellar","type":"std","rad":"20","mot":"ritual","tf":"adobeming","bf":"notosans","wf":"zhongsong","ef":"trajanpro","vis":{"scope":"page","home":{"pal":"deco"},"detail":{"pal":"cellar"}},"skills":["html","mobile","kit","moments","qa","pony"],"moP":{"manifesto":0},"budgetF":300,"budgetI":1.5,"checks":[0,1,2,3,4,5,6,7,8,9],"route":"hash","data":"js","hero":{"kk":"河北龙泉葡萄酒有限公司 · 怀来桑园镇","tt":"龙泉酒庄","sub":"中国葡萄之乡 · 沙城产区核心，南望老君山，北临永定河湿地","v1":"1995年","l1":"建庄","v2":"3000 吨","l2":"年产量","foot":"中国长城葡萄酒原酒供应商 · G100 国际葡萄酒及烈酒评选赛 金奖","en":"LONGQUAN WINERY","v3":"13267 ㎡","l3":"厂区占地","capT":"","s1":"酿酒","s2":"灌酒","s3":"贴标","s4":"装箱","s5":"蒸馏","s6":"脱醇","capH":"加工能力"},"man":{"q":"龙泉酒庄    佳酿天成","b1":"一棵藤","n1":"沉稳、雅致与醇厚为调性，富有层次的风味与低调奢华的品位","b2":"黄金地带","n2":"柔顺的口感和饱满的果香，轻松自在的日常饮酒品位","b3":"雪漠","n3":"清新果香、柔和甜润和轻盈口感，甜美自在的生活情调","t1":"高端","t2":"餐酒","t3":"果酒·甜酒"},"firm":{"name":"河北龙泉葡萄酒有限公司","addr":"河北省张家口市怀来县桑园镇后郝窑村","tel":""},"wopen":false};
 (function(){
   var raw = window.fetch;
   window.fetch = function(u, o){
@@ -765,7 +765,7 @@ var WINES=[
    grape:'赤霞珠',vol:'13.5%vol',cap:'750ml',region:'沙城产区',year:'2022',oak:'大磅瓶',
    line:'不过桶，红樱桃与紫罗兰，果味直给',rate:'r-gold',
    note:'酒体呈现鲜亮的宝石红色，散发着黑醋栗、黑樱桃与淡淡紫罗兰的清新香气。入口果味饱满，酸度明快，单宁适度，酒体流畅自然，余味清爽，洋溢着鲜活的果香。',
-   pair:'番茄罗勒意面 / 香草烤鸡 / 意式冷切拼盘',pairs:'番茄罗勒意面|assets/pair/golden-1.jpg?v=91;香草烤鸡|assets/pair/golden-2.jpg?v=91;意式冷切拼盘|assets/pair/golden-3.jpg?v=91',flavor:[3,60,56,58],price:'待定',photoFull:'assets/wines/--full-1220190306.jpg|',photos:'assets/wines/--1220190306.jpg|'},
+   pair:'番茄罗勒意面 / 香草烤鸡 / 意式冷切拼盘',pairs:'番茄罗勒意面|assets/pair/golden-1.jpg?v=91;香草烤鸡|assets/pair/golden-2.jpg?v=91;意式冷切拼盘|assets/pair/golden-3.jpg?v=91',flavor:[3,60,56,58],price:'待定',photoFull:'assets/wines/--full-1221193227.jpg|',photos:'assets/wines/--1221193227.jpg|'},
   {id:'marselan',name:'一棵藤 · 马瑟兰',en:'YIKETENG MARSELAN',img:'assets/wines/marselan-yiketeng-240-trim.png',stars:5,type:'干红',
    grape:'马瑟兰',vol:'14.5%vol',cap:'750ml',region:'沙城产区',year:'2020',oak:'大磅瓶',
    line:'橡木桶陈酿，蓝莓与紫罗兰，酒体饱满',rate:'r-premium',
@@ -825,7 +825,7 @@ var WINES=[
    grape:'赤霞珠',vol:'13.5%vol',cap:'750ml',region:'沙城产区',year:'2026',oak:'锥形波尔多瓶',
    line:'小宽肩锥形瓶，赤霞珠，13.5 度',rate:'r-red',
    note:'酒体呈鲜亮的宝石红色，通透润泽，散发着浓郁的黑醋栗、黑樱桃与成熟李子的果香，伴有淡淡的紫罗兰气息。入口饱满鲜活，果味丰富，单宁细腻柔顺，酸度清爽明快，余味悠长，洋溢着赤霞珠新鲜而纯粹的黑果韵味。',
-   pair:'红烧牛尾 / 蒜香排骨 / 芝士焗土豆',pairs:'红烧牛尾|assets/pair/goldenb-1.jpg;蒜香排骨|assets/pair/goldenb-2.jpg;芝士焗土豆|assets/pair/goldenb-3.jpg',flavor:[3,58,54,54],price:'待定',photoFull:'assets/wines/goldenb-shot-full.jpg|',photos:'assets/wines/goldenb-shot.jpg|'}
+   pair:'红烧牛尾 / 蒜香排骨 / 芝士焗土豆',pairs:'红烧牛尾|assets/pair/goldenb-1.jpg;蒜香排骨|assets/pair/goldenb-2.jpg;芝士焗土豆|assets/pair/goldenb-3.jpg',flavor:[3,58,54,54],price:'待定',photoFull:'assets/wines/--full-1221193208.jpg|',photos:'assets/wines/--1221193208.jpg|'}
 ];
 function wineOf(i){return WINES[i]||WINES[0];}
 /* 区块序号：Art Deco 细线框 + 一条短线绕框走（横→竖→横→竖），CSS 无限循环，暂停动效会一起停 */
@@ -991,6 +991,10 @@ function pvBuild(page,wine){
   renderCanvas();
   /* 去掉只有编辑器才需要的东西（区块头的序号/名字保留，只去掉「自适应」小标签） */
   [].forEach.call(box.querySelectorAll('.hd .mo'),function(n){n.remove();});
+  /* 格子里直接用大图（480 的缩略在手机上发虚）：一张图既显示又点开看原图，不多下一份 */
+  [].forEach.call(box.querySelectorAll('.bshot img[data-full]'),function(n){
+    var f=n.getAttribute('data-full');if(f)n.setAttribute('src',f);
+  });
   [].forEach.call(box.querySelectorAll('.bshotx,.bshotph,.bshotctl,.fph'),function(n){n.remove();});
   [].forEach.call(box.querySelectorAll('.bshot.empty,.bshot.ghost'),function(n){n.remove();});
   [].forEach.call(box.querySelectorAll('[data-sel]'),function(n){n.removeAttribute('data-sel');});
@@ -1591,9 +1595,9 @@ function wineBlock(k){
       }
       if(n===0)return '<div class="bshot empty" data-act="pick" data-id="'+i+'" title="点击上传本地图，可先裁剪">'+
         '<span class="bshotph">＋ 上传酒款照片<br><i>选图后可裁剪</i></span></div>';
-      return '<div class="bshot ghost"></div>';   /* 只拍了一张：另一边留白，不出现空框 */
+      return '';   /* 只拍了一张：另一边留白，不出现空框 */
     };
-    return '<div class="bshots">'+slot(0)+slot(1)+
+    return '<div class="bshots'+(n===1?' one':'')+'">'+slot(0)+slot(1)+
       '<input type="file" accept="image/*" data-in="buyphoto" data-i="0" style="display:none">'+
       '<input type="file" accept="image/*" data-in="buyphoto" data-i="1" style="display:none"></div>';
   }
