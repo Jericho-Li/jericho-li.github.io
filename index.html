@@ -260,8 +260,8 @@ textarea{width:100%;font-family:inherit;font-size:12px;padding:7px 9px;border-ra
 /* 只拍了一张：单列 + 收到 76% 居中，比半栏大一圈，又不至于铺满 */
 .bshots.one{grid-template-columns:1fr}
 .bshots.one .bshot{max-width:none;margin:0}
-.bshot{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:1;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:calc(var(--r,10px) + 2px);overflow:hidden;cursor:pointer}
-.bshot img{width:100%;height:100%;object-fit:contain;display:block}
+.bshot{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:1;background:transparent;border:0;border-radius:calc(var(--r,10px) + 2px);overflow:hidden;cursor:pointer}
+.bshot img{width:100%;height:100%;object-fit:contain;display:block;mix-blend-mode:multiply}
 .bshot.empty{background:#fff3dd;border:1px dashed #e2942f}
 .bshot.ghost{background:transparent;border:0;cursor:default;pointer-events:none}
 .bshot.ghost:empty{width:100%}
@@ -570,7 +570,7 @@ body.mini .blk{opacity:1!important;transform:none!important;animation:none!impor
 .page.paused .blk{opacity:1!important;transform:none!important;filter:none!important}
 </style>
 <script>
-window.__PUB_S = {"step":1,"name":"一棵藤酒庄","goal":"产品转化","audience":"30–45 岁红酒消费者 / 经销商","kpi":"点开详情≥3 款，加微≥20 人","tech":["微信内打开","纯静态单文件","要可分享链接","需要多页面"],"bp":"phone","page":"home","sel":"","layout":{"home":"grid","detail":"narrow"},"wine":10,"draftKey":"wineHero:1","draft":{"img":"assets/wines/golden-cut.png","name":"黄金地带 · 赤霞珠","en":"GOLDEN ZONE CABERNET SAUVIGNON","type":"干红","vol":"13.5%vol","cap":"750ml"},"secName":{"buy":"实例照片","wineHero":"酒款","flavor":"风味","footer":"地址","manifesto":"品牌"},"copy":{"home":{"h":"","s":"","d":"","img":""},"detail":{"h":"","s":"","d":"","img":""}},"pages":{"home":{"secs":["hero","manifesto","wineList","footer"]},"detail":{"secs":["crumb","wineHero","specs","flavor","notes","pairing","buy","related","footer"]}},"pal":"cellar","type":"std","rad":"20","mot":"ritual","tf":"adobeming","bf":"notosans","wf":"zhongsong","ef":"trajanpro","vis":{"scope":"page","home":{"pal":"deco"},"detail":{"pal":"cellar"}},"skills":["html","mobile","kit","moments","qa","pony"],"moP":{"manifesto":0},"budgetF":300,"budgetI":1.5,"checks":[0,1,2,3,4,5,6,7,8,9],"route":"hash","data":"js","hero":{"kk":"河北龙泉葡萄酒有限公司 · 怀来桑园镇","tt":"龙泉酒庄","sub":"中国葡萄之乡 · 沙城产区核心，南望老君山，北临永定河湿地","v1":"1995年","l1":"建庄","v2":"3000 吨","l2":"年产量","foot":"中国长城葡萄酒原酒供应商 · G100 国际葡萄酒及烈酒评选赛 金奖","en":"LONGQUAN WINERY","v3":"13267 ㎡","l3":"厂区占地","capT":"","s1":"酿酒","s2":"灌酒","s3":"贴标","s4":"装箱","s5":"蒸馏","s6":"脱醇","capH":"加工能力"},"man":{"q":"龙泉酒庄    佳酿天成","b1":"一棵藤","n1":"沉稳、雅致与醇厚为调性，富有层次的风味与低调奢华的品位","b2":"黄金地带","n2":"柔顺的口感和饱满的果香，轻松自在的日常饮酒品位","b3":"雪漠","n3":"清新果香、柔和甜润和轻盈口感，甜美自在的生活情调","t1":"高端","t2":"餐酒","t3":"果酒·甜酒"},"firm":{"name":"河北龙泉葡萄酒有限公司","addr":"河北省张家口市怀来县桑园镇后郝窑村","tel":""},"wopen":false};
+window.__PUB_S = {"step":4,"name":"一棵藤酒庄","goal":"产品转化","audience":"30–45 岁红酒消费者 / 经销商","kpi":"点开详情≥3 款，加微≥20 人","tech":["微信内打开","纯静态单文件","要可分享链接","需要多页面"],"bp":"phone","page":"home","sel":"","layout":{"home":"grid","detail":"narrow"},"wine":0,"draftKey":"wineHero:0","draft":{"img":"assets/wines/cabernet-yiketeng-240-trim.png","name":"一棵藤 · 赤霞珠","en":"YIKETENG CABERNET SAUVIGNON","type":"干红","vol":"14%vol","cap":"750ml"},"secName":{"buy":"实例照片","wineHero":"酒款","flavor":"风味","footer":"地址","manifesto":"品牌"},"copy":{"home":{"h":"","s":"","d":"","img":""},"detail":{"h":"","s":"","d":"","img":""}},"pages":{"home":{"secs":["hero","manifesto","wineList","footer"]},"detail":{"secs":["crumb","wineHero","specs","flavor","notes","pairing","buy","related","footer"]}},"pal":"cellar","type":"std","rad":"20","mot":"ritual","tf":"adobeming","bf":"notosans","wf":"zhongsong","ef":"trajanpro","vis":{"scope":"page","home":{"pal":"deco"},"detail":{"pal":"cellar"}},"skills":["html","mobile","kit","moments","qa","pony"],"moP":{"manifesto":0},"budgetF":300,"budgetI":1.5,"checks":[0,1,2,3,4,5,6,7,8,9],"route":"hash","data":"js","hero":{"kk":"河北龙泉葡萄酒有限公司 · 怀来桑园镇","tt":"龙泉酒庄","sub":"中国葡萄之乡 · 沙城产区核心，南望老君山，北临永定河湿地","v1":"1995年","l1":"建庄","v2":"3000 吨","l2":"年产量","foot":"中国长城葡萄酒原酒供应商 · G100 国际葡萄酒及烈酒评选赛 金奖","en":"LONGQUAN WINERY","v3":"13267 ㎡","l3":"厂区占地","capT":"","s1":"酿酒","s2":"灌酒","s3":"贴标","s4":"装箱","s5":"蒸馏","s6":"脱醇","capH":"加工能力"},"man":{"q":"龙泉酒庄    佳酿天成","b1":"一棵藤","n1":"沉稳、雅致与醇厚为调性，富有层次的风味与低调奢华的品位","b2":"黄金地带","n2":"柔顺的口感和饱满的果香，轻松自在的日常饮酒品位","b3":"雪漠","n3":"清新果香、柔和甜润和轻盈口感，甜美自在的生活情调","t1":"高端","t2":"餐酒","t3":"果酒·甜酒"},"firm":{"name":"河北龙泉葡萄酒有限公司","addr":"河北省张家口市怀来县桑园镇后郝窑村","tel":""},"wopen":false};
 (function(){
   var raw = window.fetch;
   window.fetch = function(u, o){
@@ -757,17 +757,17 @@ var LAYDIMS=[
 /* 三款实装酒（龙泉酒庄 · 沙城产区），图在 assets/wines/ */
 var WINES=[
   {id:'yiketeng',name:'一棵藤 · 赤霞珠',en:'YIKETENG CABERNET SAUVIGNON',img:'assets/wines/cabernet-yiketeng-240-trim.png',stars:5,type:'干红',
-   grape:'赤霞珠',vol:'14%vol',cap:'750ml',region:'沙城产区',year:'2020',oak:'大磅瓶',
+   grape:'赤霞珠',vol:'14%vol',cap:'750ml',region:'沙城产区',year:'2020',oak:'重型波尔多瓶',
    line:'橡木桶陈酿，黑加仑与雪松，单宁细',rate:'r-red',
    note:'酒色深邃如宝石红，黑醋栗与成熟李子的香气缓缓绽放，伴随橡木桶赋予的香草、烘烤和淡淡雪松气息。入口醇厚饱满，单宁细腻紧致，果香与橡木香层层交融，余韵悠长。搭配炭烤牛排、红烧牛肉或熟成芝士，尤能展现其丰富层次。',
    pair:'炭烤肋眼牛排 / 迷迭香羊排 / 陈年硬质奶酪',pairs:'炭烤肋眼牛排|assets/pair/yiketeng-1.jpg?v=91;迷迭香羊排|assets/pair/yiketeng-2.jpg?v=91;陈年硬质奶酪|assets/pair/yiketeng-3.jpg?v=91',flavor:[2,56,78,76],price:'待定',photoFull:'assets/wines/-_20260301162705_30_156--1219190107.jpg|',photos:'assets/wines/-_20260301162705_30_156-1219190107.jpg|'},
   {id:'golden',name:'黄金地带 · 赤霞珠',en:'GOLDEN ZONE CABERNET SAUVIGNON',img:'assets/wines/golden-cut.png',stars:5,type:'干红',
-   grape:'赤霞珠',vol:'13.5%vol',cap:'750ml',region:'沙城产区',year:'2022',oak:'大磅瓶',
+   grape:'赤霞珠',vol:'13.5%vol',cap:'750ml',region:'沙城产区',year:'2022',oak:'重型波尔多瓶',
    line:'不过桶，红樱桃与紫罗兰，果味直给',rate:'r-gold',
    note:'酒体呈现鲜亮的宝石红色，散发着黑醋栗、黑樱桃与淡淡紫罗兰的清新香气。入口果味饱满，酸度明快，单宁适度，酒体流畅自然，余味清爽，洋溢着鲜活的果香。',
    pair:'番茄罗勒意面 / 香草烤鸡 / 意式冷切拼盘',pairs:'番茄罗勒意面|assets/pair/golden-1.jpg?v=91;香草烤鸡|assets/pair/golden-2.jpg?v=91;意式冷切拼盘|assets/pair/golden-3.jpg?v=91',flavor:[3,60,56,58],price:'待定',photoFull:'assets/wines/--full-1221193227.jpg|',photos:'assets/wines/--1221193227.jpg|'},
   {id:'marselan',name:'一棵藤 · 马瑟兰',en:'YIKETENG MARSELAN',img:'assets/wines/marselan-yiketeng-240-trim.png',stars:5,type:'干红',
-   grape:'马瑟兰',vol:'14.5%vol',cap:'750ml',region:'沙城产区',year:'2020',oak:'大磅瓶',
+   grape:'马瑟兰',vol:'14.5%vol',cap:'750ml',region:'沙城产区',year:'2020',oak:'重型波尔多瓶',
    line:'橡木桶陈酿，蓝莓与紫罗兰，酒体饱满',rate:'r-premium',
    note:'酒体色泽浓郁，泛着深宝石红的光泽。黑莓、桑葚与成熟李子的果香交织，伴随橡木桶带来的香草、烘烤和淡淡可可气息。入口醇厚柔顺，单宁细腻，果味与木香层层展开，余韵悠长，带有微妙的香料气息。',
    pair:'孜然烤羊腿 / 黑椒牛柳 / 70% 黑巧克力',pairs:'孜然烤羊腿|assets/pair/marselan-1.jpg?v=91;黑椒牛柳|assets/pair/marselan-2.jpg?v=91;70% 黑巧克力|assets/pair/marselan-3.jpg?v=91',flavor:[2,50,70,86],price:'待定',photoFull:'assets/wines/-_20260301162703_29_156--1219190013.jpg|',photos:'assets/wines/-_20260301162703_29_156-1219190013.jpg|'},
@@ -862,7 +862,7 @@ function postImg(blob,name){
 }
 
 /* ═════ 内容编辑：可改字段 + 本区块历史 ═════ */
-var OAKS=['大磅瓶','波尔多瓶','勃艮第瓶','锥形波尔多瓶',''];
+var OAKS=['重型波尔多瓶','波尔多瓶','勃艮第瓶','锥形波尔多瓶',''];
 var EDITF={
   specs:[['year','年份'],['grape','品种'],['vol','酒精度'],['cap','容量'],['region','产区'],['oak','瓶型',0,OAKS]],
   notes:[['note','品鉴笔记',1]],
